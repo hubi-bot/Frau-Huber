@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Themenbörse – Facharbeit Forensik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Patrick+Hand&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Aufmachung wie Zitierheft und Lerntrainer: Heft mit Registerreitern, eine Heftseite, Blättern mit Zurück/Weiter. Immer dunkel. */
+:root{--desk:#121620;--paper:#232a3b;--sheet:#1c2232;--karo:#2b364f;--ink:#e7ebf3;--muted:#a4aec3;--line:#344058;--grid:#263047;
+--accent:#93b6ff;--accent-soft:#26335a;--marker:#f2c230;--marker-ink:#1a1a1a;--marker-soft:#2e2710;--ok:#55d492;--ok-soft:#133022;--bad:#ff6b64;--bad-soft:#3a1916;--warn:#f2c46b;--warn-soft:#30260e;
+--c1:#5aa9ec;--c2:#ff7a4d;--c3:#ab85e8;--c5:#55d492;--c6:#e0ae45;--c7:#f06292;--pink:#ff6fb5;--tab:var(--c1);
+--hand:"Patrick Hand","Comic Sans MS",cursive;--f-body:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--r:12px;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;overflow-wrap:break-word;hyphens:auto;background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16.5px;line-height:1.55;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--f-body);margin:0;line-height:1.25;text-wrap:balance}
+h3{font-size:1.08rem}p{margin:0}a{color:var(--accent)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tab);outline-offset:2px}
+main.book{max-width:980px;margin:0 auto;padding:18px 14px 48px}
+.cover{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.label{background:var(--sheet);border:2px solid var(--ink);border-radius:6px;padding:8px 18px 6px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 var(--ink)}
+.label h1{font-family:var(--hand);font-weight:400;font-size:44px;line-height:1;color:var(--accent)}
+.label p{font-size:13px;color:var(--muted)}
+.coverside{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat{background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:13px;border:1px solid var(--karo)}
+.smallbtn{border:2px solid var(--ink);background:var(--sheet);border-radius:10px;padding:5px 12px;font-size:14px;font-weight:500;box-shadow:2px 2px 0 var(--ink);min-height:36px}
+.smallbtn:active{transform:translate(2px,2px);box-shadow:none}
+.tabs{display:flex;gap:5px;margin:22px 0 0 8px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none;padding-top:6px}
+.tabs::-webkit-scrollbar{display:none}
+.rtab{flex:none;border:none;border-radius:12px 12px 0 0;padding:8px 12px 10px;font-weight:700;font-size:13.5px;color:#10131b;opacity:.55;transform:translateY(6px);transition:transform .15s,opacity .15s;white-space:nowrap}
+.rtab .n{font-family:var(--hand);font-size:21px;line-height:0;margin-right:5px;vertical-align:-1px}
+.rtab[aria-selected=true]{opacity:1;transform:none}.rtab:hover{opacity:.9}
+.sheet{position:relative;background:var(--sheet);border-radius:4px 14px 14px 14px;border-top:6px solid var(--tab);padding:20px 18px 18px;box-shadow:0 2px 0 var(--karo),0 10px 30px rgba(0,0,0,.3);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px;min-height:560px;display:flex;flex-direction:column}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:color-mix(in srgb,var(--bad) 40%,transparent);pointer-events:none}
+.inner{position:relative;padding-left:40px;display:flex;flex-direction:column;gap:14px;flex:1;min-width:0}
+.chap{font-size:12.5px;font-weight:700;color:var(--tab);text-transform:uppercase;letter-spacing:.06em;background:var(--sheet);width:fit-content;padding:0 6px;border-radius:4px}
+.ptitle{font-family:var(--hand);font-weight:400;font-size:36px;line-height:1.05;background:var(--sheet);width:fit-content;max-width:100%;padding:0 8px;border-radius:6px}
+.pbody{display:grid;gap:14px;align-content:start}.pbody>*{min-width:0}
+.say{font-size:1.08rem;background:var(--sheet);padding:6px 10px;border-radius:8px;max-width:66ch}
+.pager{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.dots{display:flex;gap:6px;align-items:center;margin:0 auto;background:var(--sheet);padding:4px 8px;border-radius:99px}
+.dot{width:12px;height:12px;border-radius:50%;border:2px solid var(--tab);background:var(--sheet);padding:0}
+.dot.on{background:var(--tab)}
+.pcount{font-size:13px;color:var(--muted);background:var(--sheet);padding:2px 8px;border-radius:6px}
+.btn{font-weight:500;border-radius:10px;padding:9px 16px;border:2px solid var(--ink);background:var(--sheet);box-shadow:2px 2px 0 var(--ink);transition:transform .06s,box-shadow .06s;min-height:44px}
+.btn:active{transform:translate(2px,2px);box-shadow:none}
+.btn.main{background:var(--tab);border-color:var(--tab);color:#10131b;font-weight:700}
+.btn.small{padding:6px 12px;font-size:.9rem;min-height:38px}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#10131b}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hint-line{font-size:13px;color:var(--muted);margin:10px 0 0 4px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:grid;gap:8px;align-content:start;max-width:80ch;min-width:0}
+.card.info{border:0;border-left:5px solid var(--accent);background:var(--accent-soft)}
+.card.rule{border:2px solid var(--ink)}
+.card.rule>h3::before{content:"Merke · ";color:var(--pink)}
+.card.warncard{border:0;border-left:5px solid var(--marker);background:var(--marker-soft)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.grid2 .card,.grid3 .card{max-width:none}
+.small{font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;font-family:var(--f-mono);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:6px;background:var(--accent-soft);color:var(--accent);justify-self:start}
+.tag.y{background:var(--marker);color:var(--marker-ink)}.tag.g{background:var(--ok-soft);color:var(--ok)}.tag.p{background:#3a1a2d;color:var(--pink)}
+.list{margin:0;padding-left:22px;display:grid;gap:6px}
+/* Erkenntnisweg */
+.weg{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));background:var(--sheet);border-radius:10px;padding:10px 6px}
+.st{position:relative;padding-right:6px}
+.st i{display:block;height:7px;background:var(--pink);margin:12px 0 10px}
+.st:first-child i{border-radius:4px 0 0 4px}.st:last-child i{border-radius:0 4px 4px 0}
+.st i::after{content:"";position:absolute;top:6px;left:0;width:19px;height:19px;border-radius:50%;background:var(--sheet);border:5px solid var(--pink)}
+.st.exp i{background:var(--c1)}.st.exp i::after{border-color:var(--c1)}
+.st b{display:block;font-size:14px;line-height:1.2}.st small{display:block;color:var(--muted);font-size:12.5px;line-height:1.3;margin-top:3px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend span::before{content:"";display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle;background:var(--pink)}.legend span.e::before{background:var(--c1)}
+/* Aufgaben */
+.task{border:1px solid var(--line);background:var(--sheet);border-radius:var(--r);padding:14px 16px;display:grid;gap:10px;max-width:80ch}
+.task.solved{border-color:var(--ok)}
+.task-no{font-family:var(--f-mono);font-size:.75rem;font-weight:700;color:var(--marker-ink);background:var(--marker);border-radius:6px;padding:1px 8px;margin-right:8px}
+.task.solved .task-no{background:var(--ok)}
+.opts{display:grid;gap:8px}
+.opt{display:block;text-align:left;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);width:100%;min-height:44px}
+.opt:hover{border-color:var(--accent)}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.opt .why{display:block;font-size:.88rem;margin-top:4px}
+/* Auswahl-Chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative}
+.chip input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:22px;background:var(--paper);font-size:15px;cursor:pointer}
+.chip span i{width:10px;height:10px;border-radius:50%;flex:none}
+.chip input:checked+span{border-color:var(--tab);background:color-mix(in srgb,var(--tab) 22%,var(--sheet));font-weight:500}
+.chip.no input:checked+span{border-color:var(--bad);background:var(--bad-soft)}
+.chip input:focus-visible+span{outline:3px solid var(--tab);outline-offset:2px}
+.qh{font-weight:700;font-size:1.02rem;background:var(--sheet);width:fit-content;padding:0 6px;border-radius:4px}
+/* Formular */
+input[type=text],input[type=search],input[type=number],select,textarea{font-size:16px;padding:9px 11px;border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--tab);border-color:var(--tab)}
+label.f{display:block;font-weight:500;margin-bottom:4px}
+label.f small{display:block;font-weight:400;color:var(--muted);font-size:.86rem}
+.field{background:var(--sheet);border-radius:10px;padding:4px 0}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+/* Themenkarten */
+.idea{background:var(--sheet);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:8px;position:relative;min-width:0}
+.idea.focus{border:2px solid var(--pink)}
+.idea h3{padding-right:46px;line-height:1.3}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:var(--ink)}
+.pill i{width:10px;height:10px;border-radius:50%}
+.lv{color:var(--pink);letter-spacing:2px}
+.why{font-size:.9rem;background:var(--ok-soft);border-radius:8px;padding:5px 10px}
+.star{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font-size:24px;padding:0}
+.star[aria-pressed=true]{color:var(--marker)}
+details summary{cursor:pointer;font-weight:500;color:var(--accent);min-height:36px;display:flex;align-items:center}
+dl.facts{display:grid;grid-template-columns:10.5em minmax(0,1fr);gap:6px 14px;margin:8px 0;font-size:.94rem}
+dl.facts dt{color:var(--muted);font-weight:500}dl.facts dd{margin:0}
+.opac{display:flex;flex-wrap:wrap;gap:6px}
+.opac a{font-size:.88rem;border:1.5px solid var(--line);border-radius:16px;padding:5px 11px;text-decoration:none;background:var(--paper)}
+.opac a:hover{border-color:var(--accent)}
+.empty{padding:22px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:12px;background:var(--sheet)}
+/* Archiv */
+.arch h3{display:flex;align-items:center;gap:10px;margin:18px 0 4px;padding:4px 8px;border-bottom:3px solid var(--c);background:var(--sheet);border-radius:6px 6px 0 0}
+.arch h3 i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.arch h3 small{font-weight:400;color:var(--muted);font-size:.85rem}
+.arch ul{list-style:none;margin:0;padding:0;background:var(--sheet)}
+.arch li{display:grid;grid-template-columns:44px 3.2em minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 6px;border-bottom:1px solid var(--line);font-size:.94rem}
+.arch .y{color:var(--muted);font-family:var(--f-mono);font-size:.85rem}
+.arch .art{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:1px 6px}
+.heart{width:40px;height:40px;border:1.5px solid var(--line);background:var(--paper);color:var(--muted);border-radius:50%;font-size:17px;padding:0}
+.heart[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#10131b}
+/* Check */
+.meter{height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--ok);transition:width .3s}
+.checks{list-style:none;margin:0;padding:0;background:var(--sheet);border-radius:10px}
+.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;padding:7px 8px;border-bottom:1px solid var(--line);font-size:.95rem}
+.checks li b{font-size:1.05rem}.checks li.y b{color:var(--ok)}.checks li.n b{color:var(--muted)}
+.checks label{display:contents;cursor:pointer}
+.checks input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok)}
+.w{color:var(--warn);font-weight:500}
+pre.sb{white-space:pre-wrap;font-family:var(--f-body);font-size:.92rem;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px;margin:0;max-height:420px;overflow:auto}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--desk);padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.on{opacity:1}
+.cheat{position:fixed;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:30;padding:16px}
+.cheat-in{background:var(--sheet);border:2px solid var(--ink);border-radius:14px;padding:20px;display:grid;gap:12px;max-width:420px}
+@media(max-width:760px){.weg{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:14px}.filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:560px){.sheet::before{left:22px}.inner{padding-left:16px}.sheet{padding:16px 10px}.ptitle{font-size:30px}.label h1{font-size:36px}.weg{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.filters{grid-template-columns:minmax(0,1fr)}dl.facts{grid-template-columns:minmax(0,1fr)}dl.facts dt{margin-top:4px}.arch li{grid-template-columns:44px minmax(0,1fr)}.arch .y{grid-column:2;grid-row:2}.arch .tt{grid-column:2;grid-row:1}.arch .art{display:none}.dots{order:3;width:100%;justify-content:center;background:none}}
+.faden{display:flex;gap:0;overflow-x:auto;scrollbar-width:none;background:var(--sheet);border-radius:10px;padding:6px 4px 4px;margin-bottom:2px}
+.faden::-webkit-scrollbar{display:none}
+.faden button{flex:1 0 auto;min-width:92px;border:0;background:none;color:var(--muted);text-align:left;padding:0 8px 4px;position:relative;display:grid;gap:0;font-size:12px;line-height:1.3;min-height:44px}
+.faden button::before{content:"";position:absolute;left:0;right:0;top:7px;height:3px;background:var(--bad);opacity:.85}
+.faden button:first-child::before{left:8px}.faden button:last-child::before{right:50%}
+.faden i{position:relative;width:14px;height:14px;border-radius:50%;background:var(--sheet);border:3px solid var(--bad);margin-bottom:4px}
+.faden button.ok i{background:var(--bad)}
+.faden button.on b{color:var(--tab)}
+.faden b{font-size:12.5px;color:var(--ink);font-weight:700}
+.faden span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.funnel{display:grid;gap:6px;justify-items:center;background:var(--sheet);border-radius:12px;padding:12px 6px}
+.funnel div{display:grid;gap:2px;text-align:center;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--tab) 16%,var(--sheet));border:1.5px solid color-mix(in srgb,var(--tab) 55%,transparent);min-width:min(260px,100%)}
+.funnel div:last-child{background:var(--tab);color:#10131b;border-color:var(--tab)}
+.funnel b{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="book">
+<header class="cover">
+<div class="label"><h1>Themenbörse</h1><p>Seminarfach Forensik · Ausgearbeitete Themen deiner Lehrkraft</p></div>
+<div class="coverside"><span class="stat" id="stat"></span><button type="button" class="smallbtn" id="resetBtn" title="Alle Eingaben löschen">↺</button></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Kapitel" id="tabs"></nav>
+<section class="sheet" aria-live="polite"><div class="inner" id="page"></div></section>
+<p class="hint-line">Deine gemerkten Themen werden auf diesem Gerät gespeichert.</p>
+</main>
+<div class="cheat" id="resetBox" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle"><div class="cheat-in"><h2 id="resetTitle">Neu beginnen?</h2><p>Deine gemerkten Themen und Filter werden auf diesem Gerät gelöscht.</p><div class="row"><button type="button" class="btn danger" id="resetYes">Alles löschen</button><button type="button" class="btn" id="resetNo">Abbrechen</button></div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const FELDER={
+A:{n:"Fehlurteile und Fallanalyse",c:"#5aa9ec"},
+B:{n:"Ballistik und Wundballistik",c:"#ff7a4d"},
+C:{n:"Blutspuren und Tatrekonstruktion",c:"#ff6b64"},
+D:{n:"Fingerabdrücke und Biometrie",c:"#ab85e8"},
+E:{n:"Textilschäden",c:"#e0ae45"},
+F:{n:"Glasbruch und Einbruch",c:"#4fc3c9"},
+G:{n:"Verkehrsunfall",c:"#8bc34a"},
+H:{n:"Forensische Entomologie",c:"#9ccc65"},
+I:{n:"Toxikologie und Doping",c:"#f06292"},
+J:{n:"Lebensmittelbetrug",c:"#ffb74d"},
+K:{n:"Digitale Forensik",c:"#64b5f6"},
+L:{n:"Escape Room",c:"#ce93d8"}
+};
+/* Jedes Thema: Feld, Forschungsfrage, Alternativhypothesen, Versuchsplan, Verblindung, Messung, Kontrolle, Material, Sicherheit, Forschungsstand, Abgrenzung */
+const THEMEN=[
+{id:"A1",f:"A",lv:2,typ:"Experiment mit Versuchspersonen",
+t:"Sieht man, was man erwartet? Einfluss von Kontextinformationen auf Spurenvergleiche",
+q:"Urteilen Personen beim Vergleich von Fingerabdruckpaaren häufiger auf „gleiche Quelle“, wenn sie vorher eine belastende Information (z. B. „Der Verdächtige hat gestanden“) erhalten?",
+hyp:"H1: Belastender Kontext erhöht die Zahl der Übereinstimmungsurteile, auch bei Nicht-Treffern. H0: Kontext hat keinen messbaren Einfluss, die Spurenmerkmale entscheiden.",
+plan:"20 selbst erstellte Abdruckpaare (10 echte Treffer, 10 ähnliche Nicht-Treffer) werden drei zufällig gebildeten Gruppen vorgelegt: ohne Kontext, belastender Kontext, entlastender Kontext. Vorher kurze Einführung in Minutien.",
+blind:"Die Teilnehmenden wissen nicht, welche Paare Treffer sind. Die Auswertende kennt die Gruppenzugehörigkeit erst nach dem Auszählen.",
+mess:"Trefferquote, Rate falsch-positiver Urteile, Sicherheit (Skala 1–5), Bearbeitungszeit; Vergleich der Gruppen (Prozentwerte, Chi-Quadrat-Test oder Konfidenzintervalle).",
+kon:"Gruppe ohne Kontext; identische Abdruckpaare in allen Gruppen; mind. 15 Personen pro Gruppe.",
+mat:"Stempelkissen, Papier, Scanner oder Handy, Fragebogen (Papier oder online).",
+sich:"Einverständnis, Abdrücke anonym und nach der Arbeit vernichten.",
+stand:"Studien von Itiel Dror zeigen, dass auch erfahrene Fingerabdruckexperten durch Kontext beeinflusst werden. Anknüpfung: Gilt das schon für Laien nach kurzer Schulung, und wirkt eine Gegenmaßnahme (z. B. erst Merkmale notieren, dann Kontext)?",
+abgr:"Abgrenzung zu A2: Hier geht es um die Wahrnehmung beim Spurenvergleich, nicht um die Bewertung einer ganzen Indizienkette.",
+opac:["kognitive Verzerrung Forensik","Daktyloskopie","contextual bias forensic"]},
+{id:"A2",f:"A",lv:2,typ:"Experiment mit Versuchspersonen",
+t:"Tunnelblick in der Ermittlung: Wie stark beeinflusst ein früher Verdacht die Bewertung mehrdeutiger Indizien?",
+q:"Bewerten Personen dieselben mehrdeutigen Indizien als stärker belastend, wenn sie den Fall mit einem bestimmten Verdächtigen im Kopf lesen?",
+hyp:"H1: Ein früh genannter Verdächtiger führt zu höherer Schuldwahrscheinlichkeit und selteneren Alternativerklärungen. H2: Wer zu Beginn Alternativhypothesen aufschreiben muss, ist weniger anfällig.",
+plan:"Eine fiktive, an echte Indizienfälle angelehnte Fallakte (Spurenbefunde, Zeugenaussagen, digitale Spuren) wird in drei Versionen gelesen: neutral, mit früh benanntem Verdächtigen, mit Verdächtigem plus Pflicht zu Alternativhypothesen.",
+blind:"Die Teilnehmenden kennen nur ihre Version. Die Akte enthält bewusst mehrdeutige Indizien, deren „Wahrheit“ vorher festgelegt ist.",
+mess:"Geschätzte Schuldwahrscheinlichkeit (0–100 %), Zahl genannter Alternativerklärungen, Bewertung jedes Indizes auf einer Skala; Gruppenvergleich.",
+kon:"Neutrale Version als Kontrolle; gleiche Akte; zufällige Zuteilung; mind. 20 Personen pro Gruppe.",
+mat:"Selbst geschriebene Fallakte, Fragebogen.",
+sich:"Fiktiver Fall ohne echte Namen; anonym.",
+stand:"Bestätigungsfehler (confirmation bias) und Tunnelblick gelten in der Forschung zu Fehlurteilen als wichtige Ursachen. Anknüpfung: Wirkt die einfache Gegenmaßnahme „Alternativhypothesen notieren“?",
+abgr:"Der Fall Darsow kann als Vorbild für die Struktur einer Indizienkette dienen, die Akte muss aber fiktiv sein.",
+opac:["Fehlurteile","Bestätigungsfehler Ermittlungen","Indizienbeweis","confirmation bias investigation"]},
+{id:"A3",f:"A",lv:3,typ:"Rekonstruktion",
+t:"Fall Darsow: Sind die festgestellten Einschussstellen mit der Tathypothese des Urteils vereinbar? – Rekonstruktion der Schussbahnen im maßstabsgetreuen Modell",
+q:"Lassen sich aus den im Urteil und in den Gutachten beschriebenen Einschuss- und Fundstellen die Positionen von Schütze und Opfer eindeutig rekonstruieren, oder passen auch alternative Abläufe?",
+hyp:"Hypothese des Urteils gegen mindestens eine Alternativhypothese (andere Schützenposition, andere Reihenfolge). Beide werden im Modell geprüft.",
+plan:"Aus den öffentlich zugänglichen Urteils- und Gutachtentexten werden Raummaße und Spurenlage entnommen. Bau eines Modells (z. B. 1:10) aus Karton oder Holz. Schussbahnen mit Faden und Laserpointer nachstellen, Winkel messen, für jede Hypothese prüfen, ob alle Befunde erklärt werden.",
+blind:"Eine zweite Person rekonstruiert die Schussbahnen unabhängig aus denselben Daten, ohne die Hypothesen zu kennen; danach Vergleich.",
+mess:"Winkel und Positionen mit Messfehler, Tabelle „Befund – passt zu Hypothese A/B?“, Abweichung zwischen den beiden unabhängigen Rekonstruktionen.",
+kon:"Testlauf am Modell mit bekannter Schussbahn (vorher festgelegt), um die Genauigkeit des eigenen Verfahrens zu bestimmen.",
+mat:"Karton oder Sperrholz, Maßstab, Faden, Laserpointer (Klasse 2), Winkelmesser, Urteils- und Gutachtentexte.",
+sich:"Laser nicht in die Augen; keine Waffen. Fakten nur aus verlässlichen Gerichts- und Gutachtenquellen, keine Spekulationen über Beteiligte.",
+stand:"Der Fall ist rechtskräftig entschieden, die Verteidigung hält ihn für ein Fehlurteil; Wiederaufnahmeanträge wurden abgelehnt. Urteil und Anträge sind öffentlich dokumentiert. Anknüpfung: Rekonstruktionsmethoden mit Faden und Laser sind Standard der Tatortarbeit.",
+abgr:"Getrennt von A4 (Schmauchspuren) und A1/A2 (Wahrnehmung). Bewertet wird nur, was das Modell zeigen kann, nicht die Schuldfrage.",
+opac:["Schussbahnrekonstruktion","Tatrekonstruktion","Fehlurteile Strafverfahren","shooting reconstruction trajectory"]},
+{id:"A4",f:"A",lv:3,typ:"Experiment",
+t:"Schmauch ohne Schuss? Wie häufig entsteht ein positiver Schmauchbefund an Kleidung durch Sekundärübertragung?",
+q:"Wie viel Schmauch überträgt sich von belasteter Kleidung oder Händen auf unbeteiligte Textilien (Kontakt im Schrank, Umarmen, gemeinsame Sitzfläche), und unterscheidet sich das Spurenbild von einer direkten Ablagerung?",
+hyp:"H1: Sekundärübertragung erzeugt nachweisbare, aber geringere und anders verteilte Befunde. H2: Ein einzelner positiver Befund erlaubt keine sichere Aussage über eine Schussabgabe.",
+plan:"Schmauchbelastete Stoffproben werden unter Aufsicht einer berechtigten Person (z. B. im Schützenverein) erzeugt, die Schülerin schießt nicht selbst. In der Schule: definierte Kontaktszenarien (Druck, Dauer, Zahl der Kontakte) auf saubere Stoffe, Nachweis von Nitritresten mit dem Griess-Test und ggf. Blei mit Natriumrhodizonat.",
+blind:"Eine zweite Person legt verschlüsselte Proben (primär, sekundär, Blindprobe) vor; die Schülerin ordnet sie anhand des Spurenbildes zu.",
+mess:"Anzahl und Fläche positiver Reaktionspunkte (Foto, Rasterzählung), Trefferquote bei der Zuordnung primär/sekundär/negativ.",
+kon:"Unbelastete Stoffe als Negativkontrolle, direkt beschossene Stoffe als Positivkontrolle, Kontrolle auf Verunreinigung der Arbeitsfläche.",
+mat:"Baumwoll- und Mischgewebe, Sulfanilsäure und α-Naphthol (Griess-Reagenz), Natriumrhodizonat, Filterpapier, Bügeleisen, Lupe, Kamera.",
+sich:"Schießen nur durch befugte Personen auf einem Schießstand. Reagenzien nach Gefährdungsbeurteilung, Handschuhe, Abzug.",
+stand:"Zum Sekundärtransfer von Schusswaffenrückständen gibt es internationale Studien; die Interpretation positiver Befunde ist ein bekanntes Problem. Im Fall Darsow wurden Schmauchspuren im Haus des Verurteilten diskutiert (Einzelheiten aus den Gerichtsquellen prüfen).",
+abgr:"Weiterführung der Arbeit von 2025 (Beständigkeit nach Material und Zeit): Hier geht es um Übertragung und Interpretation, nicht um Haltbarkeit. Abgrenzung zu A5.",
+opac:["Schmauchspuren","Schussrückstände Übertragung","Griess-Test","gunshot residue secondary transfer"]},
+{id:"A5",f:"A",lv:3,typ:"Experiment",
+t:"Alt oder frisch? Lässt sich das Alter von Schmauchspuren auf lange gelagerter Kleidung abschätzen?",
+q:"Unterscheiden sich frisch abgelagerte und künstlich gealterte bzw. lange gelagerte Schmauchspuren auf Textilien in Reaktionsstärke und Verteilung so, dass eine Altersschätzung möglich ist?",
+hyp:"H1: Die Nitritreaktion nimmt mit dem Alter messbar ab, Bleipartikel bleiben stabil, das Verhältnis taugt als Altersindikator. H0: Die Streuung ist größer als der Alterseffekt.",
+plan:"Belastete Stoffproben (wie A4, durch befugte Personen erzeugt) werden unterschiedlich gelagert (Schrank, Keller, Licht, Waschen) und nach festen Zeiten untersucht; zusätzlich ggf. vorhandene alte Kleidungsstücke mit bekannter Vorgeschichte.",
+blind:"Proben unbekannten Alters werden verschlüsselt vorgelegt; die Schülerin schätzt das Alter aus ihrer Kalibrierreihe.",
+mess:"Reaktionsfläche und Farbintensität (Bildauswertung), Regression gegen das Alter, mittlerer Schätzfehler bei den Blindproben.",
+kon:"Unbelastete Stoffe, frische Positivprobe bei jeder Messung, gleiche Reagenzcharge.",
+mat:"Wie A4, zusätzlich Lagerboxen, Bildanalyse-Software (z. B. ImageJ).",
+sich:"Wie A4.",
+stand:"Die Altersbestimmung von Schussrückständen ist ein offenes Forschungsfeld. Bezug zur im Fall Darsow diskutierten älteren Bundeswehrkleidung; konkrete Feststellungen müssen aus Gerichts- und Gutachtenquellen übernommen werden.",
+abgr:"Nicht dieselbe Frage wie 2025 (Beständigkeit) und A4 (Übertragung): Ziel ist eine Altersschätzung mit Blindproben.",
+opac:["Schmauchspuren Alter","Schussrückstände Persistenz","gunshot residue ageing"]},
+{id:"B1",f:"B",lv:2,typ:"Experiment",
+t:"Wie genau lässt sich die Schussbahn aus zwei Durchschusslöchern rekonstruieren?",
+q:"Wie groß ist der Fehler bei der Rekonstruktion von Schussrichtung und Schützenposition, abhängig vom Abstand der beiden Durchschussstellen, dem Lochdurchmesser und der Methode (Stab, Faden, Laser)?",
+hyp:"H1: Der Winkelfehler nimmt mit wachsendem Abstand der Durchschussstellen stark ab. H2: Die Laser-Methode ist genauer als Faden und Stab.",
+plan:"Modell aus zwei parallelen Platten (z. B. Hartfaser) in variablem Abstand. Durchschusslöcher werden mit einer Bohrlehre in genau bekannter Richtung gebohrt (kein Schießen nötig). Rekonstruktion mit drei Methoden, Projektion auf die „Schützenwand“.",
+blind:"Eine zweite Person legt die wahre Bahn fest und verdeckt sie; die Schülerin rekonstruiert ohne Kenntnis.",
+mess:"Winkelfehler in Grad und Positionsfehler in cm an der Schützenwand, Mittelwert und Streuung je Methode, Regression gegen den Plattenabstand.",
+kon:"Messung der Grundgenauigkeit (Wiederholmessung derselben Bahn).",
+mat:"Hartfaserplatten, Bohrer, Bohrlehre oder Winkelvorrichtung, Faden, Rundstäbe, Laserpointer, Maßband.",
+sich:"Laser Klasse 2, nicht in die Augen; Bohren mit Schutzbrille.",
+stand:"Faden-, Stab- und Lasermethoden sind Standard der Schussbahnrekonstruktion; Fehlerangaben aus Lehrbüchern kann die Schülerin überprüfen.",
+abgr:"A3 nutzt die Methode für einen konkreten Fall, B1 bestimmt die Genauigkeit der Methode selbst.",
+opac:["Schussbahnrekonstruktion","Tatortvermessung","trajectory reconstruction accuracy"]},
+{id:"B2",f:"B",lv:3,typ:"Experiment",
+t:"Sind Werkzeugspuren eindeutig? Blindvergleich von Riefenspuren an Modellprojektilen",
+q:"Wie zuverlässig lassen sich Modellprojektile, die durch verschiedene „Läufe“ gedrückt wurden, anhand ihrer Riefenspuren dem richtigen Lauf zuordnen, und wie viele Fehlzuordnungen entstehen?",
+hyp:"H1: Läufe hinterlassen individuelle Spuren, die Trefferquote liegt deutlich über dem Zufall. H2: Bei Läufen gleicher Bauart steigt die Fehlerquote stark.",
+plan:"„Läufe“: kurze Metallrohre mit eingeritzten Riefen oder handelsübliche Gewindehülsen gleicher Bauart. „Projektile“: Zinn- oder Wachsstäbe, die durchgedrückt werden. Fotos der Riefen unter Mikroskop oder Makro, Vergleich nebeneinander.",
+blind:"Eine zweite Person stellt 20 unbekannte Projektile her und verschlüsselt sie.",
+mess:"Trefferquote, falsch-positive Zuordnungen, Sicherheit; Vergleich ähnlicher und unterschiedlicher Läufe.",
+kon:"Mehrere Projektile pro Lauf als Referenz; Prüfung, ob ein Lauf bei Wiederholung gleiche Spuren erzeugt.",
+mat:"Metallrohre, Feile, Zinnlot oder Kerzenwachs, Stativlupe oder Mikroskop, Kamera.",
+sich:"Keine Waffen und keine Munition. Scharfe Kanten entgraten.",
+stand:"Die wissenschaftliche Belastbarkeit von Werkzeug- und Projektilspurenvergleichen wird international diskutiert (Stichwort Fehlerraten). Die Arbeit untersucht das Prinzip im Modell.",
+abgr:"2026 ging es um Hebelwerkzeuge an Holz (Einbruch). Hier stehen Fehlerraten beim Vergleich im Mittelpunkt.",
+opac:["Waffenspuren Vergleich","Werkzeugspuren","firearm toolmark error rates"]},
+{id:"B3",f:"B",lv:2,typ:"Experiment",
+t:"Lässt sich ein 3D-gedrucktes Objekt seinem Drucker zuordnen?",
+q:"Hinterlassen verschiedene 3D-Drucker und Druckeinstellungen so charakteristische Spuren (Schichtlinien, Nahtstellen, Düsenartefakte), dass harmlose Testobjekte blind dem richtigen Drucker zugeordnet werden können?",
+hyp:"H1: Drucker sind an Schichthöhe, Naht und Oberflächenmustern unterscheidbar. H2: Gleiche Druckermodelle mit gleichen Einstellungen sind kaum unterscheidbar.",
+plan:"Ein einfaches Testobjekt (z. B. Würfel mit Rundung) wird auf 3–5 Druckern (Schule, Bibliothek, Makerspace, privat) gedruckt. Merkmalskatalog: Schichtabstände, Lage der Naht, Fadenreste, Maßabweichungen. Danach Blindzuordnung.",
+blind:"Eine zweite Person druckt unbekannte Objekte und verschlüsselt sie.",
+mess:"Messungen mit Messschieber und Mikroskop, Trefferquote, Verwechslungsmatrix.",
+kon:"Mehrere Drucke pro Drucker zur Prüfung der Wiederholbarkeit.",
+mat:"Zugang zu mehreren 3D-Druckern, Filament, Messschieber, USB-Mikroskop.",
+sich:"Ausschließlich harmlose Testobjekte. Keine Waffen oder Waffenteile drucken.",
+stand:"Zur Zuordnung 3D-gedruckter Gegenstände gibt es erste kriminaltechnische Studien, weil gedruckte Waffen Ermittler vor neue Fragen stellen.",
+abgr:"Neu. Bezug zum Thema Waffen aus dem Drucker nur über die Spurenfrage.",
+opac:["3D-Druck Kriminaltechnik","3D-gedruckte Waffen","3D printed firearms forensic"]},
+{id:"B4",f:"B",lv:2,typ:"Experiment",
+t:"Wundkanäle abformen: Welches Abformmaterial gibt einen Wundkanal im Gewebemodell am genauesten wieder?",
+q:"Wie genau bilden Silikon, Alginat, Gips und Wachs künstliche Wundkanäle bekannter Form in ballistischer Gelatine ab?",
+hyp:"H1: Silikon gibt Länge und Durchmesser am genauesten wieder, Alginat schrumpft. H2: Bei schmalen, gekrümmten Kanälen versagen alle Materialien teilweise.",
+plan:"Wundkanäle bekannter Geometrie werden mit Metallstäben, Bohrern oder Kegeln in Gelatineblöcke (10–20 %) gedrückt. Abformung mit vier Materialien, Vermessung der Abgüsse.",
+blind:"Die Geometrie der Kanäle wird von einer zweiten Person festgelegt und erst nach der Messung verglichen.",
+mess:"Abweichung von Länge, Durchmesser und Volumen in %, Detailtreue (Skala), je Material und Kanalform.",
+kon:"Kanäle mit exakt bekannter Form (Stab-Abdruck), Mehrfachabformung desselben Kanals.",
+mat:"Speisegelatine, Formen, Abformsilikon, Alginat (Zahnarzt- oder Bastelbedarf), Gips, Kerzenwachs, Messschieber, Messzylinder.",
+sich:"Keine Schusswaffen. Heißes Wachs vorsichtig, Schutzhandschuhe.",
+stand:"Abformungen von Schusskanälen werden in der Wundballistik genutzt. Anknüpfung: Genauigkeit gängiger Materialien im Schulmodell.",
+abgr:"Getrennt von B5: Hier wird nur abgeformt, B5 vergleicht Rekonstruktionsverfahren ohne Abguss.",
+opac:["Wundballistik","ballistische Gelatine","Abformung Schusskanal","wound channel casting"]},
+{id:"B5",f:"B",lv:3,typ:"Experiment",
+t:"Wundkanäle dreidimensional rekonstruieren: Schnittserie, Durchlicht-Fotografie oder Abguss – was ist am genauesten?",
+q:"Mit welcher Methode lässt sich ein Wundkanal im Gelatinemodell am genauesten dreidimensional rekonstruieren und vermessen?",
+hyp:"H1: Die Durchlicht-Fotografie aus zwei Richtungen ist schneller und ebenso genau wie die Schnittserie. H2: Bei unregelmäßigen Kanälen ist die Schnittserie überlegen.",
+plan:"Kanäle bekannter Form in transparenter Gelatine. Methode 1: Fotos von vorn und von der Seite im Durchlicht. Methode 2: Schnittserie mit festem Abstand, Fotos jedes Schnitts. Methode 3: Abguss (bestes Material aus B4 oder Silikon). Zusammensetzen der Daten zu Länge, Verlauf und Volumen.",
+blind:"Geometrie wird von einer zweiten Person verdeckt festgelegt.",
+mess:"Abweichung von Länge, Volumen und Kanalverlauf; Zeitaufwand je Methode.",
+kon:"Referenzkanäle aus Stäben bekannter Maße.",
+mat:"Gelatine, Lichtplatte oder Smartphone-Taschenlampe, Messer und Schablone für Schnitte, Kamera auf Stativ, Software für Bildauswertung.",
+sich:"Keine Schusswaffen. Messer mit Schnittschutzhandschuh.",
+stand:"In der Rechtsmedizin werden Schusskanäle heute auch mit CT rekonstruiert. Die Arbeit vergleicht einfache Ersatzverfahren.",
+abgr:"Abgrenzung zu B4 (Abformmaterialien) und zu den früheren Arbeiten zu Distanz und Munition.",
+opac:["Wundballistik","Schusskanal Rekonstruktion","wound track 3D reconstruction"]},
+{id:"C1",f:"C",lv:2,typ:"Experiment",
+t:"Wie genau ist die Winkelformel? Prüfung der Berechnung von Auftreffwinkeln aus Blutstropfen",
+q:"Wie genau gibt die Formel sin α = Breite / Länge den tatsächlichen Auftreffwinkel wieder, abhängig von Winkel, Untergrund und Fallhöhe?",
+hyp:"H1: Bei flachen Winkeln wird der Winkel systematisch falsch geschätzt. H2: Raue Untergründe vergrößern den Fehler.",
+plan:"Schweineblut tropft aus fester Höhe auf geneigte Flächen (10° bis 90°) aus Fliese, Papier, Holz und Stoff. Vermessung der Ellipsen auf Fotos mit Maßstab.",
+blind:"Der eingestellte Winkel wird von einer zweiten Person notiert; die Schülerin berechnet ohne Kenntnis.",
+mess:"Berechneter gegen tatsächlichen Winkel, mittlere Abweichung je Winkel und Untergrund, Regression, Messunsicherheit der Längenmessung.",
+kon:"Senkrechte Tropfen (90°) als Bezug; je Bedingung mind. 10 Tropfen.",
+mat:"Eingefrorenes Schweineblut (vorhanden, mit Gerinnungshemmer), Pipette, verstellbare Rampe, Winkelmesser, Untergründe, Kamera, Bildmessung.",
+sich:"Handschuhe, Hygiene, Entsorgung nach Absprache.",
+stand:"Die Winkelformel ist Standard der Blutspurenmusteranalyse; Studien berichten Abweichungen bei flachen Winkeln.",
+abgr:"2025 wurden Einflussfaktoren auf Form, Größe und Verteilung beschrieben. Hier wird die Genauigkeit der Berechnung geprüft. C2 baut darauf auf.",
+opac:["Blutspurenmusteranalyse","Auftreffwinkel","bloodstain impact angle accuracy"]},
+{id:"C2",f:"C",lv:3,typ:"Rekonstruktion",
+t:"Wo war die Quelle? Genauigkeit der Ursprungsbestimmung von Spritzspuren mit Faden- und Tangentenmethode",
+q:"Wie genau lassen sich Ort und Höhe eines Blutspritzereignisses aus einem Spurenmuster rekonstruieren, und welche Methode und welche Tropfenauswahl liefert das beste Ergebnis?",
+hyp:"H1: Die Höhe der Quelle wird systematisch überschätzt (gerade Flugbahnen statt Parabeln). H2: Die Auswahl der Tropfen beeinflusst das Ergebnis stärker als die Methode.",
+plan:"Spritzmuster an Wand und Boden mit einer reproduzierbaren Vorrichtung (z. B. Schlag auf mit Blut getränkten Schwamm) an bekannter Position. Rekonstruktion mit Fäden im Raum und mit der Tangentenmethode in einer Tabellenkalkulation.",
+blind:"Ort und Höhe der Quelle legt eine zweite Person verdeckt fest; die Schülerin rekonstruiert aus dem fertigen Muster.",
+mess:"Abweichung in cm in Breite, Tiefe und Höhe; Vergleich der Methoden und Tropfenauswahl.",
+kon:"Mehrere Muster mit gleicher Quelle, Testlauf mit bekannter Quelle.",
+mat:"Schweineblut, Schwamm oder Spritze, Pappe oder Papierbahnen als Wand und Boden, Fäden, Klebeband, Maßband, Tabellenkalkulation.",
+sich:"Abdeckung des Raumes, Handschuhe, Schutzbrille, Entsorgung nach Absprache.",
+stand:"Faden- und Tangentenmethode sind bekannte Verfahren; die Überschätzung der Höhe ist in der Literatur beschrieben und lässt sich überprüfen.",
+abgr:"Getrennt von C1 (Einzeltropfen) und C3/C4 (Bewegung und Reihenfolge).",
+opac:["Blutspurenmusteranalyse","Ursprungsbereich","area of origin bloodstain"]},
+{id:"C3",f:"C",lv:2,typ:"Rekonstruktion",
+t:"Was geschah zuerst? Bestimmung der Reihenfolge überlagerter Blutspuren",
+q:"Lässt sich aus überlagerten Tropf-, Wisch- und Kontaktspuren die zeitliche Reihenfolge und der Zeitabstand zwischen den Ereignissen bestimmen?",
+hyp:"H1: Wischspuren über angetrockneten Tropfen zeigen typische Merkmale, die einen Mindestabstand von wenigen Minuten belegen. H2: Bei kurzen Abständen ist die Reihenfolge nicht sicher bestimmbar.",
+plan:"Tropfen auf Fliese oder Stoff, danach Wischen oder Kontakt nach 0, 1, 3, 5, 10, 20 min. Merkmalskatalog (Randtrocknung, verschmierte Ringe, Skelettierung).",
+blind:"Eine zweite Person erzeugt Spurenpaare mit unbekannter Reihenfolge und unbekanntem Abstand.",
+mess:"Trefferquote der Reihenfolge, Fehler der Zeitschätzung, Kalibrierkurve der Trocknung.",
+kon:"Einzelspuren ohne Überlagerung, Raumtemperatur und Luftfeuchte protokolliert.",
+mat:"Schweineblut, Pipetten, Fliesen, Stoffe, Wischtücher, Stoppuhr, Hygrometer, Kamera.",
+sich:"Handschuhe, Hygiene.",
+stand:"Die Trocknung und Skelettierung von Blutspuren ist untersucht; die Reihenfolgebestimmung bleibt in der Praxis schwierig.",
+abgr:"Getrennt von C4 (Bewegung einer Person) und C1/C2 (Geometrie).",
+opac:["Blutspuren Trocknung","Tatrekonstruktion Blut","bloodstain drying sequence"]},
+{id:"C4",f:"C",lv:2,typ:"Rekonstruktion",
+t:"Gehen, laufen, stehen bleiben? Rekonstruktion der Bewegung einer blutenden Person aus Tropfspuren",
+q:"Lassen sich Bewegungsrichtung und Geschwindigkeit einer Person aus Form und Abstand der Tropfspuren am Boden bestimmen?",
+hyp:"H1: Länge der Tropfenausläufer und Tropfenabstand wachsen mit der Geschwindigkeit. H2: Ab einer bestimmten Geschwindigkeit ist die Richtung eindeutig, darunter nicht.",
+plan:"Eine Person trägt einen tropfenden Behälter (Schweineblut oder Kunstblut gleicher Viskosität) in festgelegter Höhe und geht mit unterschiedlichen Geschwindigkeiten (Metronom) über Papierbahnen.",
+blind:"Eine zweite Person läuft unbekannte Strecken; die Schülerin rekonstruiert Richtung und Tempo.",
+mess:"Tropfenlänge, Ausläuferzahl, Abstand; Regression gegen Geschwindigkeit; Schätzfehler bei den Blindläufen.",
+kon:"Stehender Tropfer als Bezug, gleiche Tropfenhöhe.",
+mat:"Schweineblut oder selbst hergestelltes Kunstblut, Tropfbehälter, Papierbahnen, Maßband, Stoppuhr, Metronom-App.",
+sich:"Rutschgefahr: Papier fixieren, Handschuhe.",
+stand:"Lehrbücher beschreiben den Zusammenhang qualitativ; quantitative Kalibrierungen sind selten und können hier selbst erstellt werden.",
+abgr:"Getrennt von C3 (Reihenfolge) und C2 (Ursprungsbestimmung).",
+opac:["Blutspurenmusteranalyse Tropfspuren","Tatrekonstruktion","passive drip trail"]},
+{id:"D1",f:"D",lv:2,typ:"Experiment",
+t:"Lassen sich Fingerabdrucksensoren von Smartphones durch Attrappen täuschen, und unterscheiden sich die Sensortechniken?",
+q:"Wie häufig akzeptieren optische, kapazitive und Ultraschallsensoren Attrappen aus verschiedenen Materialien, und wovon hängt die Erfolgsquote ab?",
+hyp:"H1: Kapazitive Sensoren erkennen nichtleitende Attrappen, leitfähige Materialien (z. B. mit Graphit) überlisten sie häufiger. H2: Ultraschallsensoren sind am schwersten zu täuschen.",
+plan:"Abformung des eigenen Fingers (mit Einverständnis), Attrappen aus Silikon, Holzleim, Gelatine, jeweils mit und ohne leitfähige Beschichtung. Je 20 Versuche pro Attrappe und Gerät.",
+blind:"Echte Finger und Attrappen in zufälliger Reihenfolge, protokolliert von einer zweiten Person.",
+mess:"Falschakzeptanzrate je Material und Sensortyp, Konfidenzintervalle.",
+kon:"Echter Finger (Erkennungsrate), nicht registrierter Finger.",
+mat:"Eigene Altgeräte oder Geräte von Freiwilligen mit verschiedenen Sensoren, Abformsilikon, Holzleim, Gelatine, Graphitpulver.",
+sich:"Nur eigene Finger und eigene Geräte, keine fremden Geräte entsperren. Attrappen nach der Arbeit vernichten.",
+stand:"Die Arbeit von 2025 hat Nachbildungen hergestellt. Studien zur Präsentationsangriffserkennung (presentation attack detection) zeigen große Unterschiede zwischen Geräten.",
+abgr:"Weiterführung der Arbeit von 2025: Systematischer Sensorvergleich mit Fehlerraten statt Herstellung. Getrennt von D2.",
+opac:["Biometrie Fingerabdruck Sensor","Präsentationsangriff","fingerprint spoofing presentation attack"]},
+{id:"D2",f:"D",lv:3,typ:"Experiment",
+t:"Echter Finger oder Attrappe? Lassen sich gefälschte latente Fingerspuren am Tatort erkennen?",
+q:"Unterscheiden sich Spuren von Attrappen und echten Fingern auf Glas in Porenbild, Rückstandsverteilung und Linienbreite so, dass sie blind erkannt werden können?",
+hyp:"H1: Attrappenspuren zeigen keine oder unnatürliche Poren und gleichmäßigere Linien. H2: Mit Hautfett „geladene“ Attrappen sind kaum unterscheidbar.",
+plan:"Spuren von echten Fingern und Attrappen (verschiedene Materialien, mit und ohne Hautfett) auf Glas, Sichtbarmachung mit Pulver, Mikroskopie der Poren.",
+blind:"Eine zweite Person erzeugt 40 verschlüsselte Spuren; Klassifikation nach selbst entwickeltem Merkmalskatalog.",
+mess:"Porenzahl pro cm Linie, Linienbreite, Trefferquote, Fehlerraten.",
+kon:"Mehrere Spuren desselben echten Fingers.",
+mat:"Attrappen wie in D1, Glasplatten, Rußpulver, USB-Mikroskop, Bildauswertung.",
+sich:"Nur eigene Finger, Attrappen danach vernichten.",
+stand:"Poroskopie ist ein bekanntes, selten genutztes Verfahren; zur Erkennung gefälschter latenter Spuren gibt es wenige Studien.",
+abgr:"Weiterführung von 2025 (Herstellung) und Abgrenzung zu D1 (Sensoren).",
+opac:["Poroskopie","Fingerabdruck Fälschung Erkennung","forged latent fingerprints"]},
+{id:"E1",f:"E",lv:2,typ:"Zuordnung",
+t:"Passt das Stück zum Kleidungsstück? Blindzuordnung abgerissener Stofffragmente",
+q:"Wie zuverlässig lassen sich abgerissene Stofffragmente ihrem Ursprungsstück zuordnen, und wie stark sinkt die Trefferquote nach Waschen, Ausfransen oder Abschneiden der Ränder?",
+hyp:"H1: Bei Webstoffen gelingt die Zuordnung über Rissverlauf und Fadenenden fast immer, bei Strick seltener. H2: Nachträgliche Veränderungen senken die Trefferquote stark.",
+plan:"Verschiedene Stoffe (Baumwolle, Jeans, Polyester, Strick) werden kontrolliert eingerissen. Ein Teil der Fragmente wird gewaschen, getrocknet, ausgefranst oder an den Rändern beschnitten.",
+blind:"Eine zweite Person mischt Fragmente mehrerer ähnlicher Kleidungsstücke, auch solche ohne passendes Gegenstück.",
+mess:"Trefferquote, falsche Zuordnungen, Zeitaufwand, Merkmalsliste (Fadenlänge, Rissverlauf, Muster).",
+kon:"Unveränderte Fragmente, Fragmente ohne Gegenstück als Fallen.",
+mat:"Alte Kleidung oder Stoffreste, Waschmaschine, Lupe oder USB-Mikroskop, Maßstab.",
+sich:"Unbedenklich.",
+stand:"Die Passstückuntersuchung (physical fit) gilt als starker Beweis; Studien zu Fehlerraten bei Textilien gibt es erst wenige.",
+abgr:"Getrennt von E2 (Beschädigungsart). Keine Faserübertragung.",
+opac:["Passstück Kriminaltechnik","Textilschäden forensisch","physical fit textile"]},
+{id:"E2",f:"E",lv:2,typ:"Rekonstruktion",
+t:"Schnitt, Riss oder Stich? Unterscheidung von Textilschäden anhand mikroskopischer Merkmale",
+q:"Lässt sich an mikroskopischen Merkmalen der Faserenden sicher erkennen, ob ein Textilschaden durch Schneiden, Reißen, Stechen, Scheuern oder Hitze entstanden ist?",
+hyp:"H1: Schnitte zeigen glatte, gleich lange Faserenden, Risse gestaffelte und gedehnte. H2: Bei Kunstfasern sind die Unterschiede größer als bei Baumwolle.",
+plan:"Stoffproben werden mit Schere, Messer, Reißen, Scheuern (Schleifpapier) und Hitze beschädigt. Ein Bestimmungsschlüssel wird erstellt und anschließend blind getestet.",
+blind:"Eine zweite Person erzeugt unbekannte Schäden, auch Kombinationen (erst Schnitt, dann Riss).",
+mess:"Trefferquote je Schadensart und Stoff, Verwechslungsmatrix.",
+kon:"Unbeschädigte Fasern, mehrere Proben je Schadensart.",
+mat:"Stoffreste, Schere, Cuttermesser, Schleifpapier, Lötkolben, Mikroskop.",
+sich:"Schnittschutz, Lötkolben nur mit Aufsicht.",
+stand:"Die Untersuchung von Textilschäden wird in der Kriminaltechnik eingesetzt, etwa um vorgetäuschte Angriffe zu erkennen.",
+abgr:"Die Arbeiten von 2026 untersuchten Fasertransfer. Hier geht es um die Entstehung von Schäden. Getrennt von E1.",
+opac:["Textilschäden","Schnitt Riss Unterscheidung","textile damage analysis"]},
+{id:"F1",f:"F",lv:2,typ:"Rekonstruktion",
+t:"Von innen oder von außen? Wie zuverlässig zeigt die Verteilung der Glassplitter die Schlagseite?",
+q:"Wie viele Splitter fliegen beim Einschlagen einer Scheibe zur Schlagseite zurück, und wie sicher lässt sich daraus die Seite bestimmen, von der geschlagen wurde?",
+hyp:"H1: Ein kleiner, aber messbarer Anteil der Splitter fliegt zurück; die Mehrheit liegt auf der abgewandten Seite. H2: Bei schwachen Schlägen ist die Verteilung nicht eindeutig.",
+plan:"Bilderrahmenglas in einem Holzrahmen, Auffangflächen auf beiden Seiten. Schlag mit Pendel oder Fallgewicht in verschiedenen Stärken.",
+blind:"Eine zweite Person wählt die Schlagseite verdeckt; die Schülerin bestimmt sie aus Splitterbild und Bruchkanten.",
+mess:"Anzahl, Masse und Wurfweite der Splitter je Seite, Trefferquote, Vergleich Splitterbild gegen Kantenmerkmale.",
+kon:"Mehrere Schläge je Energie, gleiche Glasart.",
+mat:"Bilderrahmenglas, Holzrahmen, Pendel oder Fallgewicht, Folie zum Auffangen, Waage, Maßband.",
+sich:"Schutzbrille, Handschuhe, Abschirmung, Glas sicher entsorgen.",
+stand:"Zur Rückwärtsstreuung von Glassplittern gibt es Studien; die Splitterverteilung allein gilt nicht als sicherer Beweis, deshalb wird sie hier mit den Kantenmerkmalen verglichen.",
+abgr:"Getrennt von F2 (Reihenfolge und Bruchentstehung) und F3 (fingierter Einbruch).",
+opac:["Glasbruch Kriminaltechnik","Glassplitter Verteilung","backward fragmentation glass"]},
+{id:"F2",f:"F",lv:2,typ:"Rekonstruktion",
+t:"Welcher Treffer war zuerst? Prüfung der Regeln zur Reihenfolge und Belastungsrichtung bei Glasbruch",
+q:"Wie zuverlässig zeigen die Kantenregel (Wallner-Linien) und die Rissende-Regel Belastungsrichtung und Reihenfolge mehrerer Beschädigungen bei Haushaltsglas?",
+hyp:"H1: Die Rissende-Regel liefert bei zwei Treffern fast immer die richtige Reihenfolge. H2: Bei dünnem Glas sind die Kantenmerkmale schwer lesbar und führen zu Fehlern.",
+plan:"Glasplatten werden nacheinander an zwei Stellen beschädigt (Stahlkugel, Fallgewicht, Druck), dazu Hitzesprünge als andere Bruchentstehung.",
+blind:"Reihenfolge, Richtung und Ursache legt eine zweite Person verdeckt fest.",
+mess:"Trefferquote für Reihenfolge, Richtung und Ursache, Fehler je Glasart.",
+kon:"Einzeltreffer als Referenz; mehrere Glasdicken.",
+mat:"Glasplatten aus Bilderrahmen, Stahlkugeln, Fallrohr, Heißluftföhn, Lupe, Kamera.",
+sich:"Glas vorher in Folie, Schutzbrille, Handschuhe.",
+stand:"Die Regeln stehen in kriminaltechnischen Lehrbüchern; ihre Fehlerquote bei dünnem Glas ist kaum belegt.",
+abgr:"Getrennt von F1 (Splitterverteilung).",
+opac:["Glasbruch Rissbild","Wallner-Linien","glass fracture sequence"]},
+{id:"F3",f:"F",lv:3,typ:"Rekonstruktion",
+t:"Echter Einbruch oder inszeniert? Prüfung der Spurenlage gegen ein behauptetes Einbruchsgeschehen",
+q:"Lassen sich echte Aufbruchspuren von außen und von innen inszenierte Spuren an Fenster- oder Türmodellen anhand eines Kriterienkatalogs blind unterscheiden?",
+hyp:"H1: Inszenierte Aufbrüche zeigen typische Unstimmigkeiten (Hebelrichtung, Spuren nur innen, unbeschädigte Verriegelung). H2: Wer die Kriterien kennt, kann eine Inszenierung so ausführen, dass sie nicht auffällt.",
+plan:"Alte Fensterflügel oder Türblätter (Schrottplatz, Wertstoffhof) werden von Freiwilligen nach Drehbuch echt oder inszeniert aufgebrochen. Kriterienkatalog aus der Literatur, dann Blindprüfung.",
+blind:"Die Schülerin kennt nicht, welche Szenarien echt sind. Zweite Runde: Inszenierer kennen die Kriterien.",
+mess:"Trefferquote, Fehlerarten, Bedeutung einzelner Kriterien (Häufigkeit).",
+kon:"Mehrere Szenarien je Art, Referenzspuren der Werkzeuge.",
+mat:"Alte Fenster oder Türen, Schraubendreher, Hebel, Kamera, Maßband, Spurenbogen.",
+sich:"Nur mit Aufsicht, Schutzbrille, Handschuhe; Werkzeuge sicher verwahren.",
+stand:"Vorgetäuschte Einbrüche (z. B. Versicherungsbetrug) sind in der Kriminalistik ein bekanntes Problem.",
+abgr:"2026 wurden Hebelwerkzeuge an Holz verglichen. Hier geht es um die Frage, ob die Spurenlage zu einem behaupteten Geschehen passt.",
+opac:["vorgetäuschter Einbruch","Einbruchspuren","staged burglary"]},
+{id:"G1",f:"G",lv:3,typ:"Rekonstruktion",
+t:"Wer hat wen gestreift? Rekonstruktion von Kontaktwinkel und Bewegungsrichtung aus Lack- und Kratzspuren",
+q:"Lassen sich aus Lackabrieb und Kratzspuren an Karosserieteilen die Bewegungsrichtung, der Kontaktwinkel und das Fahrzeug bestimmen, das den Schaden verursacht hat?",
+hyp:"H1: Kratzspuren zeigen die Bewegungsrichtung zuverlässig (Materialanhäufung am Ende). H2: Der Kontaktwinkel lässt sich nur grob abschätzen.",
+plan:"Karosserieteile vom Schrottplatz, ein Teil wird auf einem Rollwagen an einem anderen Teil vorbeigeführt (definierter Winkel, Geschwindigkeit über Rampenhöhe).",
+blind:"Richtung, Winkel und „Unfallgegner“ (verschiedene Lackfarben) legt eine zweite Person fest.",
+mess:"Trefferquote für Richtung, Winkelfehler, Zuordnung des Lacks.",
+kon:"Mehrere Durchgänge pro Einstellung.",
+mat:"Karosserieteile (Kotflügel, Türen) vom Schrottplatz oder aus der Werkstatt, Rollwagen, Rampe, Winkelmesser, Lupe.",
+sich:"Scharfe Blechkanten: Handschuhe; Rollwagen sichern.",
+stand:"Lackspuren werden bei Unfallflucht mit Datenbanken ausgewertet; die Richtungsbestimmung aus Kratzspuren ist Teil der Unfallrekonstruktion.",
+abgr:"Getrennt von G2 (Lackidentifizierung) und G3 (widersprüchliche Schilderungen).",
+opac:["Unfallrekonstruktion","Lackspuren","paint transfer vehicle collision"]},
+{id:"G2",f:"G",lv:2,typ:"Zuordnung",
+t:"Welches Auto war es? Blindzuordnung von Lacksplittern mit Schichtaufbau und einfachen Materialtests",
+q:"Wie zuverlässig lassen sich Lacksplitter unbekannter Herkunft mit Querschnitt-Mikroskopie und Lösemitteltests dem richtigen Fahrzeugteil zuordnen?",
+hyp:"H1: Die Schichtfolge unterscheidet die meisten Fahrzeuge. H2: Gleiche Farbe vom gleichen Hersteller führt zu Verwechslungen.",
+plan:"Proben von 10–15 Karosserieteilen (Schrottplatz, Werkstatt) als Referenz. Querschnitte unter dem Mikroskop, Reaktion auf Lösemittel, Farbe unter Normlicht.",
+blind:"Eine zweite Person stellt unbekannte Splitter her, auch von Teilen ohne Referenz.",
+mess:"Trefferquote, Zahl der Schichten und Schichtdicken, Verwechslungsmatrix.",
+kon:"Mehrere Splitter je Teil, Splitter ohne Gegenstück.",
+mat:"Karosserieteile, Skalpell, Kunstharz oder Wachs zum Einbetten, Mikroskop, Aceton, Ethanol.",
+sich:"Lösemittel nur mit Abzug, keine Flammen; Skalpell vorsichtig.",
+stand:"Kriminaltechniker bestimmen mit Lackdatenbanken Marke und Baujahr; die Arbeit prüft, wie weit man mit Schulmitteln kommt.",
+abgr:"Getrennt von G1 (Bewegung) und G4 (Kunststofffragmente).",
+opac:["Lackspuren Kriminaltechnik","Fahrzeuglack Schichtaufbau","automotive paint examination"]},
+{id:"G3",f:"G",lv:3,typ:"Rekonstruktion",
+t:"Passt die Schilderung zum Schaden? Prüfung widersprüchlicher Unfallbeschreibungen am Modell",
+q:"Erzeugen unterschiedliche behauptete Hergänge (z. B. „beim Rückwärtsfahren gegen den Pfosten“ vs. „von einem anderen Auto angefahren“) unterscheidbare Schadensbilder, und lassen sich Schilderungen damit prüfen?",
+hyp:"H1: Höhe, Richtung und Form der Schäden unterscheiden die Hergänge. H2: Einzelne Szenarien sind nicht unterscheidbar.",
+plan:"Rollwagen mit montiertem Karosserieblech fährt definiert gegen Pfosten, Bordstein oder einen zweiten Wagen; jeweils mit Fotodokumentation und Vermessung.",
+blind:"Eine zweite Person erzeugt Schäden zu „Zeugenschilderungen“, von denen einige falsch sind.",
+mess:"Trefferquote „Schilderung passt / passt nicht“, Merkmalstabelle.",
+kon:"Wiederholung jedes Szenarios.",
+mat:"Karosseriebleche, Rollwagen, Rampe, Pfosten, Maßband, Kamera.",
+sich:"Rollwagen sichern, Handschuhe.",
+stand:"Fingierte Unfälle sind ein bekanntes Feld des Versicherungsbetrugs; Gutachter prüfen die Kompatibilität von Schäden.",
+abgr:"Getrennt von G1 (Streifkontakt).",
+opac:["Kfz-Versicherungsbetrug","Unfallrekonstruktion","staged vehicle accident"]},
+{id:"G4",f:"G",lv:2,typ:"Zuordnung",
+t:"Woher stammt das Bruchstück? Identifizierung von Kunststofffragmenten beschädigter Fahrzeugteile",
+q:"Lassen sich Kunststoffsplitter vom Unfallort mit Passstück-Vergleich und einfachen Materialtests (Dichte durch Schwimmtest, Härte) dem richtigen Fahrzeugteil zuordnen?",
+hyp:"H1: Die Kombination aus Passstück und Dichte ordnet fast alle Fragmente richtig zu. H2: Kleine Fragmente ohne Passkante lassen sich nur dem Material, nicht dem Teil zuordnen.",
+plan:"Scheinwerfer, Stoßfänger, Spiegelgehäuse vom Schrottplatz werden kontrolliert zerbrochen. Dichtebestimmung mit Salz- und Alkohollösungen, Kennzeichnungen (z. B. PP, ABS, PC) auf den Teilen als Referenz.",
+blind:"Gemischte Fragmente verschiedener Teile, auch ohne Gegenstück.",
+mess:"Trefferquote mit und ohne Passkante, Dichtewerte, Verwechslungsmatrix.",
+kon:"Referenzproben je Teil.",
+mat:"Fahrzeugteile, Hammer, Salz, Ethanol, Messzylinder, Waage.",
+sich:"Schutzbrille und Handschuhe beim Zerbrechen.",
+stand:"Kunststoffsplitter werden bei Unfallflucht zur Fahrzeugsuche genutzt.",
+abgr:"Getrennt von G2 (Lack) und E1 (Textil-Passstücke).",
+opac:["Unfallflucht Spuren","Kunststoff Identifizierung","polymer fragment identification"]},
+{id:"G5",f:"G",lv:2,typ:"Experiment",
+t:"Hätte der Fahrer die Person sehen können? Sichtbarkeit von Fußgängern bei Dunkelheit",
+q:"Ab welcher Entfernung erkennen Beobachter im stehenden Auto bei Abblendlicht eine Person, abhängig von Kleidungsfarbe, Reflektoren und Position am Fahrbahnrand?",
+hyp:"H1: Reflektoren vervielfachen die Erkennungsentfernung. H2: Dunkle Kleidung am linken Fahrbahnrand wird erst sehr spät erkannt.",
+plan:"Stehendes Fahrzeug auf einem gesperrten Parkplatz bei Dunkelheit, Abblendlicht an. Eine Person oder Schaufensterpuppe nähert sich langsam; Beobachter melden „erkannt“.",
+blind:"Die Beobachter kennen Kleidung und Position vorher nicht.",
+mess:"Erkennungsentfernung je Bedingung, Mittelwert und Streuung; Vergleich mit dem Anhalteweg bei 30 und 50 km/h.",
+kon:"Gleiches Fahrzeug, gleiche Scheinwerfereinstellung, mehrere Beobachter.",
+mat:"Fahrzeug (Eltern, Fahrschule, Hausmeister), Kleidung, Reflektoren, Maßband, Warnwesten.",
+sich:"Nur auf gesperrtem Gelände, Fahrzeug steht, Motor aus; Aufsicht, Warnwesten.",
+stand:"Unfallgutachter prüfen die Vermeidbarkeit eines Unfalls bei Dunkelheit; es gibt Studien zu Erkennungsentfernungen.",
+abgr:"Neu.",
+opac:["Unfallrekonstruktion Dunkelheit","Erkennbarkeit Fußgänger","pedestrian visibility night"]},
+{id:"G6",f:"G",lv:2,typ:"Experiment",
+t:"Unfallstelle aus Fotos vermessen: Wie genau ist die Fotogrammetrie mit dem Smartphone?",
+q:"Wie genau lassen sich Abstände an einer nachgestellten Unfallstelle (Bremsspuren, Endlagen, Splitterfelder) aus Smartphone-Fotos mit Referenzmaßen rekonstruieren?",
+hyp:"H1: Mit zwei Referenzstrecken und Entzerrung liegt der Fehler unter 5 %. H2: Bei flachem Aufnahmewinkel steigt der Fehler stark.",
+plan:"Nachgestellte Unfallszene mit Kreide auf dem Schulhof, Fotos aus verschiedenen Höhen und Winkeln, Entzerrung mit freier Software, Vergleich mit Maßband.",
+blind:"Die Szene legt eine zweite Person an, die echten Maße bleiben verdeckt.",
+mess:"Abweichung in cm und %, Abhängigkeit von Winkel und Zahl der Referenzpunkte.",
+kon:"Mehrfachmessung mit dem Maßband.",
+mat:"Smartphone, Stativ oder Leiter, Kreide, Maßband, Referenzstäbe, freie Bildbearbeitungs- oder Fotogrammetrie-Software.",
+sich:"Schulhof ohne Verkehr.",
+stand:"Fotogrammetrie ist ein Standardverfahren der Polizei bei Verkehrsunfällen.",
+abgr:"Neu.",
+opac:["Fotogrammetrie Unfall","Unfallaufnahme","photogrammetry accident reconstruction"]},
+{id:"H1",f:"H",lv:3,typ:"Experiment",
+t:"Schwankende statt konstanter Temperatur: Stimmt die Liegezeitberechnung noch?",
+q:"Entwickeln sich Schmeißfliegenlarven bei Tag-Nacht-Schwankungen genauso schnell wie bei konstanter Temperatur mit gleichem Mittelwert, oder verfälschen Schwankungen die Berechnung mit Tagesgradsummen?",
+hyp:"H1: Bei Schwankungen weicht die Entwicklungsdauer von der Vorhersage ab. H0: Die Tagesgradsumme sagt die Entwicklung auch bei Schwankung richtig voraus.",
+plan:"Zwei geschlossene Brutboxen im Schulgebäude: eine konstant (z. B. 22 °C), eine mit Zeitschaltuhr zwischen z. B. 16 und 28 °C. Larven gleicher Herkunft auf gleichem Futter, tägliche Messung.",
+blind:"Larvenlängen werden von Fotos ohne Kennzeichnung der Box gemessen.",
+mess:"Larvenlänge täglich, Zeitpunkt der Verpuppung und des Schlupfs, berechnete gegen beobachtete Tagesgradsumme.",
+kon:"Konstante Box als Kontrolle, Temperaturlogger in beiden Boxen, je mind. 30 Larven.",
+mat:"Zwei Styroporboxen, Reptilien-Heizmatten mit Thermostat (ca. 30–40 € je Box) oder Brutschrank, Zeitschaltuhr, Temperaturlogger, Gläser mit Gaze, lebende Maden aus dem Angelbedarf (das ganze Jahr erhältlich), Rinderleber oder Hackfleisch.",
+sich:"Doppelt geschlossenes System: Glas mit feiner Gaze in einer verschlossenen Kunststoffbox; Aufstellung in der Schule, nicht zu Hause. Am Ende Puppen und Fliegen einfrieren. Geruch: Raum mit der Schule absprechen.",
+stand:"Die Arbeit von 2024 untersuchte konstante Temperaturen. Zu Temperaturschwankungen gibt es Studien mit teils widersprüchlichen Ergebnissen.",
+abgr:"Weiterführung von 2024. Getrennt von H2.",
+opac:["forensische Entomologie","Tagesgradsumme","Calliphora Entwicklung","fluctuating temperature blow fly"]},
+{id:"H2",f:"H",lv:2,typ:"Experiment",
+t:"Wie weit wandern Maden vor der Verpuppung? Bedeutung für die Suche nach Puppen am Fundort",
+q:"Wie weit entfernen sich Schmeißfliegenlarven vor der Verpuppung vom Nahrungssubstrat, abhängig vom Untergrund (Erde, Sand, Stoff, glatter Boden) und der Larvendichte?",
+hyp:"H1: Auf glattem Untergrund wandern Larven weiter, in lockerer Erde graben sie sich nahe am Substrat ein. H2: Hohe Dichte vergrößert die Wanderstrecke.",
+plan:"Flache, ausbruchsichere Wannen mit Rasterboden und unterschiedlichen Untergründen in der beheizten Brutbox. Larven im letzten Stadium werden in die Mitte gesetzt.",
+blind:"Die Puppenpositionen werden von Fotos ausgewertet, ohne dass die Auswertende die Bedingung kennt.",
+mess:"Abstand jeder Puppe vom Substrat, Verteilung, Vergrabungstiefe.",
+kon:"Gleiche Temperatur, gleiche Larvenzahl, Wiederholung.",
+mat:"Wie H1, zusätzlich flache Wannen mit Deckel, Erde, Sand, Stoff, Lineal.",
+sich:"Wie H1: geschlossenes System in der Schule.",
+stand:"Die Wanderung vor der Verpuppung ist bekannt und erschwert die Puppensuche an Fundorten; quantitative Daten für verschiedene Untergründe sind selten.",
+abgr:"Getrennt von H1 und von den früheren Arbeiten zu Temperatur und Gewebezustand.",
+opac:["Verpuppung Wanderung","forensische Entomologie","post-feeding larval dispersal"]},
+{id:"I1",f:"I",lv:2,typ:"Experiment",
+t:"Manipulierte Dopingprobe? Wie zuverlässig decken einfache Prüfwerte verfälschte Urinproben auf?",
+q:"Welche Prüfwerte (Dichte, pH, Temperatur, Kreatinin- und Oxidans-Teststreifen) erkennen welche Manipulation einer Urinprobe, und wo liegen die Erkennungsgrenzen?",
+hyp:"H1: Verdünnung wird über Dichte und Kreatinin erkannt, Oxidationsmittel nur über Spezialstreifen. H2: Geschickte Kombinationen bleiben unentdeckt.",
+plan:"Künstlicher Urin nach Literaturrezept (mit Kreatinin) wird verdünnt oder mit Essig, Bleiche, Salz, Seife versetzt, in mehreren Stufen.",
+blind:"Eine zweite Person stellt 30 verschlüsselte Proben her, darunter unveränderte.",
+mess:"Messwerte je Probe, Trefferquote je Prüfverfahren, Erkennungsgrenzen (ab welcher Verdünnung).",
+kon:"Unveränderte Proben, Kalibrierung der Messgeräte.",
+mat:"Harnstoff, Kreatinin, Salze, Lebensmittelfarbe, Aräometer oder Feinwaage und Messkolben, pH-Meter, Teststreifen für Probenmanipulation (Apotheke oder Laborbedarf).",
+sich:"Bleiche nie mit Säure mischen, Schutzbrille.",
+stand:"Dopingkontrollen prüfen jede Probe auf Manipulation (z. B. Dichte); Manipulationsversuche sind gut dokumentiert.",
+abgr:"Getrennt von I2 und von der Arbeit 2026 zu Störfaktoren bei Immunoassays (dort ging es um den Drogentest selbst).",
+opac:["Dopingkontrolle Manipulation","Urinprobe Verfälschung","urine adulteration doping"]},
+{id:"I2",f:"I",lv:3,typ:"Experiment",
+t:"Das Haar als Tagebuch: Modellversuch zur Einlagerung und Auswaschung von Substanzen in Haaren",
+q:"Wie stark beeinflussen Haarfarbe, Blondierung und Waschen die Einlagerung und Auswaschung eines Modellstoffes in Haaren, und was bedeutet das für die Haaranalyse in Doping- und Drogenkontrollen?",
+hyp:"H1: Dunkles, pigmentreiches Haar lagert mehr ein. H2: Blondiertes Haar nimmt schneller auf und verliert schneller.",
+plan:"Haarsträhnen (Friseur, mit Einverständnis) verschiedener Farbe und Behandlung werden in einer Farbstofflösung (z. B. Methylenblau) als Modellsubstanz eingelegt, danach mehrfach gewaschen. Extraktion und Messung.",
+blind:"Strähnen werden verschlüsselt ausgewertet.",
+mess:"Farbstoffgehalt im Extrakt per Fotometer oder Smartphone-Farbmessung mit Kalibriergerade, Kurven über die Waschzyklen.",
+kon:"Unbehandelte Strähnen, Blindwert ohne Farbstoff.",
+mat:"Haarsträhnen, Methylenblau, Blondiermittel, Shampoo, Fotometer oder Smartphone-App, Bechergläser.",
+sich:"Handschuhe, Blondiermittel nach Anleitung.",
+stand:"Haaranalysen weisen Drogen und Dopingmittel über Monate nach; der Einfluss kosmetischer Behandlung ist ein bekanntes Problem.",
+abgr:"Modellversuch ohne echte Dopingmittel. Getrennt von I1.",
+opac:["Haaranalyse Toxikologie","Dopingnachweis Haar","hair analysis cosmetic treatment"]},
+{id:"I3",f:"I",lv:2,typ:"Zuordnung",
+t:"Was ist das weiße Pulver? Treffsicherheit einer Testkaskade bei unbekannten Proben",
+q:"Wie zuverlässig führt eine Kombination aus Reagenztests (ESA-Tests) und einfachen Prüfungen (Löslichkeit, pH, Schmelzverhalten, Flammenfärbung) zur richtigen Identifizierung unbekannter legaler Pulver und Gemische?",
+hyp:"H1: Einzelne Reagenztests verwechseln Stoffe, die Kaskade senkt die Fehlerquote deutlich. H2: Bei Gemischen versagt die Kaskade häufig.",
+plan:"Referenzreihe mit legalen Stoffen (z. B. Paracetamol, Acetylsalicylsäure, Ibuprofen, Koffein, Zucker, Stärke, Natron, Gips, Milchpulver). Entwicklung eines Entscheidungsbaums, dann Blindtest.",
+blind:"Eine zweite Person (z. B. Lehrkraft) gibt 20 verschlüsselte Proben aus, darunter Gemische.",
+mess:"Trefferquote, Fehlerarten, Zahl der nötigen Tests pro Probe.",
+kon:"Referenzproben, Blindwert ohne Probe.",
+mat:"Vorhandene ESA-Tests, legale Vergleichsstoffe, Chemiesammlung (Reagenzgläser, Indikator, Brenner).",
+sich:"Reagenztests enthalten teils konzentrierte Säuren: nur mit Lehrkraft, Schutzbrille, Handschuhe. Keine illegalen oder als Forschungschemikalien beworbenen Stoffe verwenden.",
+stand:"Die Arbeit von 2025 untersuchte Kreuzreaktionen bei Drogentests. Schnelltests gelten als Vortest, nicht als Beweis.",
+abgr:"Weiterführung: Entscheidungsstrategie und Fehlerquote mit legalen Stoffen. Getrennt von I4.",
+opac:["Reagenztest Drogen","forensische Chemie Identifizierung","presumptive color test reliability"]},
+{id:"I4",f:"I",lv:2,typ:"Experiment",
+t:"Versteckt im Gemisch: Ab welchem Anteil übersehen Reagenztests einen Stoff?",
+q:"Wie stark verringern Streckmittel die Nachweisbarkeit eines Stoffes in Reagenztests, und überdecken manche Beimischungen die Farbreaktion?",
+hyp:"H1: Unter einer bestimmten Konzentration ist die Reaktion nicht mehr erkennbar. H2: Farbige oder reaktive Beimischungen verfälschen das Ergebnis stärker als neutrale.",
+plan:"Ein legaler Modellstoff, auf den ein vorhandener Test reagiert, wird mit Zucker, Stärke, Koffein oder Paracetamol in Stufen von 100 % bis 1 % gemischt.",
+blind:"Proben werden verschlüsselt, die Farbbewertung erfolgt durch zwei Personen.",
+mess:"Farbintensität (Foto, Farbwert), Nachweisgrenze je Streckmittel.",
+kon:"Reiner Stoff, reines Streckmittel, Blindwert.",
+mat:"Vorhandene ESA-Tests, Feinwaage, legale Stoffe, Fotobox.",
+sich:"Wie I3.",
+stand:"Streckmittel und ihre Wirkung auf Schnelltests werden in der Drug-Checking-Forschung diskutiert.",
+abgr:"Getrennt von I3 (Identifizierung).",
+opac:["Streckmittel","Reagenztest Nachweisgrenze","adulterants colour test"]},
+{id:"J1",f:"J",lv:2,typ:"Experiment",
+t:"Echter Honig oder gestreckt? Wie gut erkennen Schulmethoden Zuckersirup im Honig?",
+q:"Ab welchem Sirupanteil zeigen Refraktometrie, Leitfähigkeit, Lugol-Test (Stärkesirup) und Pollenzählung eine Verfälschung, und welche Methode ist am zuverlässigsten?",
+hyp:"H1: Pollenzahl und Leitfähigkeit sinken proportional zum Sirupanteil und zeigen Verfälschungen ab etwa 20 %. H2: Der Brechungsindex unterscheidet Sirup kaum.",
+plan:"Echte Honige (verschiedene Sorten, auch aus der Region) werden mit Reis-, Mais- oder Invertzuckersirup in Stufen gestreckt.",
+blind:"20 verschlüsselte Proben, auch gekaufte Honige unbekannter Qualität.",
+mess:"Messwerte je Methode, Nachweisgrenzen, Trefferquote.",
+kon:"Reine Honige, reine Sirupe.",
+mat:"Honige, Sirupe, Refraktometer (günstig erhältlich), Leitfähigkeitsmessgerät, Lugolsche Lösung, Mikroskop, Zentrifuge oder Absetzen.",
+sich:"Unbedenklich.",
+stand:"Honig gehört zu den am häufigsten verfälschten Lebensmitteln; Behörden nutzen Isotopen- und Spezialanalysen, deren Ergebnisse man mit Schulmethoden vergleichen kann.",
+abgr:"Getrennt von J2.",
+opac:["Honigverfälschung","Lebensmittelbetrug","honey adulteration detection"]},
+{id:"J2",f:"J",lv:2,typ:"Zuordnung",
+t:"Oregano mit Fremdblättern? Mikroskopische Identifizierung von Verfälschungen in Gewürzen",
+q:"Wie zuverlässig erkennt man unter dem Mikroskop Fremdbeimischungen (z. B. Olivenblätter, Myrte, Sumach) in getrocknetem Oregano, und ab welchem Anteil?",
+hyp:"H1: Haare und Zellstrukturen ermöglichen eine sichere Erkennung ab etwa 10 %. H2: Bei fein gemahlener Ware sinkt die Trefferquote stark.",
+plan:"Referenzpräparate von Oregano und möglichen Beimischungen, Merkmalskatalog. Mischungen in Stufen, gerebelt und gemahlen. Zusätzlich Untersuchung gekaufter Proben.",
+blind:"Verschlüsselte Mischungen und Kaufproben.",
+mess:"Anteil fremder Partikel pro Präparat (Zählung), Nachweisgrenze, Trefferquote.",
+kon:"Reiner Oregano, reine Beimischungen.",
+mat:"Gewürze, Olivenblätter (Tee), Mikroskop, Objektträger, Chloralhydrat-Ersatz (z. B. Glycerin oder Wasser).",
+sich:"Unbedenklich.",
+stand:"Verfälschungen bei Oregano sind gut dokumentiert; Lebensmittelkontrolleure nutzen Mikroskopie.",
+abgr:"Getrennt von J1.",
+opac:["Gewürzverfälschung","Lebensmittelmikroskopie","oregano adulteration"]},
+{id:"K1",f:"K",lv:2,typ:"Experiment",
+t:"KI-Detektoren im Härtetest: Wie stark senken Kompression und Bearbeitung die Erkennung von KI-Bildern?",
+q:"Wie oft erkennen frei verfügbare Detektoren echte und KI-generierte Bilder richtig, und wie stark sinkt die Trefferquote nach Messenger-Versand, Screenshot, Zuschneiden oder Filter?",
+hyp:"H1: Unbearbeitete KI-Bilder werden meist erkannt, nach Bearbeitung sinkt die Trefferquote deutlich. H2: Echte Fotos werden nach starker Kompression häufiger fälschlich als KI eingestuft.",
+plan:"Bildsatz aus je 30 eigenen Fotos und 30 KI-Bildern gleicher Motive, fünf Bearbeitungsstufen, drei Detektoren.",
+blind:"Bilder werden mit Zufallsnamen versehen; die Zuordnung liegt bei einer zweiten Person.",
+mess:"Trefferquote, falsch-positive und falsch-negative Rate je Detektor und Stufe, Verwechslungsmatrix.",
+kon:"Unbearbeitete Bilder, Wiederholung derselben Abfrage.",
+mat:"Smartphone, kostenloser Bildgenerator, frei verfügbare Detektoren, Tabellenkalkulation.",
+sich:"Nur eigene, unverfängliche Motive, keine echten Personen.",
+stand:"Studien zeigen, dass Detektoren nach Kompression stark nachlassen; die Werkzeuge ändern sich laufend.",
+abgr:"Getrennt von K2 (Audio) und K3 (Menschen als Prüfer).",
+opac:["Bildforensik","Deepfake Erkennung","AI generated image detection robustness"]},
+{id:"K2",f:"K",lv:3,typ:"Experiment",
+t:"Echte Stimme oder Klon? Erkennung KI-geklonter Stimmen mit Spektralanalyse im Vergleich zum Gehör",
+q:"Unterscheiden sich echte Sprachaufnahmen und KI-Klone in messbaren Merkmalen (Atempausen, Frequenzverlauf, Rauschen), und erkennt die Spektralanalyse sie besser als menschliche Zuhörer?",
+hyp:"H1: Klone zeigen weniger Atemgeräusche und gleichmäßigere Pausen. H2: Nach Telefonkompression verschwinden die Unterschiede.",
+plan:"Aufnahmen von Freiwilligen (mit Einverständnis), Klone mit frei verfügbarem Werkzeug. Analyse mit Audacity oder Praat, parallel Hörtest.",
+blind:"Aufnahmen verschlüsselt; Hörer und Analyse kennen die Zuordnung nicht.",
+mess:"Merkmalswerte, Trefferquote Analyse gegen Hörer, Einfluss der Kompression.",
+kon:"Mehrere Aufnahmen derselben Person.",
+mat:"Mikrofon oder Smartphone, Stimmwerkzeug, Audacity oder Praat (kostenlos), Fragebogen.",
+sich:"Nur Stimmen mit schriftlichem Einverständnis, Klone nach der Arbeit löschen.",
+stand:"Audio-Deepfakes werden für Schockanrufe genutzt; die Forschung zur Erkennung wächst rasant.",
+abgr:"Getrennt von K1 (Bilder).",
+opac:["forensische Phonetik","Stimmklon Erkennung","audio deepfake detection"]},
+{id:"K3",f:"K",lv:2,typ:"Experiment mit Versuchspersonen",
+t:"Deepfake oder echt? Erkennen Menschen manipulierte Videos nach einer kurzen Schulung besser?",
+q:"Steigert eine fünfminütige Schulung zu typischen Merkmalen die Erkennungsrate von Deepfake-Videos, oder erhöht sie nur das Misstrauen gegenüber echten Videos?",
+hyp:"H1: Die Trefferquote steigt, aber auch die Zahl der Fehlalarme. H0: Die Schulung hat keinen Effekt.",
+plan:"Eigene kurze Videos (mit Einverständnis), Face-Swap mit frei verfügbarer App, Gruppen mit und ohne Schulung.",
+blind:"Zufällige Reihenfolge, zufällige Gruppen.",
+mess:"Trefferquote, Fehlalarmrate, Sicherheit; Gruppenvergleich.",
+kon:"Gruppe ohne Schulung, echte Videos.",
+mat:"Smartphone, Face-Swap-App, Fragebogen.",
+sich:"Nur Gesichter mit schriftlichem Einverständnis, Videos nach der Arbeit löschen.",
+stand:"Studien zeigen, dass Menschen Deepfakes oft kaum besser als zufällig erkennen.",
+abgr:"Getrennt von K1 und K2 (technische Erkennung).",
+opac:["Deepfake","Medienkompetenz Erkennung","human deepfake detection"]},
+{id:"K4",f:"K",lv:3,typ:"Zuordnung",
+t:"Welches Handy hat das Foto gemacht? Zuordnung von Fotos zur Kamera über das Sensorrauschen",
+q:"Lassen sich Fotos über den „Fingerabdruck“ des Kamerasensors (Sensorrauschen) dem richtigen Smartphone zuordnen, auch nach Versand über Messenger?",
+hyp:"H1: Unbearbeitete Fotos lassen sich sicher zuordnen. H2: Nach Messenger-Kompression sinkt die Trefferquote stark.",
+plan:"5–8 Smartphones, je 50 Fotos einer gleichmäßigen Fläche zur Bestimmung des Sensorrauschens, dann Testfotos. Auswertung mit einem frei verfügbaren Skript (z. B. in Python).",
+blind:"Eine zweite Person liefert 40 unbekannte Testfotos.",
+mess:"Korrelationswerte, Trefferquote, Einfluss der Kompression.",
+kon:"Fotos derselben Kamera zu verschiedenen Zeiten.",
+mat:"Smartphones von Freiwilligen, PC, Python mit freien Bibliotheken.",
+sich:"Nur eigene oder freigegebene Geräte und unverfängliche Motive.",
+stand:"Die Kamerazuordnung über das Sensorrauschen ist ein etabliertes Verfahren der Bildforensik.",
+abgr:"Getrennt von K5 (Profile) und K1 (KI-Bilder).",
+opac:["Bildforensik Kamera","Sensorrauschen PRNU","camera source identification"]},
+{id:"K5",f:"K",lv:2,typ:"Zuordnung",
+t:"Wer steckt hinter dem Profil? Welche Merkmale entlarven gefälschte Onlineprofile?",
+q:"Mit welchen Merkmalen (Bild-Rückwärtssuche, Metadaten, Erstellungsdatum, Sprachmuster, Aktivitätszeiten) lassen sich gefälschte Profile erkennen und einer Person zuordnen, die mehrere Profile betreibt?",
+hyp:"H1: Sprachmuster und Aktivitätszeiten verraten zusammengehörige Profile. H2: Einzelne Merkmale reichen nicht, erst die Kombination ist aussagekräftig.",
+plan:"Testsammlung aus nachgebauten Profilsteckbriefen (offline, deutlich als Testmaterial gekennzeichnet), geschrieben von mehreren Freiwilligen. Entwicklung eines Prüfschemas.",
+blind:"Die Zuordnung der Profile zu ihren Autoren kennt nur eine zweite Person.",
+mess:"Trefferquote der Autorenzuordnung, Bedeutung einzelner Merkmale.",
+kon:"Mehrere Texte je Autor.",
+mat:"Textsammlung, Tabellenkalkulation, ggf. freie Werkzeuge zur Textanalyse.",
+sich:"Keine echten Profile anlegen oder ausforschen. Anlass für die Debatte über Fake-Profile: Collien Fernandes hat ihrem Ex-Mann im März 2026 öffentlich vorgeworfen, über Jahre Fake-Profile in ihrem Namen betrieben zu haben. Er weist die Vorwürfe zurück, die Ermittlungen laufen, es gilt die Unschuldsvermutung. Vor Beginn den aktuellen Stand prüfen und Fakten, Vorwürfe und Verfahrensstand trennen.",
+stand:"Autorenerkennung (Stilometrie) und die Analyse von Fake-Accounts sind Forschungsfelder der digitalen Forensik.",
+abgr:"Getrennt von K4 (Kamerazuordnung).",
+opac:["Identitätsdiebstahl digital","Fake-Profile","Stilometrie Autorenerkennung","authorship attribution"]},
+{id:"L1",f:"L",lv:2,typ:"Entwicklung und Evaluation",
+t:"Forensischer Escape Room: Fördert ein an einem echten Fall orientierter Escape Room das Verständnis von Indizienketten?",
+q:"Lösen Teilnehmende nach dem Escape Room Aufgaben zur Bewertung von Spuren und Indizien besser als eine Vergleichsgruppe mit Arbeitsblatt, und welche Stationen bereiten die größten Schwierigkeiten?",
+hyp:"H1: Die Escape-Room-Gruppe schneidet im Nachtest besser ab. H2: Stationen mit Messung (z. B. Blutspurenwinkel) sind schwieriger als Stationen mit Nachweisreaktion.",
+plan:"Entwicklung von 5–7 Stationen (Fingerabdruck, Blutspur, Substanznachweis mit legalen Stoffen, Fasern, Dokumente, physikalische Rekonstruktion, Indizienkette) entlang einer zusammenhängenden Geschichte. Test mit Gruppen, Vor- und Nachtest.",
+blind:"Zufällige Zuteilung zu Escape Room oder Arbeitsblatt; Nachtest wird verschlüsselt ausgewertet.",
+mess:"Punkte im Vor- und Nachtest, Lösungszeit je Station, Hilfekarten, Fragebogen.",
+kon:"Vergleichsgruppe mit gleichen Inhalten als Arbeitsblatt.",
+mat:"Material für die Stationen aus der Sammlung (Luminol, Schweineblut, Testkits mit legalen Stoffen), Kisten, Schlösser.",
+sich:"Chemische Stationen nur mit sicheren Stoffen oder vorbereiteten Ergebnissen.",
+stand:"Escape Rooms werden in der Lehre zunehmend eingesetzt und evaluiert.",
+abgr:"Einzige Arbeit dieses Typs; die Stationen dürfen Themen anderer Facharbeiten nur anreißen.",
+opac:["Escape Room Lernen","Gamification Evaluation","forensic science education"]}
+];
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const OPAC=t=>"https://opac.lbs-osnabrueck.gbv.de/DB=1/CMD?ACT=SRCHA&IKT=1016&SRT=YOP&TRM="+encodeURIComponent(t);
+const FINDER="https://hubi-bot.github.io/Frau-Huber/themenfinder";
+const KEY="ffThemenboerse1";
+let S={ch:0,pg:0,fav:[],f:{},open:""};
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2000)};
+const dots=n=>"●".repeat(n)+"○".repeat(3-n);
+const card=x=>{const F=FELDER[x.f],star=S.fav.includes(x.id);const rows=[["Hypothesen",x.hyp],["Versuchsplan",x.plan],["Unbekannte Proben",x.blind],["Messung und Auswertung",x.mess],["Kontrollen",x.kon],["Material",x.mat],["Sicherheit",x.sich],["Forschungsstand",x.stand],["Abgrenzung",x.abgr]];
+return`<article class="idea${S.open===x.id?" focus":""}" id="t-${x.id}"><button class="star" data-fav="${x.id}" aria-pressed="${star}" aria-label="Thema merken">★</button><div class="meta"><span class="tag">${x.id}</span><span class="pill"><i style="background:${F.c}"></i>${F.n}</span><span class="tag g">${x.typ}</span><span>Anspruch <span class="lv">${dots(x.lv)}</span></span></div><h3>${esc(x.t)}</h3><p class="small" style="color:var(--ink)">${esc(x.q)}</p><details${S.open===x.id?" open":""}><summary>Versuchsplan, Material und Forschungsstand</summary><dl class="facts">${rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join("")}<dt>Literatur</dt><dd><div class="opac">${x.opac.map(t=>`<a href="${OPAC(t)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div></dd></dl></details><div class="row"><button class="btn small main" data-take="${x.id}">Im Themenfinder weiterplanen ▶</button></div></article>`};
+const list=()=>{const f=S.f,q=(f.q||"").toLowerCase().trim();const l=THEMEN.filter(x=>(!q||(x.t+" "+x.q+" "+x.plan).toLowerCase().includes(q))&&(!f.feld||x.f===f.feld)&&(!f.typ||x.typ===f.typ)&&(!f.lv||x.lv===+f.lv));
+return`<p class="small" style="background:var(--sheet);width:fit-content;padding:2px 8px;border-radius:6px">${l.length} von ${THEMEN.length} Themen</p>`+(l.length?l.map(card).join(""):`<div class="empty">Keine Themen für diese Auswahl.</div>`)};
+const typen=[...new Set(THEMEN.map(t=>t.typ))];
+const CH=[
+{n:"So geht's",c:"var(--c1)",p:[["Die Themenbörse",()=>`<div class="card warncard"><h3>Wozu diese Lernumgebung?</h3><p>Hier findest du ausgearbeitete Themen deiner Lehrkraft mit konkreten Forschungsfragen. Du nutzt sie, wenn du mit der eigenen Themensuche im Themenfinder nicht weiterkommst oder eine Idee vertiefen willst.</p></div><div class="grid2">${[["Jedes Thema nur einmal","Jedes Thema wird nur an eine Person vergeben. Ähnliche Themen sind so abgegrenzt, dass mehrere unabhängig arbeiten können. Achte auf den Punkt „Abgrenzung“."],["Ein Startpunkt, keine fertige Arbeit","Der Versuchsplan ist ein Vorschlag. Deine Aufgabe: ihn anpassen, jede Entscheidung begründen und selbst durchführen."],["Unbekannte Proben","Fast jedes Thema arbeitet mit Proben, deren Lösung du nicht kennst. Eine zweite Person (Mitschüler, Eltern, Lehrkraft) stellt sie für dich her."],["Weiterplanen","Mit „Im Themenfinder weiterplanen“ wird das Thema in die Planungswerkstatt des Themenfinders übernommen. Dort prüfst du es und erstellst deinen Steckbrief."]].map(x=>`<div class="card"><h3>${x[0]}</h3><p class="small" style="color:var(--ink)">${x[1]}</p></div>`).join("")}</div><div class="card rule"><h3>Vergabe</h3><p>Merke dir Themen mit ★ und sprich deine Wunschthemen mit deiner Lehrkraft ab. Erst dann ist ein Thema vergeben.</p></div>`]]},
+{n:"Themen",c:"var(--c7)",p:[["Alle Themen",()=>{const f=S.f;return`<div class="chips">${[["","Alle"],...Object.entries(FELDER).map(([k,v])=>[k,v.n])].map(([k,v])=>`<button class="btn small${(f.feld||"")===k?" main":""}" data-feld="${k}">${esc(v)}</button>`).join("")}</div><div class="filters" style="grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) minmax(0,1fr)"><input type="search" data-f="q" value="${esc(f.q||"")}" placeholder="Suchen, z. B. Schmauch, Honig, Deepfake" aria-label="Themen durchsuchen"><select data-f="typ" aria-label="Art"><option value="">Alle Arten</option>${typen.map(t=>`<option${f.typ===t?" selected":""}>${t}</option>`).join("")}</select><select data-f="lv" aria-label="Anspruch"><option value="">Jeder Anspruch</option>${[2,3].map(n=>`<option value="${n}"${f.lv==n?" selected":""}>${dots(n)}</option>`).join("")}</select></div><div id="list" class="pbody">${list()}</div>`}]]},
+{n:"Meine Auswahl",c:"var(--c6)",p:[["Gemerkte Themen",()=>{const l=THEMEN.filter(x=>S.fav.includes(x.id));return l.length?`<p class="say">Diese Themen hast du dir gemerkt. Sprich sie mit deiner Lehrkraft ab, am besten mit Erst- und Zweitwunsch.</p>${l.map(card).join("")}<div class="row"><button class="btn" id="copyFav">Liste kopieren</button></div>`:`<div class="empty">Noch nichts gemerkt. Tippe bei einem Thema auf ★.</div>`}]]}
+];
+const flat=CH.flatMap((c,ci)=>c.p.map((p,pi)=>[ci,pi]));
+const render=()=>{if(!CH[S.ch])S.ch=0;if(!CH[S.ch].p[S.pg])S.pg=0;const c=CH[S.ch],p=c.p[S.pg];document.documentElement.style.setProperty("--tab",c.c);
+$("#tabs").innerHTML=CH.map((x,i)=>`<button class="rtab" role="tab" aria-selected="${i===S.ch}" style="background:${x.c}" data-ch="${i}"><span class="n">${i+1}</span>${x.n}</button>`).join("");
+$("#stat").innerHTML=`<b>${THEMEN.length}</b> Themen · <b>★ ${S.fav.length}</b> gemerkt`;
+const k=flat.findIndex(f=>f[0]===S.ch&&f[1]===S.pg),last=k===flat.length-1;
+$("#page").innerHTML=`<div class="chap">Kapitel ${S.ch+1} · ${c.n}</div><h2 class="ptitle">${p[0]}</h2><div class="pbody">${p[1]()}</div><div class="pager"><button class="btn" data-nav="-1"${k===0?" disabled":""}>◀ Zurück</button><span class="pcount" style="margin:0 auto">Kapitel ${S.ch+1} von ${CH.length}</span><button class="btn main" data-nav="1"${last?" disabled":""}>${last?"Weiter ▶":`Weiter: ${CH[S.ch+1].n} ▶`}</button></div>`;
+save();if(S.open){const el=document.getElementById("t-"+S.open);if(el)el.scrollIntoView({block:"start"})}};
+const go=(ch,pg)=>{S.ch=ch;S.pg=pg;S.open="";render();window.scrollTo({top:0})};
+document.addEventListener("click",e=>{const t=e.target.closest("button,a");if(!t)return;
+if(t.dataset.ch!=null){go(+t.dataset.ch,0);return}
+if(t.dataset.nav){const k=flat.findIndex(f=>f[0]===S.ch&&f[1]===S.pg)+(+t.dataset.nav);if(flat[k])go(flat[k][0],flat[k][1]);return}
+if(t.dataset.feld!=null){S.f.feld=t.dataset.feld;save();render();return}
+if(t.dataset.fav){const id=t.dataset.fav;S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];t.setAttribute("aria-pressed",S.fav.includes(id));save();$("#stat").innerHTML=`<b>${THEMEN.length}</b> Themen · <b>★ ${S.fav.length}</b> gemerkt`;return}
+if(t.dataset.take){const x=THEMEN.find(y=>y.id===t.dataset.take);const w={Art:x.typ==="Experiment mit Versuchspersonen"?"S":"E",Spur:"",Verf:"",Bezug:"",Frage:x.q,Modell:"",Uv:"",Stufen:"",Av:x.mess,Kon:x.kon,Blind:x.blind,Wdh:"",Mat:x.mat,Hyp:x.hyp,Alt:"",Titel:x.t};
+try{localStorage.setItem("ffBoerseImport",JSON.stringify({id:x.id,w}));location.href=FINDER}catch(err){toast("Übernahme nicht möglich")}return}
+if(t.id==="copyFav"){const s="Meine Wunschthemen aus der Themenbörse:\n"+THEMEN.filter(x=>S.fav.includes(x.id)).map(x=>`${x.id}: ${x.t}`).join("\n");const ok=()=>toast("Kopiert");if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(ok,()=>toast("Kopieren nicht möglich"));return}
+if(t.id==="resetBtn"){$("#resetBox").hidden=false;return}
+if(t.id==="resetNo"){$("#resetBox").hidden=true;return}
+if(t.id==="resetYes"){try{localStorage.removeItem(KEY)}catch(err){}location.reload();return}
+});
+document.addEventListener("input",e=>{const t=e.target;if(t.dataset.f){S.f[t.dataset.f]=t.value;save();$("#list").innerHTML=list()}});
+render();
+}
+
+</script>
+</body>
+</html>
