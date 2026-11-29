@@ -191,7 +191,7 @@ table.cmp td:nth-child(4){color:var(--muted)}
 .kette{margin:0;padding-left:22px;display:grid;gap:6px;color:var(--ink)}
 .kette li::marker{color:var(--pink);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
+.stich{display:grid;gap:14px}.sg h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1rem}.sg h3 i{width:12px;height:12px;border-radius:3px;background:var(--c)}.kw{font:inherit;font-size:.92rem;padding:5px 11px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}.kw.on{background:var(--c);color:#111;font-weight:600}.kw:focus-visible{outline:2px solid var(--pink);outline-offset:2px}</style>
 </head>
 <body>
 <main class="book">
@@ -338,6 +338,20 @@ EX[1].beob=[
 ["Stärke des Leuchtens","Vergleich mit der Kontrollprobe","0 (kein) bis 3 (wie Kontrolle)"],
 ["Dauer des Leuchtens","Stoppuhr","in Sekunden"],
 ["Form der Spur erkennbar","Foto im Nachtmodus","scharf / verwaschen / nicht erkennbar"]];
+/* Stichwörter für die Inspiration: nur Begriffe, keine Themen */
+const STICH=[
+{n:"Leichen und Liegezeit",c:"#9ccc65",w:["Verwesung","Mumifizierung","Fettwachs","Totenflecken","Leichenstarre","Abkühlung","Fliegenmaden","Puppenhüllen","Wasserleiche","Vergraben","Liegezeit"]},
+{n:"Blut",c:"#ff6b64",w:["Bluttropfen","Spritzmuster","Wischspuren","Antrocknen","Alter einer Blutspur","Luminol","Reinigungsmittel","Hitze und Brand","Blut auf Stoff","Kunstblut"]},
+{n:"Schuss und Wunde",c:"#ff7a4d",w:["Schmauch","Schussbahn","Einschuss und Ausschuss","Wundkanal","Gelatine","Stichverletzung","Werkzeugspuren"]},
+{n:"Fingerabdrücke und Körpermerkmale",c:"#ab85e8",w:["latente Spuren","Poren","Spurenalter","Fingerabdruck-Attrappe","Handschuhe","Fingerabdrucksensor","Gesichtserkennung","Gangbild"]},
+{n:"Fasern, Stoffe, Material",c:"#e0ae45",w:["Faserspuren","Haare","Stichdefekt","Riss oder Schnitt","Stofffragmente","Klebeband","Kunststoffsplitter","Lacksplitter"]},
+{n:"Einbruch",c:"#4fc3c9",w:["Glasbruch","Splitter","Hebelspuren","Schuhabdrücke","Schlösser","Handschuhabdrücke"]},
+{n:"Gifte, Drogen, Doping",c:"#f06292",w:["Schnelltest","Streckmittel","Nachweisgrenze","Pflanzengifte","Urinprobe","Manipulation einer Probe","Doping"]},
+{n:"Lebensmittel",c:"#ffb74d",w:["Honig","Olivenöl","Gewürze","Safran","Herkunft","Verdünnung","Etikettenschwindel"]},
+{n:"Dokumente und Geld",c:"#c9a227",w:["Handschrift","Unterschrift","Tinte","Radierung","Eindruckspuren","verkohltes Papier","Falschgeld","Sicherheitsmerkmale"]},
+{n:"Digital und KI",c:"#64b5f6",w:["Deepfake","Stimmklon","KI-Betrüger","Schockanruf","Phishing","Fake-Profil","Metadaten","Bildmanipulation","KI-Detektor","Passwörter"]},
+{n:"Menschen und Wahrnehmung",c:"#5aa9ec",w:["Zeugenaussage","Erinnerung","Gegenüberstellung","Phantombild","Lügenerkennung","Vorurteil","Bestätigungsfehler","Falschgeständnis","Stress"]},
+{n:"Erde, Pflanzen, Umwelt",c:"#81c784",w:["Bodenspuren","Pollen","Schuhsohle","Pflanzenteile","Wetter","Tierfraß","Wasser"]}];
 
 </script>
 <script>
@@ -349,7 +363,7 @@ const ARTA={E:"Experimentell",S:"Empirische Studie",L:"Literatur"};
 const KEY="ffThemenfinder6";
 let S={ch:0,pg:0,ex:"verwesung",st:0,ideen:["","",""],favA:[],quiz:{},af:{},scf:{},self:{},w:{Art:"E",man:{}}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d)S=Object.assign(S,d)}catch(e){}
-if(!S.w||typeof S.w!=="object")S.w={Art:"E",man:{}};if(!S.w.man)S.w.man={};if(!Array.isArray(S.ideen))S.ideen=["","",""];if(!S.lit||typeof S.lit!=="object")S.lit={};S.lit=Object.assign({sw:["","","",""],fu:[],chk:{}},S.lit);
+if(!S.w||typeof S.w!=="object")S.w={Art:"E",man:{}};if(!S.w.man)S.w.man={};if(!Array.isArray(S.ideen))S.ideen=["","",""];if(!Array.isArray(S.kw))S.kw=[];if(!S.lit||typeof S.lit!=="object")S.lit={};S.lit=Object.assign({sw:["","","",""],fu:[],chk:{}},S.lit);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove("on"),2000)};
 const filled=v=>String(v||"").trim().length>=8;
@@ -435,9 +449,10 @@ const CH=[
 ["Typische Fehler",()=>list1([["Zu breit","„Blut am Tatort“ ist ein Fachgebiet, keine Frage."],["Trivial","Die Antwort steht schon in der Fachliteratur, z. B. „Luminol reagiert mit Blut“."],["Nur Demonstration","Etwas vorführen, ohne etwas Neues herauszufinden."],["Nicht messbar","Es gibt am Ende nichts, das man vergleichen kann."],["Nur Literatur","Zusammenfassen, was andere herausgefunden haben."],["Theorie ohne Bezug zum Experiment","Im theoretischen Teil steht alles Mögliche zum Thema, aber nicht das, was du für Planung, Durchführung und Deutung brauchst. So entfernst du dich von deiner Frage."]].map(x=>`<div class="card" style="max-width:none"><h3>${x[0]}</h3><p class="small" style="color:var(--ink)">${x[1]}</p></div>`))],
 ["Teste dich",()=>`<p class="say">Tippe jeweils die bessere Antwort an.</p>${QUIZ.map((t,ti)=>{const a=S.quiz[ti];return`<div class="task${a!=null&&t.o[a][1]?" solved":""}"><h3><span class="task-no">Aufgabe ${ti+1}</span>${t.q}</h3><div class="opts">${t.o.map((o,oi)=>`<button class="opt${a===oi?(o[1]?" right":" wrong"):""}" data-quiz="${ti}:${oi}">${esc(o[0])}${a===oi?`<span class="why">${o[1]?"✓ ":"✗ "}${esc(o[2])}</span>`:""}</button>`).join("")}</div></div>`}).join("")}${bridge("Du weißt jetzt, was ein Facharbeitsthema leisten muss.","Du blätterst durch die Themen früherer Jahrgänge.")}`]]},
 {n:"Inspiration",c:"var(--c2)",p:[
-["Themen der letzten Jahre",()=>{const f=S.af||{};return`${why("Schau dir an, welche Themen es schon gab. Sie sind vergeben, außer jemand findet eine deutlich weiterführende Frage. Markiere mit ♥, was dich anspricht, und frag dich: Was hätte man darüber hinaus noch untersuchen können?")}<div class="filters"><input type="search" data-af="q" value="${esc(f.q||"")}" placeholder="Suchen" aria-label="Archiv durchsuchen"><select data-af="k" aria-label="Bereich"><option value="">Alle Bereiche</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}"${f.k===k?" selected":""}>${c.n}</option>`).join("")}</select><select data-af="a" aria-label="Art"><option value="">Alle Arten</option>${Object.entries(ARTA).map(([k,v])=>`<option value="${k}"${f.a===k?" selected":""}>${v}</option>`).join("")}</select><select data-af="f" aria-label="Favoriten"><option value="">Alle Themen</option><option value="1"${f.f==="1"?" selected":""}>Nur ♥ Favoriten</option></select></div><div class="arch" id="arch">${archList()}</div>${bridge("Du hast gesehen, was es schon gab.","Du schreibst deine eigenen Ideen auf.")}`}]]},
+["Themen der letzten Jahre",()=>{const f=S.af||{};return`${why("Schau dir an, welche Themen es schon gab. Sie sind vergeben, außer jemand findet eine deutlich weiterführende Frage. Markiere mit ♥, was dich anspricht, und frag dich: Was hätte man darüber hinaus noch untersuchen können?")}<div class="filters"><input type="search" data-af="q" value="${esc(f.q||"")}" placeholder="Suchen" aria-label="Archiv durchsuchen"><select data-af="k" aria-label="Bereich"><option value="">Alle Bereiche</option>${Object.entries(CATS).map(([k,c])=>`<option value="${k}"${f.k===k?" selected":""}>${c.n}</option>`).join("")}</select><select data-af="a" aria-label="Art"><option value="">Alle Arten</option>${Object.entries(ARTA).map(([k,v])=>`<option value="${k}"${f.a===k?" selected":""}>${v}</option>`).join("")}</select><select data-af="f" aria-label="Favoriten"><option value="">Alle Themen</option><option value="1"${f.f==="1"?" selected":""}>Nur ♥ Favoriten</option></select></div><div class="arch" id="arch">${archList()}</div>${bridge("Du hast gesehen, was es schon gab.","Du schreibst deine eigenen Ideen auf.")}`},
+["Stichwörter zum Weiterdenken",()=>`${why("Hier findest du Stichwörter, keine fertigen Themen. Eines davon kann der Anfang deiner eigenen Idee werden.")}<p class="say">Tippe an, was dich neugierig macht. Frag dich dann: Was weiß ich darüber noch nicht? Was könnte bei Ermittlungen dazu schiefgehen? Deine markierten Stichwörter siehst du später auf deinem Ideenzettel.</p><div class="stich">${STICH.map(g=>`<div class="sg" style="--c:${g.c}"><h3><i></i>${g.n}</h3><div class="chips">${g.w.map(w=>`<button class="kw${S.kw.includes(w)?" on":""}" data-kw="${esc(w)}" aria-pressed="${S.kw.includes(w)}">${esc(w)}</button>`).join("")}</div></div>`).join("")}</div><p class="small" id="kwn">${S.kw.length?"Markiert: "+S.kw.map(esc).join(", "):"Noch nichts markiert."}</p>`]]]},
 {n:"Ideen sammeln",c:"var(--c3)",p:[
-["Dein Ideenzettel",()=>`${why("Jetzt bist du dran. Schreib auf, was dich interessiert, auch wenn es noch unfertig ist.")}<p class="say">Bis zu drei Ideen. Ein Satz reicht: Welche Spur oder welches Phänomen interessiert dich, und was ist daran noch unklar?</p>${[0,1,2].map(i=>`<div class="field"><label class="f" for="id${i}">Idee ${i+1}</label><textarea id="id${i}" data-idee="${i}">${esc(S.ideen[i]||"")}</textarea></div>`).join("")}${bridge("Du hast eigene Ideen.","Du machst aus deiner besten Idee eine Fragestellung.")}`]]},
+["Dein Ideenzettel",()=>`${why("Jetzt bist du dran. Schreib auf, was dich interessiert, auch wenn es noch unfertig ist.")}<p class="say">${S.kw.length?`<div class="card" style="max-width:none"><h3>Deine Stichwörter</h3><p class="small" style="color:var(--ink)">${S.kw.map(esc).join(" · ")}</p></div>`:""}Bis zu drei Ideen. Ein Satz reicht: Welche Spur oder welches Phänomen interessiert dich, und was ist daran noch unklar?</p>${[0,1,2].map(i=>`<div class="field"><label class="f" for="id${i}">Idee ${i+1}</label><textarea id="id${i}" data-idee="${i}">${esc(S.ideen[i]||"")}</textarea></div>`).join("")}${bridge("Du hast eigene Ideen.","Du machst aus deiner besten Idee eine Fragestellung.")}`]]},
 {n:"Frage bauen",c:"var(--c7)",p:[
 ["Dein Trichter",()=>`${why("Eine Idee ist noch keine Fragestellung. Geh mit deiner besten Idee den Trichter von oben nach unten durch.")}${S.ideen.some(filled)?`<div class="card" style="max-width:none"><h3>Deine Ideen</h3><ul class="list small" style="color:var(--ink)">${S.ideen.filter(filled).map(i=>`<li>${esc(i)}</li>`).join("")}</ul></div>`:""}${fld("Bereich","Bereich","")}${fld("Spur","Spur oder Phänomen","")}${fld("Bezug","Problem für Ermittelnde","Frag immer weiter „Warum ist das wichtig?“, bis du beim eigentlichen Problem bist: Was geht bei Ermittlungen schief, wenn man die Antwort nicht kennt?","ta")}${fld("Ziel","Was willst du herausfinden?","","ta")}${fld("Frage","Deine Fragestellung","Eine einzige Frage mit Fragezeichen","ta")}`],
 ["Grobe Idee für die Untersuchung",()=>`<p class="say">Du brauchst noch keinen Versuchsplan. Nur eine grobe Vorstellung, wie man die Frage untersuchen könnte, damit du einschätzen kannst, ob sie machbar ist.</p><div class="field"><label class="f" for="wArt">Welche Art von Arbeit?</label><select id="wArt" data-w="Art">${[["E","Experiment oder Modellversuch"],["S","Empirische Arbeit (Umfrage oder Versuch mit Versuchspersonen)"]].map(([k,v])=>`<option value="${k}"${S.w.Art===k?" selected":""}>${v}</option>`).join("")}</select></div>${fld("Grob","Wie könnte man die Frage grob untersuchen?","Ein bis zwei Sätze, z. B. „Proben unter verschiedenen Bedingungen lagern und vergleichen“","ta")}${bridge("Du hast eine Fragestellung und eine grobe Idee.","Du prüfst, ob deine Fragestellung die Anforderungen erfüllt.")}`]]},
@@ -455,7 +470,7 @@ const CH=[
 const similarNote=()=>{const s=similar([S.w.Frage,S.w.Spur,S.w.Ziel].join(" "));if(!s.length||!filled(S.w.Frage))return"";return`<div class="card" style="max-width:none"><h3>Ähnliche frühere Themen</h3><ul class="list small">${s.map(x=>`<li${x.s>=.42?' class="w"':""}>${Math.round(x.s*100)} % · ${x.a.y}: ${esc(x.a.t)}</li>`).join("")}</ul>${s[0].s>=.42?`<p class="w">Deine Idee ähnelt einem früheren Thema stark. Sie braucht eine deutlich weiterführende Frage.</p>`:""}</div>`};
 const faden=()=>{const q=Object.keys(S.quiz).length,ni=S.ideen.filter(filled).length,ns=Object.keys(S.self).length;const k=[
 ["Verstehen",q>=QUIZ.length?"geschafft":q?"Test begonnen":"offen",0,q>=QUIZ.length],
-["Inspiration",S.favA.length?"♥ "+S.favA.length:"offen",1,S.favA.length>0],
+["Inspiration",S.favA.length||S.kw.length?[S.kw.length?S.kw.length+" Stichw.":"",S.favA.length?"♥ "+S.favA.length:""].filter(Boolean).join(" · "):"offen",1,S.favA.length+S.kw.length>0],
 ["Ideen",ni?ni+(ni>1?" Ideen":" Idee"):"offen",2,ni>0],
 ["Frage",filled(S.w.Frage)?"steht":"offen",3,filled(S.w.Frage)],
 ["Prüfung",ns?ns+" von "+ANF.length:"offen",4,ns===ANF.length],
@@ -484,6 +499,7 @@ if(t.dataset.stnav){S.st=Math.max(0,Math.min(STATIONEN.length-1,S.st+(+t.dataset
 if(t.dataset.quiz){const[a,b]=t.dataset.quiz.split(":").map(Number);S.quiz[a]=b;render();return}
 if(t.dataset.lchk){const[a,b2]=t.dataset.lchk.split(":");S.lit.chk[a]=b2;render();return}
 if(t.dataset.opac){const a=document.createElement("a");a.href=OPAC(t.dataset.opac);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();return}
+if(t.dataset.kw){const w=t.dataset.kw;S.kw=S.kw.includes(w)?S.kw.filter(x=>x!==w):[...S.kw,w];save();t.classList.toggle("on");t.setAttribute("aria-pressed",S.kw.includes(w));$("#kwn").textContent=S.kw.length?"Markiert: "+S.kw.join(", "):"Noch nichts markiert.";return}
 if(t.dataset.self){const[a,b]=t.dataset.self.split(":");S.self[a]=b;render();return}
 if(t.dataset.fa){const id=t.dataset.fa;S.favA=S.favA.includes(id)?S.favA.filter(x=>x!==id):[...S.favA,id];save();$("#arch").innerHTML=archList();$("#stat").innerHTML=`<b>${S.ideen.filter(filled).length}</b> Ideen · <b>♥ ${S.favA.length}</b>`;return}
 if(t.id==="paCopy"){copyText(pruefauftrag());return}
