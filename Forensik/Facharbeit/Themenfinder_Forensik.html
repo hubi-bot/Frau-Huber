@@ -191,7 +191,7 @@ table.cmp td:nth-child(4){color:var(--muted)}
 .kette{margin:0;padding-left:22px;display:grid;gap:6px;color:var(--ink)}
 .kette li::marker{color:var(--pink);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.stich{display:grid;gap:14px}.sg h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1rem}.sg h3 i{width:12px;height:12px;border-radius:3px;background:var(--c)}.kw{font:inherit;font-size:.92rem;padding:5px 11px;border-radius:999px;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}.kw.on{background:var(--c);color:#111;font-weight:600}.kw:focus-visible{outline:2px solid var(--pink);outline-offset:2px}</style>
+.stich{display:grid;gap:14px}.sg h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:1rem}.sg h3 i{width:12px;height:12px;border-radius:3px;background:var(--c)}.kw{font:inherit;font-size:.92rem;padding:5px 12px;border-radius:14px;text-align:left;line-height:1.3;border:1.5px solid var(--c);background:transparent;color:var(--ink);cursor:pointer}.kw.on{background:var(--c);color:#111;font-weight:600}.kw:focus-visible{outline:2px solid var(--pink);outline-offset:2px}</style>
 </head>
 <body>
 <main class="book">
@@ -340,18 +340,18 @@ EX[1].beob=[
 ["Form der Spur erkennbar","Foto im Nachtmodus","scharf / verwaschen / nicht erkennbar"]];
 /* Stichwörter für die Inspiration: nur Begriffe, keine Themen */
 const STICH=[
-{n:"Leichen und Liegezeit",c:"#9ccc65",w:["Verwesung in Plastikfolie oder Teppich","Leichenfund im Wasser","Mumifizierung in trockener, warmer Umgebung","Fettwachsbildung bei Nässe","Abkühlung eines Körpers nach dem Tod","Fliegenmaden und Temperatur","Tierfraß verfälscht Spuren","Vergraben mit Kalk"]},
-{n:"Blut",c:"#ff6b64",w:["Blutspuren nach dem Putzen","Blut auf dunklen oder gemusterten Stoffen","Alter einer Blutspur schätzen","Bluttropfen auf schrägen oder rauen Flächen","Blutspuren nach Hitze und Brand","Verwischte Blutspuren und Bewegung","Kunstblut oder echtes Blut","Vortests mit falsch-positivem Ergebnis"]},
-{n:"Schuss und Wunde",c:"#ff7a4d",w:["Schmauchspuren auf Haut und Kleidung","Schussbahnen durch mehrere Schichten","Wundkanäle im Gelatinemodell","Stichverletzungen durch Kleidung","Bissspuren in Lebensmitteln","Spuren von Werkzeugen an Draht und Metall"]},
-{n:"Fingerabdrücke und Körpermerkmale",c:"#ab85e8",w:["Fingerabdrücke auf schwierigen Oberflächen","Alter eines Fingerabdrucks","Fingerabdrücke auf Klebeband","Fingerabdrücke durch Handschuhe","Sensoren im Smartphone überlisten","Gesichtserkennung mit Maske, Brille oder Schminke","Menschen am Gang erkennen"]},
-{n:"Fasern, Stoffe, Material",c:"#e0ae45",w:["Faserübertragung bei Kontakt","Haare als Spurenträger","Gerissen oder geschnitten?","Stofffragmente nach dem Waschen","Klebeband-Enden zusammenführen","Kunststoffsplitter einem Gegenstand zuordnen","Spuren unter Fingernägeln"]},
-{n:"Einbruch",c:"#4fc3c9",w:["Glasbruch und Schlagrichtung","Glassplitter an Kleidung","Hebelspuren an Türen und Fenstern","Vorgetäuschter Einbruch","Schuhabdrücke auf unterschiedlichem Boden","Spuren an geöffneten Schlössern"]},
-{n:"Gifte, Drogen, Doping",c:"#f06292",w:["Drogenschnelltests im Praxistest","Streckmittel in weißen Pulvern","Gift in Getränken erkennen","Giftige Pflanzen im Garten","Manipulierte Urinproben","Nachweisgrenzen von Teststreifen","Doping im Freizeitsport"]},
-{n:"Lebensmittel",c:"#ffb74d",w:["Gestreckter Honig","Gepanschtes Olivenöl","Gefälschte Gewürze wie Safran","Falsche Herkunftsangaben","Verdünnte Säfte und Getränke","Tierart im Fleisch"]},
-{n:"Dokumente und Geld",c:"#c9a227",w:["Gefälschte Unterschriften","Nachträglich ergänzte Schrift","Durchgedrückte Schrift auf dem Blatt darunter","Unsichtbare und verblasste Tinte","Verkohlte Dokumente lesbar machen","Sicherheitsmerkmale von Geldscheinen","Gefälschte Ausweise und Tickets"]},
-{n:"Digital und KI",c:"#64b5f6",w:["Deepfake-Videos erkennen","Geklonte Stimmen beim Schockanruf","KI-Betrug am Telefon","Gefälschte Profile in sozialen Netzwerken","Phishing-Nachrichten und wer darauf hereinfällt","Verräterische Metadaten in Fotos","Bearbeitete Fotos als Beweismittel","KI-Detektoren auf dem Prüfstand","Unsichere Passwörter"]},
-{n:"Menschen und Wahrnehmung",c:"#5aa9ec",w:["Zeugenaussagen unter Stress","Falsche Erinnerungen","Gegenüberstellung und Wiedererkennen","Phantombilder","Lügen erkennen","Vorwissen beeinflusst Gutachter","Falsche Geständnisse","Wie Fragen die Antwort verändern"]},
-{n:"Erde, Pflanzen, Umwelt",c:"#81c784",w:["Erde an Schuhen und Reifen","Pollen als Spur","Pflanzenteile an Kleidung","Spuren nach Regen und Sonne","Spuren im Schnee","Wasserproben und Herkunft"]}];
+{n:"Leichen und Liegezeit",c:"#9ccc65",w:["Verwesung unter verschiedenen Bodenarten","Verwesung von eingewickelten Körpern","Mumifizierung durch Trockenheit oder Salz","Fettwachsbildung im Wasser","Abkühlung nach dem Tod und Liegezeit","Madenentwicklung bei schwankender Temperatur","Einfluss von Kalk oder Chemikalien auf die Verwesung","Tierfraß und verfälschte Liegezeit"]},
+{n:"Blut",c:"#ff6b64",w:["Alter einer Blutspur bestimmen","Blutspuren nach dem Putzen","Blutnachweis nach Hitze oder Brand","Blutspuren auf Stoff nach dem Waschen","Tropfspuren auf schrägen oder rauen Flächen","Spritzmuster und Entstehungsort","Falsch positive Vortests auf Blut","Kunstblut und echtes Blut unterscheiden"]},
+{n:"Schuss, Stich und Werkzeug",c:"#ff7a4d",w:["Beständigkeit von Schmauchspuren","Übertragung von Schmauch auf Unbeteiligte","Schussentfernung aus dem Schmauchbild","Stichverletzungen im Gewebemodell","Werkzeugspuren einem Werkzeug zuordnen","Wundkanal und Tatwaffe"]},
+{n:"Fingerabdrücke und Körpermerkmale",c:"#ab85e8",w:["Alter von Fingerabdrücken","Fingerabdrücke auf schwierigen Oberflächen","Fingerabdrücke nach Wasser oder Hitze","Täuschung von Fingerabdrucksensoren","Spuren durch Handschuhe hindurch","Erkennen von Personen am Gang","Gesichtserkennung bei Masken und Verkleidung"]},
+{n:"Fasern, Stoffe, Material",c:"#e0ae45",w:["Übertragung von Fasern bei Kontakt","Haltbarkeit von Faserspuren auf Kleidung","Riss oder Schnitt im Stoff unterscheiden","Stichdefekte in Textilien","Passstücke von Stofffragmenten","Spuren auf Klebeband","Haare als Spurenträger"]},
+{n:"Einbruch",c:"#4fc3c9",w:["Schlagrichtung bei Glasbruch","Verteilung von Glassplittern","Hebelspuren an Fenstern und Türen","Schuhabdrücke auf verschiedenen Böden","Vorgetäuschter Einbruch"]},
+{n:"Gifte, Drogen, Doping",c:"#f06292",w:["Zuverlässigkeit von Drogenschnelltests","Streckmittel in Pulvern erkennen","Nachweisgrenze bei Gemischen","Manipulierte Urinproben","Pflanzengifte in Lebensmitteln","Beständigkeit von Stoffen in Getränken"]},
+{n:"Lebensmittel",c:"#ffb74d",w:["Gestreckter Honig","Gepanschtes Olivenöl","Verfälschte Gewürze","Herkunft von Lebensmitteln nachweisen","Verdünnte Getränke erkennen"]},
+{n:"Dokumente und Geld",c:"#c9a227",w:["Nachträglich veränderte Dokumente","Unterschriften fälschen und erkennen","Unterscheidung von Tinten","Lesbarkeit verkohlter Dokumente","Eindruckspuren auf Notizblöcken","Sicherheitsmerkmale von Geldscheinen"]},
+{n:"Digital und KI",c:"#64b5f6",w:["Erkennen von Deepfake-Videos","Geklonte Stimmen am Telefon","KI-Betrug und Schockanrufe","Echtheit von Fotos prüfen","Spuren in Metadaten","Zuverlässigkeit von KI-Detektoren","Fake-Profile in sozialen Netzwerken"]},
+{n:"Menschen und Wahrnehmung",c:"#5aa9ec",w:["Zuverlässigkeit von Zeugenaussagen","Falsche Erinnerungen","Gegenüberstellung und Wiedererkennen","Qualität von Phantombildern","Lügen erkennen","Vorwissen beeinflusst Gutachten","Wahrnehmung unter Stress"]},
+{n:"Erde, Pflanzen, Umwelt",c:"#81c784",w:["Bodenspuren an Schuhen zuordnen","Pollen als Spur","Pflanzenteile an Kleidung","Spuren nach Regen oder Sonne","Spuren im Wasser"]}];
 
 </script>
 <script>
