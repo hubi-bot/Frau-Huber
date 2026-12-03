@@ -78,6 +78,7 @@ Informatik 5/Digitale_Mission_001_final.html | Lernumgebung - Dateiverwaltung au
 Informatik 5/iserv-trainer_5.html | Lernumgebung - IServ und E-Mail Trainer
 Informatik 5/wissensdetektiv.html | Lernumgebung - Recherche
 Informatik 5/Digitale Grundlagen/Lernreise - Textverarbeitung Basis.html | Lernreise – Textverarbeitung (Basis)
+Informatik 5/Digitale Grundlagen/Lernreise - Bildrechte.html | Lernreise – Bildrechte
 Informatik 5/Digitale Grundlagen/Lernreise - Textverarbeitung Plus.html | Lernreise – Textverarbeitung (Plus)
 Informatik 5/Digitale Grundlagen/Lernreise - Dateien im Explorer.html | Lernreise – Dateien im Explorer
 Informatik 5/Digitale Grundlagen/Lernreise - Browser und Internet.html | Lernreise – Browser und Internet

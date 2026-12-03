@@ -80,3 +80,4 @@ finger-muster | Forensik/Daktyloskopie/Station 1 - Fingerabdrücke untersuchen.h
 finger-sichern | Forensik/Daktyloskopie/Station 2 - Fingerabdrücke sichern.html
 finger-ninhydrin | Forensik/Daktyloskopie/Station 3 - Ninhydrin-Tauchverfahren.html
 themenboerse | Forensik/Facharbeit/Themenboerse_Forensik.html
+bildrechte | Informatik 5/Digitale Grundlagen/Lernreise - Bildrechte.html
