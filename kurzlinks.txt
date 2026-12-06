@@ -20,6 +20,8 @@ bruch-geteilt | Mathematik 6/Bruchrechnung/Bruchheft - Brüche dividieren.html
 bruch-mal | Mathematik 6/Bruchrechnung/Bruchheft - Brüche multiplizieren.html
 bruch-gemischt | Mathematik 6/Bruchrechnung/Bruchheft - Gemischte Zahlen addieren und subtrahieren.html
 bruch-trainer | Mathematik 6/Bruchrechnung/Brüche I Lerntrainer.html
+bruch-vorrang | Mathematik 6/Bruchrechnung/Bruchheft - Vorrangregeln mit Brüchen.html
+bruch-distributiv | Mathematik 6/Bruchrechnung/Bruchheft - Distributivgesetz mit Brüchen.html
 
 # Mathematik 8
 linfkt-anwendung | Mathe Klasse 8/Lineare Funktionen/-Anwendungsaufgaben.html

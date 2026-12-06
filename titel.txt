@@ -96,3 +96,5 @@ Mathematik Oberstufe/Integralrechnung/Flächenheft 3 - Einstieg geführt.html | 
 Forensik/Daktyloskopie/Station 1 - Fingerabdrücke untersuchen.html | Station 1 – Fingerabdrücke untersuchen
 Forensik/Daktyloskopie/Station 2 - Fingerabdrücke sichern.html | Station 2 – Fingerabdrücke sichern
 Forensik/Daktyloskopie/Station 3 - Ninhydrin-Tauchverfahren.html | Station 3 – Ninhydrin-Tauchverfahren
+Mathematik 6/Bruchrechnung/Bruchheft - Vorrangregeln mit Brüchen.html | Bruchheft – Vorrangregeln mit Brüchen
+Mathematik 6/Bruchrechnung/Bruchheft - Distributivgesetz mit Brüchen.html | Bruchheft – Distributivgesetz mit Brüchen
