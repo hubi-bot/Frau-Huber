@@ -119,6 +119,10 @@ button.tk.op.sel{border-color:var(--green);box-shadow:none;background:color-mix(
 .tk.wrong{animation:shake .4s ease;border-color:var(--red)!important;color:var(--red)}
 @keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 .tk.fresh{animation:ink .45s ease}
+button.tk.mk{border:2px dashed color-mix(in srgb,var(--tab) 55%,transparent);border-radius:10px;margin:0 3px;padding:2px 6px;background:color-mix(in srgb,var(--paper) 85%,var(--tab))}
+button.tk.mk:hover{border-style:solid;border-color:var(--tab)}
+.tk.marked{background:var(--hl)!important;border:2px solid var(--green)!important;border-radius:10px;color:var(--text)}
+.old .tk.marked{color:var(--ink)}
 .tk.mark{background:var(--hl)}
 @keyframes ink{from{transform:scale(1.5);opacity:0}to{transform:none;opacity:1}}
 .final .expr{border-bottom:6px double var(--ink);border-radius:6px 6px 0 0}
@@ -716,7 +720,7 @@ review=review.filter(e=>e&&typeof e.src==="string");
 let solved=store.get(P+"solved",0);if(typeof solved!=="number")solved=0;
 let tip=!!store.get(P+"tip",false);
 /* Zustand der aktuellen Aufgabe */
-let task=null,lines=[],phase="pick",stage=null,ask=null,selOp=null,canReselect=false,stepLost=false,hadError=false,done=false,locked=false,solShown=false,wrongI=-1,revPos=0,solStep=0,forcedMsg=false;
+let marks=new Set(),task=null,lines=[],phase="pick",stage=null,ask=null,selOp=null,canReselect=false,stepLost=false,hadError=false,done=false,locked=false,solShown=false,wrongI=-1,revPos=0,solStep=0,forcedMsg=false;
 const recent=[];
 const cur=()=>lines[lines.length-1].tk;
 
@@ -773,6 +777,8 @@ function lineHtml(tk,o){
     let c="tk";
     if(o.sel&&o.sel.includes(i))c+=" sel";
     if(o.fresh&&o.fresh.includes(i))c+=" fresh"+(o.mark?" mark":"");
+    if(o.marked&&o.marked.includes(i))c+=" marked";
+    if(x.t==="n"&&o.markable){h+=`<button class="${c} mk${marks.has(i)?" marked":""}" data-m="${i}" aria-pressed="${marks.has(i)}" aria-label="${esc(ftxt(x))} markieren">${x.n===1?x.z:`<span class="fr"><span>${x.z}</span><span>${x.n}</span></span>`}</button>`;return}
     if(x.t==="op"&&o.btn){if(o.ready&&o.ready.includes(i))c+=" ready";if(o.wrong===i)c+=" wrong";
       h+=`<button class="${c} op" data-i="${i}" aria-label="${OPWORD[x.v]} rechnen: ${esc(toText(tk.slice(Math.max(0,i-1),i+2)))}">${SYM[x.v]}</button>`}
     else h+=tokHtml(x,c);
@@ -809,7 +815,7 @@ function newTask(){
   start(VAR.make(n.src,n.level,false));
 }
 function start(t){
-  task=t;lines=[{tk:t.tk}];phase=t.d1?"D1":"pick";stage=t.d1||null;ask=null;selOp=null;canReselect=false;
+  task=t;lines=[{tk:t.tk}];marks=new Set();phase=t.mark?"M":t.d1?"D1":"pick";stage=t.d1||null;ask=null;selOp=null;canReselect=false;
   stepLost=false;hadError=false;done=false;solShown=false;wrongI=-1;forcedMsg=false;
   locked=counted()&&H().hearts<=0;
   $("#solution").classList.add("hidden");$("#stamp").classList.add("hidden");
@@ -835,10 +841,11 @@ function render(){
   let h="";const last=lines.length-1;
   lines.forEach((ln,k)=>{
     const first=k===0;
-    if(k<last)h+=row(ln.tk,first,{},"old",ln.why);
+    if(phase==="M"&&k===0&&!locked)h+=row(ln.tk,first,{markable:true},"",ln.why);
+    else if(k<last)h+=row(ln.tk,first,{marked:ln.marked},"old",ln.why);
     else if(done)h+=row(ln.tk,first,{fresh:ln.fresh},"final",ln.why);
     else{
-      const btn=!locked&&phase!=="D1"&&(phase==="pick"||canReselect);
+      const btn=!locked&&phase!=="D1"&&phase!=="M"&&(phase==="pick"||canReselect);
       const sel=selOp!=null&&phase!=="pick"?[selOp-1,selOp,selOp+1]:(stage&&stage.kind==="R"&&phase==="tpl")?[stage.i]:(ask&&ask.type==="R")?[ask.i]:null;
       h+=row(ln.tk,first,{btn,sel,fresh:ln.fresh,ready:tip&&phase==="pick"?readyOps(ln.tk):null,wrong:wrongI},sel?"has-sel":"",ln.why);
     }
@@ -848,6 +855,7 @@ function render(){
     h+=`<div class="line tpl"><span class="eq">=</span><div class="expr">${itemsHtml(stage.items)}</div><div class="tplbtns"><button class="btn main" id="tplOk">✓ Prüfen</button>${skip}</div></div>`;
   }
   const lw=$("#lines");lw.innerHTML=h;
+  lw.querySelectorAll("button.tk.mk").forEach(b=>b.addEventListener("click",()=>{const i=+b.dataset.m;if(marks.has(i))marks.delete(i);else marks.add(i);hideNote();render()}));
   lw.querySelectorAll("button.tk.op").forEach(b=>b.addEventListener("click",()=>chooseOp(+b.dataset.i)));
   const ins=[...lw.querySelectorAll("input.box")];
   ins.forEach((el,k)=>{const kp=keep[el.dataset.s+"."+el.dataset.p];if(kp){el.value=kp.v;el.className=kp.c}
@@ -869,6 +877,9 @@ function render(){
 }
 function renderAsk(){
   const box=$("#askBox");
+  if(phase==="M"&&!done&&!locked){
+    box.innerHTML=`<div class="ask"><p><b>Schritt 1:</b> Welcher Faktor steckt in jeder Malaufgabe? Tippe ihn in <b>jeder</b> Malaufgabe an.</p><div class="actions"><button class="btn main" id="markOk">✓ Prüfen</button></div></div>`;
+    $("#markOk").addEventListener("click",checkMark);return}
   if(phase!=="ask"||done||locked){box.innerHTML="";return}
   const c=cur();
   if(ask.type==="V"){const L=c[ask.i-1],Rr=c[ask.i+1];
@@ -915,6 +926,25 @@ function chooseOp(i){
   hideNote();selOp=i;canReselect=true;stepLost=false;
   const f=firstStage(cur(),i);
   if(f.ask)goAsk(f.ask,i);else goStage(f.stage,i);
+}
+function checkMark(){
+  if(phase!=="M"||locked)return;
+  const mk=task.mark,tk=task.tk,msgs=[];
+  if(!marks.size){setNote("bad","<p><strong>Du hast noch nichts markiert.</strong> Tippe in jeder Malaufgabe den gemeinsamen Faktor an.</p>");return}
+  const per=mk.pairs.map(pr=>pr.filter(j=>marks.has(j)));
+  const stray=[...marks].some(j=>!mk.pairs.some(pr=>pr.includes(j)));
+  if(per.some(x=>x.length===0))msgs.push("In jeder Malaufgabe musst du den gemeinsamen Faktor markieren. Bei einer fehlt er noch.");
+  if(per.some(x=>x.length>1))msgs.push("Markiere in jeder Malaufgabe nur einen Faktor.");
+  const chosen=per.filter(x=>x.length===1).map(x=>tk[x[0]]);
+  if(!msgs.length&&chosen.some(f=>!eqv(f,mk.X)))msgs.push(chosen.every(f=>eqv(f,chosen[0]))?"Diese Brüche sind zwar gleich, aber das ist nicht der Faktor, der in jeder Malaufgabe vorkommt.":"Die markierten Brüche sind nicht gleich. Der gemeinsame Faktor ist in jeder Malaufgabe derselbe Bruch.");
+  if(stray)msgs.push("Markiere nur Brüche aus den Malaufgaben.");
+  if(msgs.length){
+    const cost=counted()&&!stepLost?"<p style=\"margin-top:6px\">Das kostet ein Herz.</p>":"";
+    setNote("bad","<p><strong>Markieren: Das stimmt noch nicht.</strong></p>"+(msgs.length>1?"<ul>"+msgs.map(m=>"<li>"+m+"</li>").join("")+"</ul>":"<p>"+msgs[0]+"</p>")+cost);
+    mistake();return}
+  lines[0].marked=[...marks];stepLost=false;phase="D1";stage=task.d1;
+  setNote("good","<p><strong>Richtig markiert!</strong> Jetzt klammerst du aus: Der gemeinsame Faktor kommt einmal "+(mk.side==="r"?"hinter":"vor")+" die Klammer.</p>");
+  render();focusFirstBox();
 }
 function readVals(){
   const vals={};let empty=null;
@@ -1041,8 +1071,9 @@ function showSolStep(){
   const S=task.steps,n=S.length;let h="";
   for(let k=0;k<=Math.min(solStep,n);k++){
     const tk=k<n?S[k].tk:S[n-1].after;
-    const o={sel:k===solStep&&k<n&&S[k].k!=="D"?S[k].sel:null,fresh:k===solStep&&k>0?S[k-1].fresh:null,mark:true};
+    const o={sel:k===solStep&&k<n?S[k].sel:null,fresh:k===solStep&&k>0?S[k-1].fresh:null,mark:true};
     const why=k>0?(S[k-1].k==="A"?aLabel(S[k-1].op):S[k-1].k==="D"?S[k-1].why:LABEL[S[k-1].k]):"";
+    if(k===0&&S[0].k==="D"&&solStep>0)o.sel=S[0].sel;
     h+=row(tk,k===0,o,k<solStep?"old":(k===n?"final":""),why);
   }
   let text;
