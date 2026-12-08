@@ -43,7 +43,15 @@ h1 sub{font-size:.5em;-webkit-text-fill-color:var(--br)}
 .chip b{color:var(--txt);font-weight:500}
 .rack{display:flex;align-items:flex-start;gap:12px}
 .rackbox{display:flex;flex-direction:column;align-items:center;gap:2px}
-.caps{display:grid;grid-template-columns:70px 70px 70px;gap:0;width:210px;align-items:start;text-align:center;font:500 9.5px var(--mono);letter-spacing:.04em;color:var(--faint)}
+.caps{display:grid;grid-template-columns:78px 62px 78px;gap:0;width:226px;padding-left:8px;align-items:start;text-align:center;font:500 9px var(--mono);letter-spacing:.02em;color:var(--faint)}
+.caps em{display:block;font-style:normal;font-size:9px;color:var(--br);opacity:.85}
+.alk{animation:alk 7s ease infinite}.la2{opacity:0;animation:la2 7s linear infinite}.la1{animation:la1 7s linear infinite}
+.rays,.bulbglow,.hv{opacity:0;animation:lampon 7s ease infinite}.bulb{animation:bulb 7s ease infinite}
+@keyframes lampon{0%,40%{opacity:0}46%,86%{opacity:1}92%,100%{opacity:0}}
+@keyframes bulb{0%,40%{fill:#3a4357}46%,86%{fill:#ffe9a8}92%,100%{fill:#3a4357}}
+@keyframes alk{0%,48%{opacity:1}82%,90%{opacity:0}100%{opacity:1}}
+@keyframes la1{0%,78%{opacity:1}82%,92%{opacity:0}98%,100%{opacity:1}}
+@keyframes la2{0%,80%{opacity:0}84%,92%{opacity:1}97%,100%{opacity:0}}
 .caps>span{padding-top:2px;white-space:nowrap}
 .drop{opacity:0;animation:drip 7s ease-in infinite}
 .brlayer{opacity:0;animation:brl 7s ease-in-out infinite}
@@ -247,7 +255,7 @@ footer{margin-top:26px;text-align:center;font:500 12px var(--mono);letter-spacin
   </div>
   <div class="rack">
     <button class="qr" id="qrBtn" type="button" title="QR-Code zu dieser Seite" aria-label="QR-Code zu dieser Seite zeigen"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg></button>
-    <div class="rackbox"><svg class="deco-svg" width="210" height="186" viewBox="0 0 210 186" aria-hidden="true">
+    <div class="rackbox"><svg class="deco-svg" width="218" height="186" viewBox="-8 0 218 186" aria-hidden="true">
 <defs>
 <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".35" stop-color="#fff" stop-opacity=".06"/><stop offset=".8" stop-color="#fff" stop-opacity=".02"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
 <linearGradient id="am" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd38a"/><stop offset=".45" stop-color="#ff9f43"/><stop offset="1" stop-color="#d2441c"/></linearGradient>
@@ -259,7 +267,11 @@ footer{margin-top:26px;text-align:center;font:500 12px var(--mono);letter-spacin
 <filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
 </defs>
 <ellipse cx="104" cy="120" rx="34" ry="44" fill="#ff8a3d" opacity=".22" filter="url(#glow)"/>
-<g clip-path="url(#c1)"><rect x="20" y="96" width="40" height="70" fill="url(#br)"/><rect x="20" y="94" width="40" height="3" fill="#e08a4a" opacity=".8"/></g>
+<g clip-path="url(#c1)"><rect x="20" y="96" width="40" height="70" fill="url(#al)"/><rect class="alk" x="20" y="96" width="40" height="70" fill="url(#br)"/><rect x="20" y="95" width="40" height="2.5" fill="#fff" opacity=".35"/></g>
+<g class="lamp"><g class="rays" stroke="#ffe7a3" stroke-width="1.6" stroke-linecap="round"><line x1="14" y1="40" x2="22" y2="52"/><line x1="19" y1="34" x2="30" y2="42"/><line x1="9" y1="44" x2="13" y2="58"/></g>
+<circle class="bulbglow" cx="9" cy="28" r="13" fill="#ffe08a" opacity="0"/>
+<circle class="bulb" cx="9" cy="28" r="6.5" fill="#3a4357" stroke="rgba(255,255,255,.6)" stroke-width="1.2"/><rect x="5" y="34" width="8" height="5" rx="1.5" fill="#7c879c"/>
+<text class="hv" x="-1" y="15" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#ffe7a3">Licht</text></g>
 <g clip-path="url(#c2)"><rect id="liq" x="80" y="158" width="50" height="0" fill="url(#am)"/>
  <g class="bub" fill="#fff" fill-opacity=".55"><circle cx="96" cy="150" r="2.2"/><circle cx="108" cy="146" r="1.6"/><circle cx="102" cy="154" r="1.2"/><circle cx="114" cy="152" r="2"/></g></g>
 <g clip-path="url(#c3)"><rect x="150" y="98" width="40" height="70" fill="url(#al)"/>
@@ -278,10 +290,10 @@ footer{margin-top:26px;text-align:center;font:500 12px var(--mono);letter-spacin
 <rect x="6" y="116" width="198" height="13" rx="4" fill="url(#rk)" stroke="rgba(255,255,255,.12)"/>
 <rect x="6" y="172" width="198" height="10" rx="4" fill="url(#rk)" stroke="rgba(255,255,255,.12)"/>
 <rect x="12" y="129" width="6" height="44" fill="#1a2234"/><rect x="192" y="129" width="6" height="44" fill="#1a2234"/>
-<text x="37" y="112" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="9" fill="#ffcf9e">Br₂</text>
+<text class="la1" x="37" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#cfe9ff">Alkan</text><text class="la2" x="37" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#7ff3e0">entfärbt</text>
 <text class="lb1" x="171" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#cfe9ff">Alken</text>
 <text class="lb2" x="171" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#7ff3e0">entfärbt</text>
-</svg><div class="caps"><span>Bromwasser</span><span>Fortschritt</span><span>Alken + Br₂</span></div><div class="prog"><b id="pct">0 %</b>gelernt</div></div>
+</svg><div class="caps"><span>Alkan + Br₂<em>nur mit Licht</em></span><span>Fortschritt</span><span>Alken + Br₂<em>spontan</em></span></div><div class="prog"><b id="pct">0 %</b>gelernt</div></div>
   </div>
 </header>
 
