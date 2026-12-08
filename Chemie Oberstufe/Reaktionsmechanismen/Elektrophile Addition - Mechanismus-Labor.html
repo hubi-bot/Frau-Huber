@@ -44,6 +44,16 @@ h1 sub{font-size:.5em;-webkit-text-fill-color:var(--br)}
 .rack{display:flex;align-items:flex-start;gap:12px}
 .rackbox{display:flex;flex-direction:column;align-items:center;gap:2px}
 .caps{display:grid;grid-template-columns:78px 62px 78px;gap:0;width:226px;padding-left:8px;align-items:start;text-align:center;font:500 9px var(--mono);letter-spacing:.02em;color:var(--faint)}
+.legend{width:262px;margin-top:10px;display:flex;flex-direction:column;gap:6px;text-align:left}
+.lgr{display:flex;gap:9px;align-items:flex-start;padding:7px 10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.lgr b{display:block;font:600 12.5px var(--head);color:var(--txt)}
+.lgr span{display:block;font-size:11.5px;line-height:1.4;color:var(--dim)}
+.lgr em{font-style:normal;font-weight:600}
+.lic{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:8px;font-size:13px}
+.lic.sr{background:rgba(255,224,138,.14);color:#ffe08a}.lic.ae{background:rgba(255,159,67,.16);color:var(--br)}
+.lgr:first-child em{color:#ffe08a}.lgr:nth-child(2) em{color:#ffb46b}
+.lgn{font-size:11.5px;line-height:1.45;padding:8px 10px;border-radius:12px;color:#cdf5ee;background:rgba(45,212,191,.10);border:1px solid rgba(45,212,191,.35)}
+.lgn b{color:#fff}
 .caps em{display:block;font-style:normal;font-size:9px;color:var(--br);opacity:.85}
 .alk{animation:alk 7s ease infinite}.la2{opacity:0;animation:la2 7s linear infinite}.la1{animation:la1 7s linear infinite}
 .rays,.bulbglow,.hv{opacity:0;animation:lampon 7s ease infinite}.bulb{animation:bulb 7s ease infinite}
@@ -293,7 +303,12 @@ footer{margin-top:26px;text-align:center;font:500 12px var(--mono);letter-spacin
 <text class="la1" x="37" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#cfe9ff">Alkan</text><text class="la2" x="37" y="92" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#7ff3e0">entfärbt</text>
 <text class="lb1" x="171" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#cfe9ff">Alken</text>
 <text class="lb2" x="171" y="94" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="8.5" fill="#7ff3e0">entfärbt</text>
-</svg><div class="caps"><span>Alkan + Br₂<em>nur mit Licht</em></span><span>Fortschritt</span><span>Alken + Br₂<em>spontan</em></span></div><div class="prog"><b id="pct">0 %</b>gelernt</div></div>
+</svg><div class="caps"><span>Alkan + Br₂<em>nur mit Licht</em></span><span>Fortschritt</span><span>Alken + Br₂<em>spontan</em></span></div><div class="prog"><b id="pct">0 %</b>gelernt</div>
+<div class="legend">
+<div class="lgr"><span class="lic sr">☀</span><div><b>Alkan + Brom</b><span>Entfärbung nur mit Licht<br>→ <em>radikalische Substitution (S<sub>R</sub>)</em></span></div></div>
+<div class="lgr"><span class="lic ae">⚡</span><div><b>Alken + Brom</b><span>spontane Entfärbung<br>→ <em>elektrophile Addition (A<sub>E</sub>)</em></span></div></div>
+<div class="lgn">🔎 Spontane Entfärbung von Bromwasser = <b>Nachweis für C=C-Doppelbindungen</b> (ungesättigte Kohlenwasserstoffe)</div>
+</div></div>
   </div>
 </header>
 
