@@ -53,6 +53,9 @@ organik-plus | Chemie Oberstufe/Organik/01 Startklar_Organik_höheres Niveau.htm
 nomenklatur | Chemie Oberstufe/Organik/02 Nomenklatur-Trainer.html
 energetik | Chemie Oberstufe/Energetik/Chemie_Energetik_Wiederholung.html
 redox | Chemie Oberstufe/Redoxreaktionen/Lernumgebung_Redox.html
+addition-brom | Chemie Oberstufe/Reaktionsmechanismen/Elektrophile Addition - Mechanismus-Labor.html
+addition-glossar | Chemie Oberstufe/Reaktionsmechanismen/Elektrophile Addition - Glossar.pdf
+addition-goodnotes | Chemie Oberstufe/Reaktionsmechanismen/Elektrophile Addition - Puzzle (Goodnotes).pdf
 
 # Informatik 5
 textverarbeitung | Informatik 5/Digitale Grundlagen/Lernreise - Textverarbeitung Basis.html

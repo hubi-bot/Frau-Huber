@@ -71,6 +71,9 @@ Chemie Oberstufe/Organik/01 Startklar_Organik_höheres Niveau.html | Startklar O
 Chemie Oberstufe/Organik/02 Nomenklatur-Trainer.html | Nomenklatur-Trainer
 Chemie Oberstufe/Energetik/Chemie_Energetik_Wiederholung.html | Chemie Energetik Wiederholung
 Chemie Oberstufe/Redoxreaktionen/Lernumgebung_Redox.html | Lernumgebung Redox
+Chemie Oberstufe/Reaktionsmechanismen/Elektrophile Addition - Mechanismus-Labor.html | Elektrophile Addition – Mechanismus-Labor
+Chemie Oberstufe/Reaktionsmechanismen/Elektrophile Addition - Glossar.pdf | Elektrophile Addition – Glossar
+Chemie Oberstufe/Reaktionsmechanismen/Elektrophile Addition - Puzzle (Goodnotes).pdf | Elektrophile Addition – Puzzle (Goodnotes)
 
 # --- Informatik 5 ---
 Informatik 5 | Informatik 5
