@@ -179,7 +179,7 @@ h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--
 .slots{display:flex;flex-direction:column;gap:10px}
 .slot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-radius:16px;padding:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .slot .lbl{display:flex;align-items:center;gap:8px;font:600 13px var(--head);margin-bottom:6px;color:var(--dim)}
-.drop{min-height:96px;border-radius:12px;border:1.5px dashed var(--line2);padding:6px;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.18);transition:all .2s}
+.drop{cursor:pointer;min-height:96px;border-radius:12px;border:1.5px dashed var(--line2);padding:6px;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.18);transition:all .2s}
 .drop:empty::before{content:"2 Bausteine hier ablegen";margin:auto;font:500 12px var(--mono);letter-spacing:.06em;color:var(--faint)}
 .drop.hint,.pool.hint{border-color:var(--br);background:rgba(255,159,67,.08);box-shadow:0 0 0 3px rgba(255,159,67,.08) inset;cursor:pointer}
 .drop.over{background:rgba(255,159,67,.14)}
@@ -188,7 +188,7 @@ h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--
 .poolwrap{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;border-radius:16px;padding:12px;background:linear-gradient(180deg,rgba(139,124,246,.10),rgba(255,255,255,.025));border:1px solid var(--line)}
 .poolwrap .pt{font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:2px 2px 10px}
 .pool{display:flex;flex-direction:column;gap:7px;min-height:70px;border:1.5px dashed transparent;border-radius:12px;padding:2px}
-.blk{font-size:13.5px;line-height:1.45;color:#e9eef7;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05));border:1px solid var(--line2);border-radius:11px;padding:8px 11px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,box-shadow .2s}
+.blk{cursor:pointer;font-size:13.5px;line-height:1.45;color:#e9eef7;background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.05));border:1px solid var(--line2);border-radius:11px;padding:8px 11px;user-select:none;-webkit-user-select:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .2s,background .2s,box-shadow .2s}
 .blk:hover{border-color:rgba(255,255,255,.3)}
 .blk.sel{border-color:var(--br);background:rgba(255,159,67,.16);box-shadow:0 0 0 3px rgba(255,159,67,.18)}
 .blk.ok{border-color:rgba(52,211,153,.7);background:rgba(52,211,153,.12)}
@@ -497,13 +497,13 @@ const zones=()=>[pool,...$$(".drop")];
 let sel=null;
 function clearSel(){if(sel)sel.classList.remove("sel");sel=null;zones().forEach(z=>z.classList.remove("hint"))}
 function mkBlk(b){const e=document.createElement("div");e.className="blk";e.id=b.id;e.textContent=b.text;e.draggable=true;e.tabIndex=0;e.setAttribute("role","button");
-  e.onclick=ev=>{ev.stopPropagation();if(S.puzDone)return;if(sel===e){clearSel();return}if(sel){place(sel,e.parentElement,e);clearSel();return}sel=e;e.classList.add("sel");zones().forEach(z=>z.classList.add("hint"))};
+  e.onclick=ev=>{ev.stopPropagation();if(S.puzDone)return;if(sel===e){clearSel();return}if(sel){place(sel,e.parentElement,null);clearSel();return}sel=e;e.classList.add("sel");zones().forEach(z=>z.classList.add("hint"))};
   e.onkeydown=ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();e.click()}};
   e.ondragstart=ev=>{ev.dataTransfer.setData("text/plain",e.id);clearSel()};return e}
 function place(el,zone,before){if(el===before)return;zone.insertBefore(el,before||null);$$(".blk").forEach(x=>x.classList.remove("ok","bad"));$$(".drop").forEach(z=>z.classList.remove("okz","badz"));$("#pFb").className="fb";poolCount()}
 zones().forEach(z=>{z.onclick=()=>{if(sel){place(sel,z,null);clearSel()}};
   z.ondragover=ev=>{ev.preventDefault();z.classList.add("over")};z.ondragleave=()=>z.classList.remove("over");
-  z.ondrop=ev=>{ev.preventDefault();z.classList.remove("over");const el=document.getElementById(ev.dataTransfer.getData("text/plain"));if(!el||S.puzDone)return;const t=ev.target.closest(".blk");place(el,z,t&&t!==el?t:null)}});
+  z.ondrop=ev=>{ev.preventDefault();z.classList.remove("over");const el=document.getElementById(ev.dataTransfer.getData("text/plain"));if(!el||S.puzDone)return;const t=ev.target.closest(".blk");let before=null;if(t&&t!==el){const r=t.getBoundingClientRect();before=ev.clientY<r.top+r.height/2?t:t.nextElementSibling}place(el,z,before)}});
 document.addEventListener("click",e=>{if(!e.target.closest(".blk,.drop,.pool"))clearSel()});
 function poolCount(){const n=pool.children.length;$("#poolCount").textContent=n?"· "+n+" übrig":"· alle verteilt"}
 function pReset(){zones().forEach(z=>z.innerHTML="");shuffle(BLOCKS).forEach(b=>pool.appendChild(mkBlk(b)));S.first=true;S.puzDone=false;$("#pFb").className="fb";$$(".drop").forEach(z=>z.classList.remove("okz","badz"));$("#pCheck").textContent="✓ Prüfen";poolCount()}
