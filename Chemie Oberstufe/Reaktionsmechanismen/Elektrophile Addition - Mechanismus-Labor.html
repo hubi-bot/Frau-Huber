@@ -63,7 +63,7 @@ h1 sub{font-size:.5em;-webkit-text-fill-color:var(--br)}
 @keyframes la1{0%,78%{opacity:1}82%,92%{opacity:0}98%,100%{opacity:1}}
 @keyframes la2{0%,80%{opacity:0}84%,92%{opacity:1}97%,100%{opacity:0}}
 .caps>span{padding-top:2px;white-space:nowrap}
-.drop{opacity:0;animation:drip 7s ease-in infinite}
+.bdrop{opacity:0;animation:drip 7s ease-in infinite}
 .brlayer{opacity:0;animation:brl 7s ease-in-out infinite}
 .brcloud{opacity:0;transform-box:fill-box;transform-origin:center;animation:cloud 7s ease-out infinite}
 .lb1{animation:lb1 7s linear infinite}.lb2{opacity:0;animation:lb2 7s linear infinite}
@@ -82,7 +82,7 @@ h1 sub{font-size:.5em;-webkit-text-fill-color:var(--br)}
 .qr:hover{background:var(--glass2)}
 
 /* Navigation */
-nav.tabs{display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid var(--line);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);position:sticky;top:8px;z-index:20;overflow-x:auto;scrollbar-width:none}
+nav.tabs{display:flex;gap:6px;padding:6px;border-radius:16px;background:rgba(12,18,31,.94);border:1px solid var(--line);position:sticky;top:8px;z-index:20;overflow-x:auto;scrollbar-width:none}
 nav.tabs button{flex:1 1 0;min-width:max-content;display:flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:11px;background:transparent;color:var(--dim);font:500 15px var(--head);padding:11px 14px;cursor:pointer;transition:background .2s,color .2s}
 nav.tabs button svg{width:18px;height:18px;flex:none}
 nav.tabs button .n{font:500 11px var(--mono);color:var(--faint)}
@@ -93,9 +93,9 @@ nav.tabs button[aria-selected="true"] .ck{color:#0d4d2f}
 .badge{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--bad);color:#fff;font:600 11px var(--text)}
 
 /* Panels */
-.panel{display:none;margin-top:18px}.panel.active{display:block;animation:in .4s ease}
+.panel{display:none;margin-top:18px}.panel.active{display:block}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.glass{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--line);border-radius:var(--r);padding:22px clamp(16px,3vw,28px);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.glass{background:linear-gradient(180deg,#121a2a,#0e1522);border:1px solid var(--line);border-radius:var(--r);padding:22px clamp(16px,3vw,28px);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
 .ph{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .step{font:500 12px var(--mono);letter-spacing:.14em;color:var(--br);text-transform:uppercase}
 h2{font-family:var(--head);font-weight:600;font-size:clamp(22px,3vw,30px);margin:4px 0 0;letter-spacing:-.01em}
@@ -175,12 +175,12 @@ h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--
 .meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal),var(--ok));transition:width .5s}
 
 /* Puzzle */
-.pz{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.pz{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
 .slots{display:flex;flex-direction:column;gap:10px}
 .slot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-radius:16px;padding:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .slot .lbl{display:flex;align-items:center;gap:8px;font:600 13px var(--head);margin-bottom:6px;color:var(--dim)}
-.drop{cursor:pointer;min-height:96px;border-radius:12px;border:1.5px dashed var(--line2);padding:6px;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.18);transition:all .2s}
-.drop:empty::before{content:"2 Bausteine hier ablegen";margin:auto;font:500 12px var(--mono);letter-spacing:.06em;color:var(--faint)}
+.drop{cursor:pointer;min-height:96px;border-radius:12px;border:1.5px dashed var(--line2);padding:6px;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.18);transition:border-color .2s,background-color .2s}
+.drop:not(.has)::before{content:"2 Bausteine hier ablegen";margin:auto;font:500 12px var(--mono);letter-spacing:.06em;color:var(--faint)}
 .drop.hint,.pool.hint{border-color:var(--br);background:rgba(255,159,67,.08);box-shadow:0 0 0 3px rgba(255,159,67,.08) inset;cursor:pointer}
 .drop.over{background:rgba(255,159,67,.14)}
 .drop.okz{border-style:solid;border-color:rgba(52,211,153,.6);box-shadow:0 0 22px rgba(52,211,153,.15)}
@@ -305,7 +305,7 @@ footer{margin-top:26px;text-align:center;font:500 12px var(--mono);letter-spacin
 <g class="pipette"><rect x="165" y="0" width="12" height="13" rx="5" fill="#b3261e"/><rect x="164" y="11" width="14" height="4" rx="1.5" fill="#7d1a14"/>
 <path d="M167 15 h8 v26 l-3 12 h-2 l-3 -12 z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.7)" stroke-width="1.2"/>
 <path d="M168.3 30 h5.4 v11 l-2.2 9 h-1 l-2.2 -9 z" fill="#b5501f" opacity=".9"/></g>
-<circle class="drop" cx="171" cy="56" r="2.6" fill="#c0622a"/>
+<circle class="bdrop" cx="171" cy="56" r="2.6" fill="#c0622a"/>
 <rect x="6" y="116" width="198" height="13" rx="4" fill="url(#rk)" stroke="rgba(255,255,255,.12)"/>
 <rect x="6" y="172" width="198" height="10" rx="4" fill="url(#rk)" stroke="rgba(255,255,255,.12)"/>
 <rect x="12" y="129" width="6" height="44" fill="#1a2234"/><rect x="192" y="129" width="6" height="44" fill="#1a2234"/>
@@ -500,7 +500,7 @@ cSum();
 /* Puzzle */
 const pool=$("#pool");
 DATA.steps.forEach((s,i)=>{const d=document.createElement("div");d.className="slot";
-  d.innerHTML='<div><div class="lbl"><span class="num">'+(i+1)+'</span>Abbildung '+(i+1)+'</div><div class="mol"><img src="'+IMGS[i]+'" alt="Abbildung '+(i+1)+'"></div></div><div class="drop" data-zone="'+i+'" aria-label="Feld für Abbildung '+(i+1)+'"></div>';$("#slots").appendChild(d)});
+  d.innerHTML='<div><div class="lbl"><span class="num">'+(i+1)+'</span>Abbildung '+(i+1)+'</div><div class="mol"><img src="'+IMGS[i]+'" alt="Abbildung '+(i+1)+'" draggable="false"></div></div><div class="drop" data-zone="'+i+'" aria-label="Feld für Abbildung '+(i+1)+'"></div>';$("#slots").appendChild(d)});
 const zones=()=>[pool,...$$(".drop")];
 let sel=null;
 const FINE=!!(window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches);
@@ -514,7 +514,7 @@ function select(e){clearSel();sel=e;e.classList.add("sel");zones().forEach(z=>z.
 let drag=null,justDragged=false;
 function startDrag(ev,e){
   if(ev.pointerType!=="mouse"||ev.button!==0||S.puzDone||ev.target.closest(".chooser"))return;
-  drag={e,x:ev.clientX,y:ev.clientY,ghost:null};
+  ev.preventDefault();drag={e,x:ev.clientX,y:ev.clientY,ghost:null};
   const mv=m=>{if(!drag)return;
     if(!drag.ghost){if(Math.hypot(m.clientX-drag.x,m.clientY-drag.y)<6)return;clearSel();const r=e.getBoundingClientRect();const g=e.cloneNode(true);g.removeAttribute("id");g.classList.add("ghost");g.style.width=r.width+"px";drag.ox=drag.x-r.left;drag.oy=drag.y-r.top;document.body.appendChild(g);drag.ghost=g;e.classList.add("dragging")}
     drag.ghost.style.left=(m.clientX-drag.ox)+"px";drag.ghost.style.top=(m.clientY-drag.oy)+"px";
@@ -532,13 +532,14 @@ function mkBlk(b){const e=document.createElement("div");e.className="blk";e.id=b
   e.onkeydown=ev=>{if(ev.target===e&&(ev.key==="Enter"||ev.key===" ")){ev.preventDefault();e.click()}};
   e.addEventListener("pointerdown",ev=>startDrag(ev,e));
   return e}
-function place(el,zone,before){if(el===before)return;zone.insertBefore(el,before||null);$$(".blk").forEach(x=>x.classList.remove("ok","bad"));$$(".drop").forEach(z=>z.classList.remove("okz","badz"));$("#pFb").className="fb";poolCount();el.scrollIntoView&&!FINE&&zone!==pool&&false}
+function refreshZones(){$$(".drop").forEach(z=>z.classList.toggle("has",z.children.length>0));const pz=document.querySelector(".pz");if(pz){pz.style.transform="translateZ(0)";void pz.offsetHeight;requestAnimationFrame(()=>{pz.style.transform=""})}}
+function place(el,zone,before){if(el===before)return;zone.insertBefore(el,before||null);refreshZones();$$(".blk").forEach(x=>x.classList.remove("ok","bad"));$$(".drop").forEach(z=>z.classList.remove("okz","badz"));$("#pFb").className="fb";poolCount();el.scrollIntoView&&!FINE&&zone!==pool&&false}
 zones().forEach(z=>{z.addEventListener("click",()=>{if(sel){const s=sel;clearSel();place(s,z,null)}});
   z.ondragover=ev=>{ev.preventDefault();z.classList.add("over")};z.ondragleave=()=>z.classList.remove("over");
   z.ondrop=ev=>{ev.preventDefault();z.classList.remove("over");const el=document.getElementById(ev.dataTransfer.getData("text/plain"));if(!el||S.puzDone)return;const t=ev.target.closest(".blk");let before=null;if(t&&t!==el){const r=t.getBoundingClientRect();before=ev.clientY<r.top+r.height/2?t:t.nextElementSibling}place(el,z,before)}});
 document.addEventListener("click",e=>{if(!e.target.closest(".blk,.drop,.pool"))clearSel()});
 function poolCount(){const n=pool.children.length;$("#poolCount").textContent=n?"· "+n+" übrig":"· alle verteilt"}
-function pReset(){zones().forEach(z=>z.innerHTML="");shuffle(BLOCKS).forEach(b=>pool.appendChild(mkBlk(b)));S.first=true;S.puzDone=false;$("#pFb").className="fb";$$(".drop").forEach(z=>z.classList.remove("okz","badz"));$("#pCheck").textContent="✓ Prüfen";poolCount()}
+function pReset(){zones().forEach(z=>z.innerHTML="");shuffle(BLOCKS).forEach(b=>pool.appendChild(mkBlk(b)));S.first=true;S.puzDone=false;$("#pFb").className="fb";$$(".drop").forEach(z=>z.classList.remove("okz","badz"));$("#pCheck").textContent="✓ Prüfen";poolCount();refreshZones()}
 $("#pReset").onclick=pReset;
 $("#pCheck").onclick=()=>{
   if(S.puzDone){pReset();return}
