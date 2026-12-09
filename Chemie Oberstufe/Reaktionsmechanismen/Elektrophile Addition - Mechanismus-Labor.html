@@ -180,6 +180,7 @@ h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--
 .slot{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;border-radius:16px;padding:10px;background:rgba(255,255,255,.035);border:1px solid var(--line)}
 .slot .lbl{display:flex;align-items:center;gap:8px;font:600 13px var(--head);margin-bottom:6px;color:var(--dim)}
 .drop{cursor:pointer;min-height:96px;border-radius:12px;border:1.5px dashed var(--line2);padding:6px;display:flex;flex-direction:column;gap:6px;background:rgba(0,0,0,.18);transition:border-color .2s,background-color .2s}
+.slot .drop{animation:none!important;transform:none!important;opacity:1!important}
 .drop:not(.has)::before{content:"2 Bausteine hier ablegen";margin:auto;font:500 12px var(--mono);letter-spacing:.06em;color:var(--faint)}
 .drop.hint,.pool.hint{border-color:var(--br);background:rgba(255,159,67,.08);box-shadow:0 0 0 3px rgba(255,159,67,.08) inset;cursor:pointer}
 .drop.over{background:rgba(255,159,67,.14)}
