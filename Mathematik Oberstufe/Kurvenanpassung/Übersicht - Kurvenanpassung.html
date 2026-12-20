@@ -232,6 +232,7 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
 .mex{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:start}
 .mex .lines{font-size:13px;line-height:1.55}
 .mex .lines .st{font-weight:700;color:var(--bc);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.mex .lines>div.row2{margin-top:3px}
 .mex svg{display:block;width:100%;height:auto}
 .lgs3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12.5px}
 .lgs3>div{border:1.5px solid var(--karo);border-radius:8px;padding:4px 6px}
@@ -244,6 +245,13 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
 .lgs3.lgsv{grid-template-columns:minmax(0,1fr);gap:4px}
 .lgs3.lgsv>div{border:none;padding:0}
 .mfoot{display:none}
+.lgsys{text-align:left!important;margin:0 0 6px!important}
+table.lgt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
+table.lgt th{background:color-mix(in srgb,var(--bc) 14%,var(--paper));color:var(--bc);font-size:14px;padding:4px 8px;text-align:left;border:1.5px solid var(--karo)}
+table.lgt td{border-left:1.5px solid var(--karo);border-right:1.5px solid var(--karo);padding:4px 8px 5px;vertical-align:top;line-height:1.6}
+table.lgt td i{font-style:normal;font-size:12px;color:var(--muted);line-height:1.3;display:inline-block}
+table.lgt tr.lsg td{border:1.5px solid var(--karo);background:color-mix(in srgb,var(--bc) 8%,var(--paper))}
+table.lgt tr.wann td{border:1.5px solid var(--karo);font-size:12.5px;line-height:1.35;background:color-mix(in srgb,var(--hl) 60%,var(--paper))}
 .nw{white-space:nowrap}
 .blk .bd>p,.lgsx p,.gvn{hyphens:auto;-webkit-hyphens:auto}
 .blk .bd>p,.lgsx p,.gvn{text-align:justify}
@@ -268,6 +276,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
   .gvwrap{grid-template-columns:minmax(0,1fr)}
   .mex{grid-template-columns:minmax(0,1fr)}
   .vfw{grid-template-columns:minmax(0,1fr)}
+  table.lgt{font-size:12px} table.lgt td,table.lgt th{padding:3px 4px}
   .gc{grid-template-columns:minmax(0,1fr)}
   table.gvt th:first-child{width:22%}
   table.gvt td{padding:4px}
@@ -336,16 +345,19 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
   .katex{font-size:1.02em}
   .ugrid{grid-template-columns:62mm repeat(3,minmax(0,1fr));gap:1.4mm}
   table.mt.ttab td{padding:.35mm 1.4mm}
-  .mex svg{max-height:36mm}
+  .mex svg{max-height:27mm}
   .gvw{gap:2.4mm}
   .lgsx{font-size:8.3pt;gap:2mm}
   .lgsx .ex{font-size:8pt}
   table.gvt{border-spacing:1.4mm;margin:-1.4mm -1.4mm 0;width:calc(100% + 2.8mm)}
-  table.gvt th{font-size:9pt} table.gvt td{padding:.8mm 2mm;border-radius:2mm}
+  table.gvt th{font-size:9pt} table.gvt td{padding:.5mm 2mm;border-radius:2mm}
   table.gvt td.rh{font-size:8.6pt} table.gvt td.rh .small{font-size:7.6pt}
-  .gc{grid-template-columns:24mm 1fr;gap:3mm} .lim{font-size:8.4pt;gap:.6mm}
+  .gc{grid-template-columns:20mm 1fr;gap:3mm} .lim{font-size:8.4pt;gap:.6mm}
   .gvn{font-size:7.9pt;margin-top:1mm!important}
-  .vfw{gap:2.4mm} .vf>div{font-size:7.9pt} .vf svg{max-height:17mm;margin:0 auto}
+  .vfw{gap:2.4mm} .vf>div{font-size:7.9pt} .vf svg{max-height:12mm;margin:0 auto}
+  table.lgt{font-size:8.3pt} table.lgt th{font-size:8.6pt;padding:.6mm 2mm}
+  table.lgt td{padding:.4mm 2mm .6mm;line-height:1.4} table.lgt td i{font-size:7.4pt}
+  table.lgt tr.wann td{font-size:7.6pt} .lgsys{margin-bottom:1.2mm!important}
   .mfoot{display:block;font-size:7pt;color:var(--muted);text-align:right;margin-top:1mm}
 }
 </style>
@@ -478,7 +490,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
             <td><div class="gc"><svg id="hy1" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to\pm\infty:\ f(x)\to 0^{+}</span><span class="m">x\to 0:\ f(x)\to+\infty</span></div></div></td>
             <td><div class="gc"><svg id="hy2" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to+\infty:\ f(x)\to 0^{+}</span><span class="m">x\to-\infty:\ f(x)\to 0^{-}</span><span class="m">x\to 0^{\pm}:\ f(x)\to\pm\infty</span></div></div></td></tr>
         </table>
-        <p class="gvn">Bei ganzrationalen Funktionen entscheidet nur der Leitterm <span class="m">a_nx^n</span>. Bei Hyperbeln ist die x-Achse waagerechte und die y-Achse senkrechte Asymptote (Polstelle bei <span class="m">x=0</span>); <span class="m">0^{+}</span> heißt „von oben“, <span class="m">0^{-}</span> „von unten“. Ein negativer Faktor spiegelt jeweils an der x-Achse.</p>
+        <p class="gvn">Ganzrational: Nur der Leitterm <span class="m">a_nx^n</span> entscheidet. Hyperbel: x-Achse und y-Achse sind Asymptoten; <span class="m">0^{+}</span> = von oben, <span class="m">0^{-}</span> = von unten. Ein negativer Faktor spiegelt an der x-Achse.</p>
       </div>
     </section>
 
@@ -490,7 +502,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
           <div><svg id="vf2" viewBox="0 0 100 64"></svg><b>doppelt</b><br>Graph <b>berührt</b> die x-Achse</div>
           <div><svg id="vf3" viewBox="0 0 100 64"></svg><b>dreifach</b><br><b>Sattelpunkt</b> auf der x-Achse</div>
         </div>
-        <div class="ex vfex"><span class="eh">Beispiel</span><br><span class="m">f(x)=-x^3+3x^2</span><br><span class="m">\phantom{f(x)}=x^2\cdot(-x+3)</span><br><span class="m">x=0</span>: doppelte Nullstelle → Graph berührt (Extrempunkt)<br><span class="m">x=3</span>: einfache Nullstelle → Graph schneidet</div>
+        <div class="ex vfex"><span class="eh">Beispiel</span><br><span class="m">f(x)=-x^3+3x^2=x^2\cdot(-x+3)</span><br><span class="m">x=0</span>: doppelt → berührt<br><span class="m">x=3</span>: einfach → schneidet</div>
       </div>
     </section>
 
@@ -498,34 +510,46 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
 
 
     <section class="blk full b-teal">
-      <h2>Lineare Gleichungssysteme lösen <small>je ein Beispiel</small></h2>
-      <div class="bd lgsx">
-        <div><b>Einsetzungsverfahren</b><p>Eine Gleichung nach einer Variablen auflösen und in die andere einsetzen.</p>
-          <div class="ex"><span class="m">\text{I: } y=2x-1</span><br><span class="m">\text{II: } 3x+y=9</span><br>
-          I in II: <span class="m">3x+(2x-1)=9</span><br><span class="m">5x-1=9 \Rightarrow x=2</span><br>in I: <span class="m">y=2\cdot2-1=3</span><br><b>Lösung:</b> <span class="m">x=2,\ y=3</span></div></div>
-        <div><b>Gleichsetzungsverfahren</b><p>Beide Gleichungen nach derselben Variablen auflösen und gleichsetzen.</p>
-          <div class="ex"><span class="m">\text{I: } y=x+4</span><br><span class="m">\text{II: } y=-2x+1</span><br>
-          I = II: <span class="m">x+4=-2x+1</span><br><span class="m">3x=-3 \Rightarrow x=-1</span><br>in I: <span class="m">y=-1+4=3</span><br><b>Lösung:</b> <span class="m">x=-1,\ y=3</span></div></div>
-        <div><b>Additionsverfahren</b><p>Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt.</p>
-          <div class="ex"><span class="m">\text{I: } 2x+3y=12</span><br><span class="m">\text{II: } -2x+5y=4</span><br>
-          I + II: <span class="m">8y=16 \Rightarrow y=2</span><br>in I: <span class="m">2x+3\cdot2=12</span><br><span class="m">2x=6 \Rightarrow x=3</span><br><b>Lösung:</b> <span class="m">x=3,\ y=2</span></div></div>
+      <h2>Lineare Gleichungssysteme lösen <small>ein LGS – drei Rechenwege</small></h2>
+      <div class="bd">
+        <p class="lgsys">Gegeben: &nbsp;<span class="m">\text{(I)}\;\; 2x+3y=12</span> &nbsp;&nbsp; <span class="m">\text{(II)}\;\; x-2y=-1</span></p>
+        <table class="lgt">
+          <tr><th>Einsetzungsverfahren</th><th>Gleichsetzungsverfahren</th><th>Additionsverfahren</th></tr>
+          <tr>
+            <td><i>Eine Gleichung nach einer Variablen auflösen:</i><br><span class="m">\text{(II')}\;\; x=2y-1</span></td>
+            <td><i>Beide Gleichungen nach derselben Variablen auflösen:</i><br><span class="m">\text{(I')}\;\; x=6-\tfrac{3}{2}y</span><br><span class="m">\text{(II')}\;\; x=2y-1</span></td>
+            <td><i>Mit passenden Zahlen multiplizieren, sodass beim Addieren eine Variable wegfällt:</i><br><span class="m">\text{(II)}\;\; x-2y=-1 \;\;|\cdot(-2)</span><br><span class="m">\text{(II')}\;\; {-2x}+4y=2</span></td></tr>
+          <tr>
+            <td><i>(II') in (I) einsetzen:</i><br><span class="m">2\cdot(2y-1)+3y=12</span></td>
+            <td><i>Gleichsetzen (I') = (II'):</i><br><span class="m">6-\tfrac{3}{2}y=2y-1</span></td>
+            <td><i>Gleichungen addieren (I) + (II'):</i><br><span class="m">7y=14</span></td></tr>
+          <tr>
+            <td><i>Gleichung lösen:</i><br><span class="m">4y-2+3y=12</span><br><span class="m">7y=14 \;\Rightarrow\; y=2</span></td>
+            <td><i>Gleichung lösen:</i><br><span class="m">7=\tfrac{7}{2}y</span><br><span class="m">y=2</span></td>
+            <td><i>Gleichung lösen:</i><br><span class="m">y=2</span></td></tr>
+          <tr>
+            <td><i>Andere Variable berechnen (in II'):</i><br><span class="m">x=2\cdot2-1=3</span></td>
+            <td><i>Andere Variable berechnen (in II'):</i><br><span class="m">x=2\cdot2-1=3</span></td>
+            <td><i>Andere Variable berechnen (in I):</i><br><span class="m">2x+3\cdot2=12 \;\Rightarrow\; x=3</span></td></tr>
+          <tr class="lsg"><td colspan="3"><b>Lösung:</b> <span class="m">x=3,\ y=2</span>, also <span class="m">\mathbb{L}=\{(3\,|\,2)\}</span> &nbsp;·&nbsp; Probe in (I): <span class="m">2\cdot3+3\cdot2=12</span> ✓ &nbsp; in (II): <span class="m">3-2\cdot2=-1</span> ✓</td></tr>
+          <tr class="wann">
+            <td>Bietet sich an, wenn eine Gleichung schon nach einer Variablen aufgelöst ist.</td>
+            <td>Bietet sich an, wenn beide Gleichungen nach derselben Variablen aufgelöst sind.</td>
+            <td>Bietet sich an, wenn beim Addieren sofort eine Variable wegfällt.</td></tr>
+        </table>
       </div>
     </section>
     <section class="blk full b-gold">
       <h2>Musterbeispiel <small>Der Graph einer ganzrationalen Funktion 3. Grades hat den Hochpunkt H(0|4) und den Tiefpunkt T(2|0).</small></h2>
       <div class="bd mex">
         <div class="lines">
-          <div class="st">1 Ansatz</div>
-          <span class="m">f(x)=ax^3+bx^2+cx+d</span>, &nbsp;<span class="m">f'(x)=3ax^2+2bx+c</span>, &nbsp;<span class="m">f''(x)=6ax+2b</span>
-          <div class="st">2 Bedingungen &nbsp;·&nbsp; 3 LGS</div>
-          <span class="m">\text{I: } f(0)=4 \Rightarrow d=4</span><br>
-          <span class="m">\text{II: } f'(0)=0 \Rightarrow c=0</span><br>
+          <div class="row2"><span class="st">1 Ansatz:</span> <span class="m">f(x)=ax^3+bx^2+cx+d</span>, &nbsp;<span class="m">f'(x)=3ax^2+2bx+c</span>, &nbsp;<span class="m">f''(x)=6ax+2b</span></div>
+          <div class="row2"><span class="st">2 Bedingungen · 3 LGS:</span><br>
+          <span class="m">\text{I: } f(0)=4 \Rightarrow d=4</span> &nbsp;&nbsp; <span class="m">\text{II: } f'(0)=0 \Rightarrow c=0</span><br>
           <span class="m">\text{III: } f(2)=0 \Rightarrow 8a+4b+2c+d=0</span><br>
-          <span class="m">\text{IV: } f'(2)=0 \Rightarrow 12a+4b+c=0</span>
-          <div class="st">4 Lösen</div>
-          I, II in III, IV: <span class="m">8a+4b=-4</span> und <span class="m">12a+4b=0</span><br>IV − III: <span class="m">4a=4 \Rightarrow a=1</span>, in IV: <span class="m">b=-3</span>
-          <div class="st">5 Ergebnis &amp; Probe</div>
-          <span class="m">f(x)=x^3-3x^2+4</span>; &nbsp;<span class="m">f''(0)=-6<0</span> ✓ HP, &nbsp;<span class="m">f''(2)=6>0</span> ✓ TP
+          <span class="m">\text{IV: } f'(2)=0 \Rightarrow 12a+4b+c=0</span></div>
+          <div class="row2"><span class="st">4 Lösen:</span> I, II in III, IV: <span class="m">8a+4b=-4</span> und <span class="m">12a+4b=0</span><br>IV − III: <span class="m">4a=4 \Rightarrow a=1</span>, in IV: <span class="m">b=-3</span></div>
+          <div class="row2"><span class="st">5 Ergebnis &amp; Probe:</span> <span class="m">f(x)=x^3-3x^2+4</span>; &nbsp;<span class="m">f''(0)=-6<0</span> ✓ HP, &nbsp;<span class="m">f''(2)=6>0</span> ✓ TP</div>
         </div>
         <svg id="figMuster" viewBox="0 0 240 150" role="img" aria-label="Graph von f(x)=x^3-3x^2+4 mit H(0|4) und T(2|0)"></svg>
       </div>
