@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Übersicht – Kurvenanpassung</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{
+  --paper:#fdfcf7; --desk:#e9eef3; --karo:#cfdcec; --text:#25303f; --muted:#5b6677; --ink:#1c3fa0;
+  --red:#cf2f2a; --green:#1d8248; --hl:#fff09a; --focus:#e6eeff; --pink:#d6267f;
+  --c0:#d6267f; --c1:#2f7fc4; --c2:#16877a; --c3:#8352bf; --c4:#e0592a; --rev:#a8791a; --tab:var(--c0);
+  --hand:"Patrick Hand","Comic Sans MS","Segoe Print",cursive;
+  --ui:"Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#1c2232; --desk:#121620; --karo:#2e3a55; --text:#e7ebf3; --muted:#a4aec3; --ink:#93b6ff;
+    --red:#ff6b64; --green:#55d492; --hl:#5a5120; --focus:#26335a; --pink:#ff6fb5;
+    --c0:#ff6fb5; --c1:#5aa9ec; --c2:#3cc7b3; --c3:#ab85e8; --c4:#ff7a4d; --rev:#e0ae45;
+  }
+}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--desk);color:var(--text);font-family:var(--ui);font-size:16px;line-height:1.5;overflow-x:hidden}
+button,input,select{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--tab);outline-offset:2px}
+.hidden{display:none!important}
+main{max-width:920px;margin:0 auto;padding:18px 14px 48px}
+.katex{font-size:1.06em}
+
+/* Umschlag */
+.cover{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:flex-start;gap:12px}
+.label{background:var(--paper);border:2px solid var(--text);border-radius:6px;padding:8px 18px 6px;transform:rotate(-1.2deg);box-shadow:3px 3px 0 var(--text)}
+.label h1{font-family:var(--hand);font-weight:400;font-size:42px;line-height:1;margin:0;color:var(--ink)}
+.label p{margin:0;font-size:13px;color:var(--muted)}
+.coverright{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-left:auto;flex:1 1 280px}
+.stats{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.stat{background:var(--paper);border-radius:999px;padding:3px 11px;font-size:12.5px;border:1px solid var(--karo)}
+.stat b{font-weight:700}
+.levels{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:700}
+.levels button{border:2px solid var(--text);background:var(--paper);border-radius:999px;min-width:34px;padding:2px 10px;font-weight:700;box-shadow:2px 2px 0 var(--text)}
+.levels button[aria-pressed="true"]{background:var(--tab);border-color:var(--tab);color:#fff}
+.qrbtn{flex:none;width:30px;height:30px;display:grid;place-items:center;border:2px solid var(--text);border-radius:7px;background:var(--paper);color:var(--text);box-shadow:2px 2px 0 var(--text);padding:0}
+.qrbtn:active{transform:translate(2px,2px);box-shadow:none}
+
+/* Reiter */
+.tabs{display:flex;gap:6px;margin:22px 0 0 10px;position:relative;z-index:1;flex-wrap:wrap;align-items:flex-end}
+.tab{border:none;border-radius:12px 12px 0 0;padding:10px 13px 12px;font-weight:700;font-size:15px;white-space:nowrap;color:#fff;opacity:.55;transform:translateY(6px);transition:transform .15s,opacity .15s}
+.tab[aria-selected="true"]{opacity:1;transform:none}
+.tab .badge{display:inline-block;min-width:22px;padding:0 6px;margin-left:6px;border-radius:999px;background:rgba(255,255,255,.3);font-size:13px;text-align:center}
+.tab .sm{display:none}
+
+/* Heftseite */
+.sheet{position:relative;background:var(--paper);border-radius:4px 14px 14px 14px;border-top:6px solid var(--tab);padding:18px 16px 20px;box-shadow:0 2px 0 var(--karo),0 10px 30px rgba(20,30,50,.08);
+  background-image:linear-gradient(var(--karo) 1px,transparent 1px),linear-gradient(90deg,var(--karo) 1px,transparent 1px);background-size:22px 22px;background-position:-1px -1px}
+.sheet::before{content:"";position:absolute;top:0;bottom:0;left:44px;width:2px;background:color-mix(in srgb,var(--red) 45%,transparent);pointer-events:none}
+.inner{position:relative;padding-left:40px}
+.revinfo{font-size:14px;color:var(--muted);background:var(--paper);padding:2px 8px;border-radius:6px;width:fit-content;margin-bottom:6px}
+.taskline{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;background:var(--paper);padding:6px 12px;border-radius:10px;width:fit-content;max-width:100%;margin-bottom:8px}
+.taskline .tl{font-family:var(--hand);font-size:24px;color:var(--muted)}
+.taskline .tt{font-size:16px;line-height:1.7;min-width:0}
+.taskline .tt ul{margin:4px 0 0;padding-left:20px}
+.lvltag{font-size:12px;font-weight:700;color:#fff;background:var(--tab);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.phases{list-style:none;display:flex;gap:6px;padding:0;margin:4px 0 10px;flex-wrap:wrap}
+.phases li{background:var(--paper);border:1.5px solid var(--karo);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted)}
+.phases li.now{border-color:var(--tab);color:var(--text);font-weight:700;box-shadow:inset 0 0 0 1px var(--tab)}
+.phases li.done{color:var(--green);border-color:var(--green)}
+.phases li.done::before{content:"✓ "}
+
+.steps{display:flex;flex-direction:column;gap:10px;min-width:0}
+.stepblk{background:var(--paper);border:2px solid var(--karo);border-radius:12px;padding:10px 12px;min-width:0}
+.stepblk.now{border-color:var(--tab);box-shadow:3px 3px 0 color-mix(in srgb,var(--tab) 35%,transparent)}
+.stepblk.done{border-color:color-mix(in srgb,var(--green) 55%,transparent)}
+.stepblk.locked{opacity:.45}
+.stepblk h3{margin:0 0 6px;font-size:14px;color:var(--muted);font-weight:700;letter-spacing:.02em}
+.stepblk.now h3{color:var(--tab)}
+.stepblk.done h3{color:var(--green)}
+.stepblk.done h3::before{content:"✓ "}
+.stepblk p{margin:4px 0}
+.stepblk .q{margin:2px 0 8px}
+.row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+.fin{width:4.2em;height:1.75em;font-family:var(--hand);font-size:22px;line-height:1;text-align:center;color:var(--ink);-webkit-text-fill-color:var(--ink);background:color-mix(in srgb,var(--paper) 88%,transparent);border:2px solid var(--karo);border-radius:8px;padding:0 4px;caret-color:var(--ink)}
+.fin.s{width:3.2em}
+.fin.w{width:7em;text-align:left}
+.fin:focus{outline:none;border-color:var(--ink);background:var(--focus)}
+.fin:disabled,.sel:disabled{opacity:1;cursor:default}
+.fin.ok,.sel.ok{border-color:var(--green);color:var(--green);-webkit-text-fill-color:var(--green)}
+.fin.bad,.sel.bad{border-color:var(--red);color:var(--red);-webkit-text-fill-color:var(--red);background:color-mix(in srgb,var(--red) 11%,transparent);box-shadow:0 0 0 1px var(--red)}
+.sel{font-family:var(--hand);font-size:22px;border:2px solid var(--karo);border-radius:8px;background:var(--paper);color:var(--ink);padding:0 4px;height:1.75em}
+.hw{font-family:var(--hand);font-size:23px;line-height:1}
+.choices{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.choices.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.choice{display:flex;align-items:center;gap:10px;text-align:left;border:2px solid var(--karo);border-radius:10px;background:var(--paper);padding:7px 10px;font-size:15px;color:var(--text);min-width:0;overflow-x:auto}
+.choice[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--focus)}
+.choice.ok{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.choice.bad{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);background:color-mix(in srgb,var(--red) 9%,transparent)}
+.choice .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--muted)}
+.choice[aria-pressed="true"] .dot{border-color:var(--ink);background:radial-gradient(var(--ink) 45%,transparent 50%)}
+.terms{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0}
+.termcard{border:2px solid var(--karo);border-radius:12px;background:var(--paper);padding:6px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.termcard.ok{border-color:var(--green)} .termcard.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 9%,transparent)}
+.pair{display:inline-flex;gap:4px}
+.pair button{border:2px solid var(--text);border-radius:8px;background:var(--paper);padding:2px 9px;font-size:13.5px;box-shadow:2px 2px 0 var(--text)}
+.pair button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.infoblk{border:2px dashed var(--karo);border-radius:10px;padding:6px 10px;margin:8px 0}
+.infoblk .it{font-size:14.5px;margin-bottom:2px}
+.infoblk .it b{color:var(--tab)}
+.condrow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:5px 0}
+.condrow .x{border:none;background:none;color:var(--muted);font-size:18px;padding:0 6px}
+.addc{border:2px dashed var(--karo);background:var(--paper);border-radius:8px;font-size:13px;padding:2px 10px;color:var(--muted)}
+.lgsrow{display:flex;align-items:center;gap:3px;flex-wrap:wrap;margin:7px 0;padding:4px 6px;border-radius:8px}
+.lgsrow .rn{font-family:var(--hand);font-size:22px;color:var(--muted);min-width:2.2em}
+.lgsrow .src{font-size:13px;color:var(--muted);min-width:7.5em}
+.final{background:var(--paper);border:2px solid var(--green);border-radius:12px;padding:10px 14px;margin-top:10px}
+.final .fx{font-size:1.15em}
+.figbox{background:var(--paper);border:2px solid var(--karo);border-radius:12px;padding:6px;max-width:460px;margin-top:8px}
+.figbox svg{display:block;width:100%;height:auto}
+
+/* Hilfe & Rückmeldung */
+.note{background:var(--paper);border:2px solid var(--karo);border-radius:12px;padding:12px 14px;margin:10px 0;max-width:72ch}
+.note:empty{display:none}
+.note p{margin:0}
+.note ul{margin:6px 0 0;padding-left:20px}
+.note li{margin:5px 0}
+.note.good{border-color:var(--green)}
+.note.good>p>strong:first-child{color:var(--green)}
+.note.bad{border-color:var(--red)}
+.note.bad>p>strong:first-child{color:var(--red)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--text);background:var(--paper);border-radius:10px;padding:8px 14px;font-weight:500;font-size:15px;box-shadow:2px 2px 0 var(--text);transition:transform .06s,box-shadow .06s;color:var(--text);text-decoration:none;display:inline-block}
+.btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--text)}
+.btn.main{background:var(--tab);border-color:var(--tab);color:#fff;font-weight:700;box-shadow:2px 2px 0 var(--text)}
+.btn:disabled{opacity:.4;cursor:default}
+.settings{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;font-size:13px}
+.tog{font-size:12.5px;line-height:1.3;border:2px dashed var(--karo);border-radius:999px;background:var(--paper);padding:3px 10px;color:var(--muted)}
+.tog[aria-pressed="true"]{border:2px solid var(--ink);color:var(--ink);font-weight:700}
+.stamp{position:absolute;right:4%;top:6px;transform:rotate(-14deg);border:4px double var(--red);color:var(--red);font-family:var(--hand);font-size:40px;padding:0 16px;border-radius:10px;background:color-mix(in srgb,var(--paper) 80%,transparent);pointer-events:none;animation:stamp .4s cubic-bezier(.2,1.8,.4,1);z-index:3}
+@keyframes stamp{from{transform:rotate(-14deg) scale(2.2);opacity:0}to{transform:rotate(-14deg) scale(1);opacity:1}}
+.empty{background:var(--paper);border:2px dashed var(--karo);border-radius:12px;padding:18px;text-align:center;color:var(--muted)}
+
+/* Musterlösung */
+.solution{margin-top:18px}
+.solution h2{font-family:var(--hand);font-weight:400;font-size:32px;margin:0;color:var(--ink);background:var(--paper);width:fit-content;padding:0 8px;border-radius:6px}
+.sollines{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.sollines .sl{background:var(--paper);border-radius:8px;padding:5px 10px;width:fit-content;max-width:100%;overflow-x:auto}
+.sollines .sl.hl{background:var(--hl)}
+.soltext{background:var(--paper);border-left:4px solid var(--tab);padding:10px 14px;border-radius:0 10px 10px 0;min-height:56px;max-width:72ch;line-height:1.7}
+.solnav{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.solnav .count{font-size:14px;color:var(--muted);background:var(--paper);padding:2px 8px;border-radius:6px}
+
+/* Fenster */
+.overlay{position:fixed;inset:0;background:rgba(15,20,35,.5);display:grid;place-items:center;padding:16px;z-index:20}
+.modal{background:var(--paper);border:2px solid var(--text);border-radius:14px;box-shadow:5px 5px 0 var(--text);padding:20px;max-width:640px;width:100%;max-height:100%;overflow:auto}
+.modal h2{font-family:var(--hand);font-weight:400;font-size:32px;margin:0 0 4px;color:var(--ink)}
+.modal .hint{margin:0 0 12px;font-size:14px;color:var(--muted)}
+.modal .err{color:var(--red);min-height:22px;font-size:14px;margin:10px 0 4px}
+.modal .actions{justify-content:flex-end;margin-top:8px}
+.modal label{font-size:14px}
+.modal .sel{font-family:var(--ui);font-size:14px;height:auto;padding:4px 6px}
+.modal .fin{font-size:18px;width:3.6em}
+.modal.qrmodal{max-width:none;width:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px}
+.qrbox{background:#fff;padding:12px;border-radius:10px;border:2px solid var(--karo);line-height:0}
+.qrbox svg{display:block;width:min(calc(100vw - 100px),calc(100vh - 250px),420px);height:auto;min-width:160px}
+.qrurl{font-size:13px;color:var(--muted);margin:0;max-width:420px;overflow-wrap:anywhere;user-select:all}
+
+/* Graph */
+.g-grid{stroke:var(--karo);stroke-width:1}
+.g-ax{stroke:var(--text);stroke-width:1.5}
+.g-tick{font-family:var(--ui);font-size:10px;fill:var(--muted)}
+.g-f{fill:none;stroke:var(--ink);stroke-width:2.6}
+.g-f2{fill:none;stroke:var(--pink);stroke-width:2.6}
+.g-pt{fill:var(--paper);stroke:var(--pink);stroke-width:2.4}
+.g-lbl{font-family:var(--hand);font-size:17px;fill:var(--text);paint-order:stroke;stroke:var(--paper);stroke-width:4px}
+
+/* ===== Merkblatt ===== */
+.mtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.mtools .hintline{font-size:13px;color:var(--muted);background:var(--paper);padding:2px 8px;border-radius:6px}
+.mhead{display:none}
+.mpage{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.blk{background:var(--paper);border:2px solid var(--text);border-radius:12px;box-shadow:3px 3px 0 var(--text);padding:0 0 10px;min-width:0;overflow:hidden;--bc:var(--c1)}
+.blk.full{grid-column:1/-1}
+.blk>h2{margin:0 0 8px;font-size:15px;font-weight:700;color:#fff;background:var(--bc);padding:5px 12px;letter-spacing:.02em;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.blk>h2 small{font-weight:500;opacity:.9;font-size:12px}
+.blk .bd{padding:0 12px}
+.blk p{margin:4px 0}
+.blk ul,.blk ol{margin:4px 0;padding-left:20px}
+.blk li{margin:2px 0}
+.b-blue{--bc:var(--c1)} .b-teal{--bc:var(--c2)} .b-vio{--bc:var(--c3)} .b-or{--bc:var(--c4)} .b-pink{--bc:var(--c0)} .b-gold{--bc:var(--rev)}
+.ugrid{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:6px}
+.ucell{border:1.5px solid var(--karo);border-radius:8px;padding:4px 7px;font-size:13.5px;line-height:1.4;min-width:0}
+.ucell h4{margin:0 0 2px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--bc)}
+.ucell.wide{grid-column:span 2}
+.ufig{grid-column:1;grid-row:1/4;border:1.5px solid var(--karo);border-radius:8px;padding:2px;align-self:center}
+.ufig svg{display:block;width:100%;height:auto}
+table.mt{width:100%;border-collapse:collapse;font-size:13.5px}
+table.mt th,table.mt td{border-bottom:1px solid var(--karo);padding:3px 6px;text-align:left;vertical-align:middle}
+table.mt th{font-size:12px;color:var(--bc);text-transform:uppercase;letter-spacing:.05em}
+table.mt td:first-child{font-weight:500}
+table.sym{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+table.sym th{font-size:14px;color:var(--bc);padding:2px 4px;text-align:center}
+table.sym td{border:1.5px solid var(--karo);padding:4px 6px;vertical-align:top}
+table.sym td.rl{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11.5px;color:var(--muted);text-align:center;width:24px;padding:4px 2px;font-weight:700;letter-spacing:.04em}
+table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto}
+.ex{background:color-mix(in srgb,var(--bc) 9%,var(--paper));border:1.5px solid color-mix(in srgb,var(--bc) 45%,transparent);border-radius:8px;padding:3px 6px;margin:4px 0;font-size:12.5px;line-height:1.55}
+.ex .eh{font-size:11px;color:var(--muted)}
+.tip{background:color-mix(in srgb,var(--hl) 70%,var(--paper));border-radius:8px;padding:3px 8px;font-size:12.5px;margin:4px 0}
+.mk{color:var(--pink)}
+.gv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px}
+.gv>div{border:1.5px solid var(--karo);border-radius:8px;padding:3px}
+.gv svg{display:block;width:100%;height:auto}
+.vf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px}
+.vf>div{border:1.5px solid var(--karo);border-radius:8px;padding:3px}
+.vf svg{display:block;width:100%;height:auto}
+.flow{list-style:none;padding:0!important;margin:4px 0;counter-reset:st;display:grid;gap:5px}
+.flow li{counter-increment:st;display:grid;grid-template-columns:26px 1fr;gap:8px;align-items:start;font-size:13.5px;margin:0}
+.flow li::before{content:counter(st);width:24px;height:24px;border-radius:50%;background:var(--bc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.ttab td:nth-child(2){white-space:nowrap}
+.ttab .arrow{color:var(--muted);width:16px;padding:0}
+.mex{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:8px;align-items:start}
+.mex .lines{font-size:13px;line-height:1.55}
+.mex .lines .st{font-weight:700;color:var(--bc);font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-top:3px}
+.mex svg{display:block;width:100%;height:auto}
+.lgs3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12.5px}
+.lgs3>div{border:1.5px solid var(--karo);border-radius:8px;padding:4px 6px}
+.lgs3 b{color:var(--bc)}
+.lgs3.lgsv{grid-template-columns:minmax(0,1fr);gap:4px}
+.lgs3.lgsv>div{border:none;padding:0}
+.mfoot{display:none}
+
+@media screen and (max-width:760px){
+  .mpage{grid-template-columns:minmax(0,1fr)}
+  .ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ufig{grid-column:1/-1;grid-row:auto}
+  .lgs3,.gv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mex{grid-template-columns:minmax(0,1fr)}
+  table.sym{font-size:12px}
+}
+@media screen and (max-width:560px){
+  .inner{padding-left:22px}
+  .sheet{padding-left:8px;padding-right:8px}
+  .sheet::before{left:24px}
+  .label h1{font-size:32px}
+  .fin{font-size:20px}
+  .tab{padding:8px 9px 10px;font-size:14px}
+  .tab .lg{display:none} .tab .sm{display:inline}
+  .tabs{margin-left:2px;gap:3px}
+  .vf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .blk .bd{padding:0 8px}
+  table.sym td.rl{width:18px}
+}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Druck: zwei DIN-A4-Seiten ===== */
+@page{size:A4 portrait;margin:9mm 9mm 8mm}
+@media print{
+  :root{--paper:#fff;--karo:#cfdcec;--text:#25303f;--muted:#5b6677;--ink:#1c3fa0;--pink:#d6267f;--hl:#fff09a;
+    --c0:#d6267f;--c1:#2f7fc4;--c2:#16877a;--c3:#8352bf;--c4:#e0592a;--rev:#a8791a}
+  html,body{background:#fff!important;font-size:9pt}
+  body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main{max-width:none;padding:0;margin:0}
+  .cover,.tabs,.mtools,#work,.qrbtn,.overlay,.hq{display:none!important}
+  .sheet{background:none!important;border:none;box-shadow:none;padding:0;border-radius:0}
+  .sheet::before{display:none}
+  .inner{padding:0}
+  #merk{display:block!important}
+  .mhead{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5pt solid #25303f;padding-bottom:1.5mm;margin-bottom:2.5mm}
+  .mhead h1{font-family:var(--hand);font-weight:400;font-size:25pt;line-height:1;margin:0;color:var(--ink)}
+  .mhead .r{font-size:8.5pt;color:var(--muted);text-align:right;line-height:1.3}
+  .mhead.p2 h1{font-size:17pt}
+  .mpage{gap:2.4mm;margin:0;height:auto}
+  .mpage.p1{break-after:page;page-break-after:always}
+  .blk{box-shadow:1.4pt 1.4pt 0 #25303f;border-width:1.1pt;border-radius:2.5mm;padding-bottom:1.6mm;break-inside:avoid}
+  .blk>h2{font-size:10pt;padding:1mm 3mm;margin-bottom:1.4mm}
+  .blk>h2 small{font-size:7.5pt}
+  .blk .bd{padding:0 2.4mm}
+  .blk p,.blk li{font-size:8.5pt;line-height:1.33}
+  .ucell{font-size:8.1pt;padding:.8mm 1.5mm;line-height:1.3}
+  .ucell h4{font-size:7.3pt}
+  table.mt{font-size:8.2pt} table.mt th{font-size:7.4pt} table.mt th,table.mt td{padding:.55mm 1.5mm}
+  table.sym{font-size:7.9pt} table.sym th{font-size:9.5pt} table.sym td{padding:.9mm 1.4mm}
+  table.sym td.rl{font-size:7.4pt;width:5mm}
+  table.sym svg{max-width:34mm}
+  .ex,.tip{font-size:7.8pt;padding:.5mm 1.5mm;margin:.7mm 0}
+  .ex .eh{font-size:7pt}
+  .gv,.vf,.lgs3{font-size:7.7pt;gap:1.2mm}
+  .flow li{font-size:8.3pt;grid-template-columns:5mm 1fr;gap:1.6mm}
+  .flow li::before{width:4.6mm;height:4.6mm;font-size:8pt}
+  .flow{gap:1mm}
+  .mex .lines{font-size:8.1pt;line-height:1.38}
+  .mex .lines .st{font-size:7.3pt}
+  .katex{font-size:1.02em}
+  .ugrid{grid-template-columns:62mm repeat(3,minmax(0,1fr));gap:1.4mm}
+  table.mt.ttab td{padding:.35mm 1.4mm}
+  .mex svg{max-height:36mm}
+  .mfoot{display:block;font-size:7pt;color:var(--muted);text-align:right;margin-top:1mm}
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="cover">
+    <div class="brand">
+      <button class="qrbtn" id="qrBtn" type="button" title="QR-Code zu dieser Seite zeigen" aria-label="QR-Code zu dieser Seite zeigen">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M3 3h8v8H3zm2 2v4h4V5zm8-2h8v8h-8zm2 2v4h4V5zM3 13h8v8H3zm2 2v4h4v-4zm8-2h2v2h-2zm2 2h2v2h-2zm2-2h2v2h-2zm2 2h2v2h-2zm-6 2h2v2h-2zm4 0h2v2h-2zm-2 2h2v2h-2zm4 0h2v2h-2z"/></svg>
+      </button>
+      <div class="label"><h1>Kurvenanpassung</h1><p>Übersicht &amp; Training · Vom Graphen zur Funktionsgleichung</p></div>
+    </div>
+    <div class="coverright">
+      <div class="stats" id="stats"></div>
+      <div class="levels hidden" id="levels" role="group" aria-label="Stufe"><span>Stufe</span></div>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs" role="tablist"></nav>
+
+  <section class="sheet" id="sheet">
+    <div class="inner">
+
+<!-- ================= MERKBLATT ================= -->
+<div id="merk">
+  <div class="mtools">
+    <a class="btn main" id="pdfBtn" href="Übersicht - Kurvenanpassung (Druckversion).pdf" download>📥 Übersicht als PDF (2 Seiten)</a>
+    <button class="btn" id="printBtn" type="button">🖨 Drucken</button>
+    <span class="hintline">Danach üben: Reiter ⚖️ Symmetrie, 🧩 Übersetzen und 🎯 Steckbrief.</span>
+  </div>
+
+  <div class="mhead"><h1>Übersicht: Kurvenanpassung</h1><div class="r">Mathematik Klasse 12 · Fr. Huber<br>Seite 1/2 · Funktionen untersuchen</div></div>
+  <div class="mpage p1">
+
+    <section class="blk full b-blue">
+      <h2>Funktionsuntersuchung auf einen Blick <small>Was verrät welche Ableitung?</small></h2>
+      <div class="bd ugrid">
+        <div class="ufig"><svg id="figUnt" viewBox="0 0 300 190" role="img" aria-label="Graph mit Hochpunkt, Tiefpunkt, Wendepunkt und Nullstellen"></svg></div>
+        <div class="ucell"><h4>Symmetrie</h4>
+          achsensym. zur y-Achse: <span class="m">f(-x)=f(x)</span><br>
+          punktsym. zum Ursprung: <span class="m">f(-x)=-f(x)</span></div>
+        <div class="ucell"><h4>y-Achsenabschnitt</h4>
+          <span class="m">f(0)</span> ausrechnen.<br>Bei ganzrationalen Funktionen: die Zahl ohne <span class="m">x</span>.</div>
+        <div class="ucell"><h4>Nullstellen</h4>
+          <span class="m">f(x)=0</span> lösen: Ausklammern + Satz vom Nullprodukt, <span class="m">pq</span>-Formel, Substitution.</div>
+        <div class="ucell"><h4>Monotonie</h4>
+          <span class="m">f'(x)>0</span>: streng monoton steigend<br><span class="m">f'(x)<0</span>: streng monoton fallend</div>
+        <div class="ucell"><h4>Extrempunkte</h4>
+          <b>notwendig:</b> <span class="m">f'(x_0)=0</span><br>
+          <b>hinreichend:</b> zusätzlich<br><span class="m">f''(x_0)<0 \Rightarrow</span> Hochpunkt<br><span class="m">f''(x_0)>0 \Rightarrow</span> Tiefpunkt<br>
+          y-Wert: <span class="m">f(x_0)</span></div>
+        <div class="ucell"><h4>Krümmung</h4>
+          <span class="m">f''(x)>0</span>: linksgekrümmt <span class="m">\smile</span><br><span class="m">f''(x)<0</span>: rechtsgekrümmt <span class="m">\frown</span></div>
+        <div class="ucell"><h4>Wendepunkte</h4>
+          <b>notwendig:</b> <span class="m">f''(x_0)=0</span><br>
+          <b>hinreichend:</b> zusätzlich <span class="m">f'''(x_0)\neq 0</span><br>y-Wert: <span class="m">f(x_0)</span></div>
+        <div class="ucell"><h4>Sattelpunkt</h4>
+          Wendepunkt mit waagerechter Tangente:<br><span class="m">f'(x_0)=0</span> und <span class="m">f''(x_0)=0</span> und <span class="m">f'''(x_0)\neq 0</span></div>
+        <div class="ucell"><h4>Verhalten im Unendlichen</h4>
+          Der Leitterm <span class="m">a_n x^n</span> entscheidet (Seite 2).</div>
+      </div>
+    </section>
+
+    <section class="blk b-teal">
+      <h2>Ableitungsregeln</h2>
+      <div class="bd">
+        <table class="mt">
+          <tr><th>Regel</th><th>Funktion</th><th>Ableitung</th></tr>
+          <tr><td>Potenzregel</td><td><span class="m">x^n</span></td><td><span class="m">n\cdot x^{n-1}</span></td></tr>
+          <tr><td>Faktorregel</td><td><span class="m">k\cdot g(x)</span></td><td><span class="m">k\cdot g'(x)</span></td></tr>
+          <tr><td>Summenregel</td><td><span class="m">g(x)+h(x)</span></td><td><span class="m">g'(x)+h'(x)</span></td></tr>
+          <tr><td>Konstante</td><td><span class="m">k</span></td><td><span class="m">0</span></td></tr>
+          <tr><td>Produktregel</td><td><span class="m">g(x)\cdot h(x)</span></td><td><span class="m">g'h+g\,h'</span></td></tr>
+          <tr><td>Kettenregel</td><td><span class="m">g(h(x))</span></td><td><span class="m">g'(h(x))\cdot h'(x)</span></td></tr>
+        </table>
+        <div class="ex"><span class="m">f(x)=2x^3-5x^2+7</span>: &nbsp;<span class="m">f'(x)=6x^2-10x</span>, <span class="m">f''(x)=12x-10</span>, <span class="m">f'''(x)=12</span></div>
+        <div class="ex"><span class="eh">Kettenregel</span>&nbsp; <span class="m">f(x)=(2x+1)^3 \Rightarrow f'(x)=3(2x+1)^2\cdot 2</span></div>
+      </div>
+    </section>
+
+    <section class="blk b-or">
+      <h2>Ganzrationale Funktionen</h2>
+      <div class="bd">
+        <p><span class="m">f(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0</span>, <span class="m">a_n\neq0</span><br>
+        Der höchste Exponent <span class="m">n</span> heißt <b>Grad</b>. Ein Graph vom Grad <span class="m">n</span> hat höchstens <span class="m">n</span> Nullstellen, <span class="m">n-1</span> Extremstellen und <span class="m">n-2</span> Wendestellen.</p>
+        <table class="mt">
+          <tr><th>Grad / Symmetrie</th><th>Ansatz</th><th>Unbek.</th></tr>
+          <tr><td>2</td><td><span class="m">ax^2+bx+c</span></td><td>3</td></tr>
+          <tr><td>3</td><td><span class="m">ax^3+bx^2+cx+d</span></td><td>4</td></tr>
+          <tr><td>3, punktsym.</td><td><span class="m">ax^3+cx</span></td><td>2</td></tr>
+          <tr><td>4, achsensym.</td><td><span class="m">ax^4+cx^2+e</span></td><td>3</td></tr>
+        </table>
+        <div class="tip">💡 Grad <span class="m">n</span> → <span class="m">n+1</span> Unbekannte → <span class="m">n+1</span> Bedingungen. Bei Symmetrie fallen Summanden weg.</div>
+      </div>
+    </section>
+
+    <section class="blk full b-vio">
+      <h2>Symmetrie von Funktionen <small>Exponentenmethode · Vorzeichenmethode</small></h2>
+      <div class="bd">
+        <table class="sym">
+          <tr><th style="width:24px"></th><th>Achsensymmetrie zur y-Achse</th><th>Punktsymmetrie zum Ursprung</th><th>Keine Symmetrie</th></tr>
+          <tr><td class="rl">Graph</td>
+            <td><svg id="figSymA" viewBox="0 0 200 110"></svg></td>
+            <td><svg id="figSymP" viewBox="0 0 200 110"></svg></td>
+            <td><svg id="figSymK" viewBox="0 0 200 110"></svg></td></tr>
+          <tr><td class="rl">Exponenten</td>
+            <td><b>nur gerade</b> Exponenten<div class="ex"><span class="m">f(x)=5x^6-x^4+2x^2</span><br><span class="m">f(x)=-x^8+3x^2-7=-x^8+3x^2-7x^{\color{#d6267f}0}</span></div><div class="tip">Eine Zahl ohne <span class="m">x</span> zählt als <span class="m">x^0</span> → gerade.</div></td>
+            <td><b>nur ungerade</b> Exponenten<div class="ex"><span class="m">f(x)=4x^5-3x^3</span><br><span class="m">f(x)=x^3-2x=x^3-2x^{\color{#d6267f}1}</span></div><div class="tip"><span class="m">x</span> ohne Exponent ist <span class="m">x^1</span> → ungerade.</div></td>
+            <td><b>gerade und ungerade</b> Exponenten gemischt<div class="ex"><span class="m">f(x)=4x^5-3x^4</span><br><span class="m">f(x)=x^2-7x</span><br><span class="m">f(x)=5x^3-x+6</span></div><div class="tip">Nur bei ausmultiplizierter Form anwenden!</div></td></tr>
+          <tr><td class="rl">Vorzeichen</td>
+            <td><span class="m">f(-x)=f(x)</span><div class="ex"><span class="m">f(x)=5x^6-2x^2</span><br><span class="m">f(-x)=5(-x)^6-2(-x)^2</span><br><span class="m">f(-x)=5x^6-2x^2=f(x)</span> ✓</div></td>
+            <td><span class="m">f(-x)=-f(x)</span><div class="ex"><span class="m">f(x)=4x^5-3x^3</span><br><span class="m">f(-x)=4(-x)^5-3(-x)^3</span><br><span class="m">f(-x)=-4x^5+3x^3=-f(x)</span> ✓</div></td>
+            <td><span class="m">f(-x)\neq f(x)</span> und <span class="m">f(-x)\neq -f(x)</span><div class="ex"><span class="m">f(x)=3x^5-3x^4</span><br><span class="m">f(-x)=-3x^5-3x^4</span><br>≠ <span class="m">f(x)</span> und ≠ <span class="m">-f(x)=-3x^5+3x^4</span></div></td></tr>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="mhead p2"><h1>Kurvenanpassung (Steckbriefaufgaben)</h1><div class="r">Mathematik Klasse 12 · Fr. Huber<br>Seite 2/2 · Funktionen bestimmen</div></div>
+  <div class="mpage p2">
+
+    <section class="blk b-or">
+      <h2>Verhalten im Unendlichen</h2>
+      <div class="bd">
+        <p>Der Leitterm <span class="m">a_nx^n</span> bestimmt die „Enden“ des Graphen:</p>
+        <div class="gv">
+          <div><svg id="gv1" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade, <span class="m">a_n>0</span><br>links ↑, rechts ↑</div>
+          <div><svg id="gv2" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade, <span class="m">a_n<0</span><br>links ↓, rechts ↓</div>
+          <div><svg id="gv3" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade, <span class="m">a_n>0</span><br>links ↓, rechts ↑</div>
+          <div><svg id="gv4" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade, <span class="m">a_n<0</span><br>links ↑, rechts ↓</div>
+        </div>
+        <p style="margin-top:4px">Schreibweise: Für <span class="m">x\to+\infty</span> gilt <span class="m">f(x)\to+\infty</span>.</p>
+      </div>
+    </section>
+
+    <section class="blk b-or">
+      <h2>Vielfachheit von Nullstellen</h2>
+      <div class="bd">
+        <div class="vf">
+          <div><svg id="vf1" viewBox="0 0 100 64"></svg><b>einfach</b><br>Graph <b>schneidet</b> die x-Achse</div>
+          <div><svg id="vf2" viewBox="0 0 100 64"></svg><b>doppelt</b><br>Graph <b>berührt</b> die x-Achse (Extrempunkt)</div>
+          <div><svg id="vf3" viewBox="0 0 100 64"></svg><b>dreifach</b><br><b>Sattelpunkt</b> auf der x-Achse</div>
+        </div>
+        <div class="ex"><span class="m">f(x)=-x^3+3x^2=x^2\cdot(-x+3)</span>: doppelte Nullstelle bei <span class="m">x=0</span>, einfache bei <span class="m">x=3</span>.</div>
+      </div>
+    </section>
+
+    <section class="blk b-pink">
+      <h2>Vorgehen in 5 Schritten</h2>
+      <div class="bd">
+        <ol class="flow">
+          <li><span><b>Ansatz:</b> allgemeine Funktionsgleichung vom passenden Grad (Symmetrie nutzen!), dazu <span class="m">f'</span> und <span class="m">f''</span>.</span></li>
+          <li><span><b>Bedingungen:</b> jede Information mit der Übersetzungstafel in Gleichungen übersetzen – so viele wie Unbekannte.</span></li>
+          <li><span><b>LGS aufstellen:</b> die x-Werte in <span class="m">f</span>, <span class="m">f'</span> bzw. <span class="m">f''</span> einsetzen.</span></li>
+          <li><span><b>LGS lösen:</b> von Hand oder mit dem GTR.</span></li>
+          <li><span><b>Ergebnis &amp; Probe:</b> Funktionsgleichung notieren, hinreichende Bedingungen prüfen, Graph zeichnen.</span></li>
+        </ol>
+      </div>
+    </section>
+
+
+    <section class="blk b-teal">
+      <h2>LGS lösen – kurz wiederholt</h2>
+      <div class="bd lgs3 lgsv">
+        <div><b>Einsetzungsverfahren:</b> eine Gleichung nach einer Variablen auflösen und in die andere einsetzen.</div>
+        <div><b>Gleichsetzungsverfahren:</b> beide Gleichungen nach derselben Variablen auflösen und gleichsetzen.</div>
+        <div><b>Additionsverfahren:</b> Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt.</div>
+        <div><b>GTR:</b> Koeffizienten als Matrix <span class="m">[A\,|\,b]</span> eingeben, dann <i>rref</i>. Die rechte Spalte ist die Lösung.</div>
+        <div class="tip" style="margin:0">Tipp: Gleichungen mit nur einer Unbekannten (z. B. <span class="m">d=4</span>) zuerst nutzen und einsetzen.</div>
+      </div>
+    </section>
+    <section class="blk full b-pink">
+      <h2>Übersetzungstafel <small>Information über den Graphen → Bedingung</small></h2>
+      <div class="bd" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px">
+        <table class="mt ttab">
+          <tr><th>Information</th><th>Bedingung</th></tr>
+          <tr><td><span class="m">P(2|5)</span> liegt auf dem Graphen</td><td><span class="m">f(2)=5</span></td></tr>
+          <tr><td>schneidet die y-Achse bei <span class="m">y=3</span></td><td><span class="m">f(0)=3</span></td></tr>
+          <tr><td>verläuft durch den Ursprung</td><td><span class="m">f(0)=0</span></td></tr>
+          <tr><td>Nullstelle bei <span class="m">x=4</span></td><td><span class="m">f(4)=0</span></td></tr>
+          <tr><td>Hoch- / Tiefpunkt <span class="m">H(2|3)</span></td><td><span class="m">f(2)=3 \;\wedge\; f'(2)=0</span></td></tr>
+          <tr><td>Extremstelle / waagerechte Tangente bei <span class="m">x=2</span></td><td><span class="m">f'(2)=0</span></td></tr>
+          <tr><td>berührt die x-Achse bei <span class="m">x=2</span></td><td><span class="m">f(2)=0 \;\wedge\; f'(2)=0</span></td></tr>
+        </table>
+        <table class="mt ttab">
+          <tr><th>Information</th><th>Bedingung</th></tr>
+          <tr><td>Wendepunkt <span class="m">W(1|2)</span></td><td><span class="m">f(1)=2 \;\wedge\; f''(1)=0</span></td></tr>
+          <tr><td>Wendestelle bei <span class="m">x=1</span></td><td><span class="m">f''(1)=0</span></td></tr>
+          <tr><td>Sattelpunkt <span class="m">S(2|3)</span></td><td><span class="m">f(2)=3 \wedge f'(2)=0 \wedge f''(2)=0</span></td></tr>
+          <tr><td>Steigung <span class="m">3</span> an der Stelle <span class="m">x=2</span></td><td><span class="m">f'(2)=3</span></td></tr>
+          <tr><td>Tangente bei <span class="m">x=2</span> parallel zu <span class="m">y=3x-1</span></td><td><span class="m">f'(2)=3</span></td></tr>
+          <tr><td>Tangente im Punkt <span class="m">P(1|4)</span>: <span class="m">y=2x+2</span></td><td><span class="m">f(1)=4 \;\wedge\; f'(1)=2</span></td></tr>
+          <tr><td>Wendepunkt <span class="m">W(1|2)</span> mit Steigung <span class="m">-3</span></td><td><span class="m">f(1)=2 \wedge f''(1)=0 \wedge f'(1)=-3</span></td></tr>
+        </table>
+      </div>
+    </section>
+
+    <section class="blk full b-gold">
+      <h2>Musterbeispiel <small>Der Graph einer ganzrationalen Funktion 3. Grades hat den Hochpunkt H(0|4) und den Tiefpunkt T(2|0).</small></h2>
+      <div class="bd mex">
+        <div class="lines">
+          <div class="st">1 Ansatz</div>
+          <span class="m">f(x)=ax^3+bx^2+cx+d</span>, &nbsp;<span class="m">f'(x)=3ax^2+2bx+c</span>, &nbsp;<span class="m">f''(x)=6ax+2b</span>
+          <div class="st">2 Bedingungen &nbsp;·&nbsp; 3 LGS</div>
+          <span class="m">\text{I: } f(0)=4 \Rightarrow d=4</span><br>
+          <span class="m">\text{II: } f'(0)=0 \Rightarrow c=0</span><br>
+          <span class="m">\text{III: } f(2)=0 \Rightarrow 8a+4b+2c+d=0</span><br>
+          <span class="m">\text{IV: } f'(2)=0 \Rightarrow 12a+4b+c=0</span>
+          <div class="st">4 Lösen</div>
+          I, II in III, IV: <span class="m">8a+4b=-4</span> und <span class="m">12a+4b=0</span>. Subtrahieren: <span class="m">4a=4 \Rightarrow a=1,\ b=-3</span>
+          <div class="st">5 Ergebnis &amp; Probe</div>
+          <span class="m">f(x)=x^3-3x^2+4</span>; &nbsp;<span class="m">f''(0)=-6<0</span> ✓ HP, &nbsp;<span class="m">f''(2)=6>0</span> ✓ TP
+        </div>
+        <svg id="figMuster" viewBox="0 0 240 150" role="img" aria-label="Graph von f(x)=x^3-3x^2+4 mit H(0|4) und T(2|0)"></svg>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<!-- ================= TRAINING ================= -->
+<div id="work" class="hidden">
+  <div class="revinfo hidden" id="revinfo"></div>
+  <div class="taskline"><span class="tl">Aufgabe</span><span class="tt" id="taskText"></span><span class="lvltag" id="lvlTag"></span></div>
+  <ol class="phases" id="phases"></ol>
+  <div class="steps" id="area"></div>
+  <div class="note" id="fb" aria-live="polite"></div>
+  <div class="actions" id="actions">
+    <button class="btn main" id="bCheck" type="button">✓ Prüfen</button>
+    <button class="btn" id="bSol" type="button">👀 Musterlösung</button>
+    <button class="btn" id="bReset" type="button">↺ Nochmal von vorn</button>
+    <button class="btn" id="bNew" type="button">Neue Aufgabe</button>
+    <button class="btn" id="bOwn" type="button">✏️ Eigene Aufgabe</button>
+  </div>
+  <div class="settings" id="settings">
+    <button class="tog" id="tGraph" type="button" aria-pressed="true">Graph am Ende anzeigen</button>
+  </div>
+  <div class="solution hidden" id="solution">
+    <h2>Musterlösung</h2>
+    <div class="sollines" id="solLines"></div>
+    <div class="soltext" id="solText"></div>
+    <div id="solFig"></div>
+    <div class="solnav">
+      <button class="btn" id="sPrev" type="button">◀ Zurück</button>
+      <span class="count" id="sCount"></span>
+      <button class="btn" id="sNext" type="button">Weiter ▶</button>
+    </div>
+  </div>
+</div>
+
+    </div>
+  </section>
+</main>
+
+<div class="overlay hidden" id="ovl"><div class="modal" id="modal" role="dialog" aria-modal="true"></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+"use strict";
+/* ===================== Grundlagen ===================== */
+const $=s=>document.querySelector(s);
+const el=(tag,attrs={},html)=>{const e=document.createElement(tag);for(const k in attrs){if(k==="class")e.className=attrs[k];else if(k.startsWith("on"))e.addEventListener(k.slice(2),attrs[k]);else e.setAttribute(k,attrs[k]);}if(html!==undefined)e.innerHTML=html;return e};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function T(tex,display){
+  try{if(window.katex)return katex.renderToString(tex,{throwOnError:false,displayMode:!!display});}catch(e){}
+  return '<span class="hw">'+esc(tex.replace(/\\cdot/g,"·").replace(/\\tfrac\{([^}]*)\}\{([^}]*)\}/g,"$1/$2").replace(/[{}\\]/g,""))+'</span>';
+}
+function renderStatic(root){root.querySelectorAll("span.m").forEach(s=>{if(s.dataset.done)return;const t=s.textContent;s.dataset.tex=t;s.innerHTML=T(t);s.dataset.done=1;})}
+
+/* ---------- Brüche ---------- */
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1}
+class Q{
+  constructor(n,d=1){if(d===0)throw new Error("div0");if(d<0){n=-n;d=-d}const g=gcd(n,d);this.n=n/g;this.d=d/g;if(Object.is(this.n,-0))this.n=0}
+  static of(x){return x instanceof Q?x:Array.isArray(x)?new Q(x[0],x[1]):new Q(x,1)}
+  add(o){o=Q.of(o);return new Q(this.n*o.d+o.n*this.d,this.d*o.d)}
+  sub(o){o=Q.of(o);return new Q(this.n*o.d-o.n*this.d,this.d*o.d)}
+  mul(o){o=Q.of(o);return new Q(this.n*o.n,this.d*o.d)}
+  div(o){o=Q.of(o);return new Q(this.n*o.d,this.d*o.n)}
+  neg(){return new Q(-this.n,this.d)}
+  eq(o){o=Q.of(o);return this.n===o.n&&this.d===o.d}
+  isZero(){return this.n===0}
+  isInt(){return this.d===1}
+  val(){return this.n/this.d}
+  abs(){return new Q(Math.abs(this.n),this.d)}
+  str(){return this.d===1?String(this.n):this.n+"/"+this.d}
+  tex(){return this.d===1?String(this.n):(this.n<0?"-":"")+"\\tfrac{"+Math.abs(this.n)+"}{"+this.d+"}"}
+  ser(){return [this.n,this.d]}
+}
+const qpow=(x,p)=>{let r=new Q(1);for(let i=0;i<p;i++)r=r.mul(x);return r};
+const ff=(p,k)=>{let r=1;for(let i=0;i<k;i++)r*=(p-i);return r}; // fallende Fakultät
+/* Eingaben lesen: 3, -2, 1/2, -0,5, 2.25 */
+function parseNum(s){
+  if(s==null)return null;s=String(s).trim().replace(/\s+/g,"").replace(/[−–]/g,"-").replace(",",".");
+  if(s==="")return null;
+  let m=s.match(/^([+-]?)(\d+)\/(\d+)$/);
+  if(m){if(+m[3]===0)return {err:"Durch 0 kann man nicht teilen."};return {q:new Q((m[1]==="-"?-1:1)*(+m[2]),+m[3])}}
+  m=s.match(/^([+-]?)(\d*)\.(\d+)$/);
+  if(m){const k=m[3].length;if(k>6)return {err:"Bitte höchstens 6 Nachkommastellen."};const n=+(m[2]||"0")*10**k+(+m[3]);return {q:new Q((m[1]==="-"?-1:1)*n,10**k),dec:k}}
+  m=s.match(/^([+-]?)(\d+)$/);
+  if(m)return {q:new Q((m[1]==="-"?-1:1)*(+m[2]))};
+  return {err:"„"+s+"“ ist keine Zahl. Erlaubt sind z. B. 3, -2, 1/2 oder 0,5."};
+}
+function numMatches(p,want){ // p = parseNum-Ergebnis
+  if(!p||!p.q)return false;
+  if(p.q.eq(want))return true;
+  if(p.dec&&p.dec>=2){return Math.abs(p.q.val()-want.val())<=0.5*10**(-p.dec)+1e-9}
+  return false;
+}
+
+/* ---------- Polynome (Index = Exponent) ---------- */
+const P={
+  eval(c,x){x=Q.of(x);let r=new Q(0);for(let p=c.length-1;p>=0;p--)r=r.mul(x).add(c[p]||new Q(0));return r},
+  der(c){const r=[];for(let p=1;p<c.length;p++)r[p-1]=(c[p]||new Q(0)).mul(p);return r.length?r:[new Q(0)]},
+  num(c,x){let r=0;for(let p=c.length-1;p>=0;p--)r=r*x+(c[p]?c[p].val():0);return r},
+  deg(c){for(let p=c.length-1;p>=0;p--)if(c[p]&&!c[p].isZero())return p;return -1},
+  tex(c,v="x"){let s="";for(let p=c.length-1;p>=0;p--){const q=c[p];if(!q||q.isZero())continue;
+      const neg=q.n<0,a=q.abs();let co=(a.eq(1)&&p>0)?"":a.tex();
+      const xv=p===0?"":p===1?v:v+"^{"+p+"}";
+      s+=(s===""?(neg?"-":""):(neg?"-":"+"))+co+xv;}
+    return s||"0"}
+};
+function lin(m,k){ // y = m x + k als TeX
+  const mq=Q.of(m),kq=Q.of(k);let s="";
+  if(!mq.isZero())s=(mq.eq(1)?"":mq.eq(-1)?"-":mq.tex())+"x";
+  if(!kq.isZero())s+=(s&&kq.n>0?"+":"")+kq.tex();
+  return "y="+(s||"0");
+}
+
+/* ---------- Speicher ---------- */
+const KEY="kurvenanpassung-uebersicht-v1";
+let store={stats:{sym:{s:0,f:0},tr:{s:0,f:0},sb:{s:0,f:0}},errs:[],lvl:{sym:1,tr:1,sb:1},graph:true};
+try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.stats)store=Object.assign(store,s);}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}}
+
+/* ---------- Graph zeichnen ---------- */
+const NS="http://www.w3.org/2000/svg";
+function sv(tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e}
+function plot(svg,o){
+  // o: {W,H,xmin,xmax,ymin,ymax,fns:[{f,cls}],pts:[{x,y,l,dx,dy}],grid,ticks,pad}
+  svg.innerHTML="";
+  const W=o.W,H=o.H,pad=o.pad??6;
+  const X=x=>pad+(x-o.xmin)/(o.xmax-o.xmin)*(W-2*pad), Y=y=>H-pad-(y-o.ymin)/(o.ymax-o.ymin)*(H-2*pad);
+  if(o.grid){const g=sv("g",{class:"g-grid"});
+    for(let x=Math.ceil(o.xmin);x<=o.xmax;x++)g.appendChild(sv("line",{x1:X(x),x2:X(x),y1:pad,y2:H-pad}));
+    const ys=o.ystep||1;for(let y=Math.ceil(o.ymin/ys)*ys;y<=o.ymax;y+=ys)g.appendChild(sv("line",{y1:Y(y),y2:Y(y),x1:pad,x2:W-pad}));
+    svg.appendChild(g);}
+  const ax=sv("g",{class:"g-ax"});
+  if(o.ymin<=0&&o.ymax>=0)ax.appendChild(sv("line",{x1:pad,x2:W-pad+2,y1:Y(0),y2:Y(0)}));
+  if(o.xmin<=0&&o.xmax>=0)ax.appendChild(sv("line",{x1:X(0),x2:X(0),y1:H-pad,y2:pad-2}));
+  svg.appendChild(ax);
+  if(o.arrows!==false){const a=sv("g",{fill:"var(--text)"});
+    if(o.ymin<=0&&o.ymax>=0)a.appendChild(sv("path",{d:`M${W-pad+4},${Y(0)} l-7,-3.5 v7z`}));
+    if(o.xmin<=0&&o.xmax>=0)a.appendChild(sv("path",{d:`M${X(0)},${pad-4} l-3.5,7 h7z`}));
+    svg.appendChild(a);}
+  if(o.ticks){const t=sv("g",{class:"g-tick"});const step=o.tstep||1;
+    for(let x=Math.ceil(o.xmin/step)*step;x<=o.xmax-0.01;x+=step){if(x===0)continue;const e=sv("text",{x:X(x),y:Math.min(H-pad,Y(0)+12),"text-anchor":"middle"});e.textContent=x;t.appendChild(e)}
+    const ys=o.ytstep||o.ystep||1;for(let y=Math.ceil(o.ymin/ys)*ys;y<=o.ymax-0.01;y+=ys){if(y===0)continue;const e=sv("text",{x:Math.max(pad+2,X(0)-4),y:Y(y)+3.5,"text-anchor":"end"});e.textContent=y;t.appendChild(e)}
+    svg.appendChild(t);}
+  const clip="c"+Math.random().toString(36).slice(2);
+  const defs=sv("defs",{});const cp=sv("clipPath",{id:clip});cp.appendChild(sv("rect",{x:pad,y:pad,width:W-2*pad,height:H-2*pad}));defs.appendChild(cp);svg.appendChild(defs);
+  (o.fns||[]).forEach(fn=>{let d="",n=240,pen=false;
+    for(let i=0;i<=n;i++){const x=o.xmin+(o.xmax-o.xmin)*i/n,y=fn.f(x);
+      if(!isFinite(y)||y>o.ymax+50||y<o.ymin-50){pen=false;continue}
+      d+=(pen?"L":"M")+X(x).toFixed(2)+","+Y(y).toFixed(2);pen=true}
+    const p=sv("path",{d,class:fn.cls||"g-f","clip-path":`url(#${clip})`});if(fn.sw)p.setAttribute("stroke-width",fn.sw);svg.appendChild(p);});
+  (o.pts||[]).forEach(p=>{svg.appendChild(sv("circle",{cx:X(p.x),cy:Y(p.y),r:p.r||4,class:"g-pt"}));
+    if(p.l){const t=sv("text",{x:X(p.x)+(p.dx??6),y:Y(p.y)+(p.dy??-7),class:"g-lbl","text-anchor":p.anchor||"start"});if(p.fs)t.setAttribute("font-size",p.fs);t.textContent=p.l;svg.appendChild(t);}});
+  (o.texts||[]).forEach(p=>{const t=sv("text",{x:X(p.x),y:Y(p.y),class:"g-lbl","text-anchor":p.anchor||"middle"});if(p.fs)t.setAttribute("font-size",p.fs);if(p.fill)t.setAttribute("style","fill:"+p.fill);t.textContent=p.t;svg.appendChild(t);});
+  return {X,Y};
+}
+/* ===================== Informationen → Bedingungen ===================== */
+const PT=(n,x,y)=>`${n}({${Q.of(x).tex()}}\\,|\\,{${Q.of(y).tex()}})`;
+const KINDS={
+  P:{name:"Punkt",f:["x","y"],c:i=>[[0,i.x,i.y]],t:i=>`verläuft durch den Punkt ${T(PT("P",i.x,i.y))}.`,
+     ex:"Der Punkt liegt auf dem Graphen: x-Wert in f einsetzen, heraus kommt der y-Wert."},
+  Y:{name:"y-Achse",f:["y"],c:i=>[[0,new Q(0),i.y]],t:i=>`schneidet die y-Achse bei ${T("y="+i.y.tex())}.`,
+     ex:"Auf der y-Achse ist x = 0. Also ist der Funktionswert an der Stelle 0 bekannt."},
+  O:{name:"Ursprung",f:[],c:i=>[[0,new Q(0),new Q(0)]],t:i=>`verläuft durch den Ursprung.`,
+     ex:"Der Ursprung ist der Punkt (0|0)."},
+  N:{name:"Nullstelle",f:["x"],c:i=>[[0,i.x,new Q(0)]],t:i=>`hat bei ${T("x="+i.x.tex())} eine Nullstelle.`,
+     ex:"An einer Nullstelle ist der Funktionswert 0."},
+  HP:{name:"Hochpunkt",f:["x","y"],c:i=>[[0,i.x,i.y],[1,i.x,new Q(0)]],t:i=>`hat den Hochpunkt ${T(PT("H",i.x,i.y))}.`,
+     ex:"Der Hochpunkt liegt auf dem Graphen (f), und dort ist die Steigung 0 (f′ = 0).",miss:"Ein Hoch- oder Tiefpunkt liefert zwei Bedingungen: Er liegt auf dem Graphen, und die Steigung ist dort 0."},
+  TP:{name:"Tiefpunkt",f:["x","y"],c:i=>[[0,i.x,i.y],[1,i.x,new Q(0)]],t:i=>`hat den Tiefpunkt ${T(PT("T",i.x,i.y))}.`,
+     ex:"Der Tiefpunkt liegt auf dem Graphen (f), und dort ist die Steigung 0 (f′ = 0).",miss:"Ein Hoch- oder Tiefpunkt liefert zwei Bedingungen: Er liegt auf dem Graphen, und die Steigung ist dort 0."},
+  SCH:{name:"Scheitelpunkt",f:["x","y"],c:i=>[[0,i.x,i.y],[1,i.x,new Q(0)]],t:i=>`hat den Scheitelpunkt ${T(PT("S",i.x,i.y))}.`,
+     ex:"Der Scheitelpunkt einer Parabel ist ein Hoch- oder Tiefpunkt: f und f′ = 0.",miss:"Der Scheitelpunkt ist ein Extrempunkt – er liefert zwei Bedingungen."},
+  EP:{name:"Extrempunkt",f:["x","y"],c:i=>[[0,i.x,i.y],[1,i.x,new Q(0)]],t:i=>`hat im Punkt ${T(PT("E",i.x,i.y))} einen Extrempunkt.`,
+     ex:"Ein Extrempunkt liegt auf dem Graphen (f) und hat eine waagerechte Tangente (f′ = 0).",miss:"Ein Extrempunkt liefert zwei Bedingungen: Er liegt auf dem Graphen, und die Steigung ist dort 0."},
+  E:{name:"Extremstelle",f:["x"],c:i=>[[1,i.x,new Q(0)]],t:i=>`hat an der Stelle ${T("x="+i.x.tex())} eine Extremstelle.`,
+     ex:"An einer Extremstelle ist die Steigung 0, also f′ = 0. Einen y-Wert kennt man nicht."},
+  WAAG:{name:"waagerechte Tangente",f:["x"],c:i=>[[1,i.x,new Q(0)]],t:i=>`hat an der Stelle ${T("x="+i.x.tex())} eine waagerechte Tangente.`,
+     ex:"Waagerecht heißt Steigung 0, also f′ = 0."},
+  W:{name:"Wendepunkt",f:["x","y"],c:i=>[[0,i.x,i.y],[2,i.x,new Q(0)]],t:i=>`hat den Wendepunkt ${T(PT("W",i.x,i.y))}.`,
+     ex:"Der Wendepunkt liegt auf dem Graphen (f), und die zweite Ableitung ist dort 0 (f″ = 0).",miss:"Ein Wendepunkt liefert zwei Bedingungen: Er liegt auf dem Graphen, und f″ ist dort 0."},
+  WS:{name:"Wendestelle",f:["x"],c:i=>[[2,i.x,new Q(0)]],t:i=>`hat bei ${T("x="+i.x.tex())} eine Wendestelle.`,
+     ex:"An einer Wendestelle ist die zweite Ableitung 0. Einen y-Wert kennt man nicht."},
+  S:{name:"Sattelpunkt",f:["x","y"],c:i=>[[0,i.x,i.y],[1,i.x,new Q(0)],[2,i.x,new Q(0)]],t:i=>`hat den Sattelpunkt ${T(PT("S",i.x,i.y))}.`,
+     ex:"Ein Sattelpunkt ist ein Wendepunkt mit waagerechter Tangente: Punkt auf dem Graphen, f′ = 0 und f″ = 0.",miss:"Ein Sattelpunkt liefert drei Bedingungen: Punkt auf dem Graphen, waagerechte Tangente und Wendestelle."},
+  M:{name:"Steigung",f:["x","m"],c:i=>[[1,i.x,i.m]],t:i=>`hat an der Stelle ${T("x="+i.x.tex())} die Steigung ${T(i.m.tex())}.`,
+     ex:"Die Steigung des Graphen gibt die erste Ableitung an."},
+  T:{name:"parallele Tangente",f:["x","m","c"],c:i=>[[1,i.x,i.m]],t:i=>`hat an der Stelle ${T("x="+i.x.tex())} eine Tangente, die parallel zur Geraden ${T(lin(i.m,i.c))} verläuft.`,
+     ex:"Parallele Geraden haben dieselbe Steigung. Der y-Achsenabschnitt der Geraden spielt keine Rolle."},
+  B:{name:"Berührpunkt",f:["x"],c:i=>[[0,i.x,new Q(0)],[1,i.x,new Q(0)]],t:i=>`berührt die x-Achse bei ${T("x="+i.x.tex())}.`,
+     ex:"Berühren heißt: Nullstelle (f = 0) und gleichzeitig waagerechte Tangente (f′ = 0).",miss:"„Berühren“ heißt zweierlei: Der Graph hat dort eine Nullstelle und gleichzeitig eine waagerechte Tangente."},
+  WT:{name:"Wendepunkt mit Steigung",f:["x","y","m"],c:i=>[[0,i.x,i.y],[2,i.x,new Q(0)],[1,i.x,i.m]],t:i=>`hat im Wendepunkt ${T(PT("W",i.x,i.y))} die Steigung ${T(i.m.tex())}.`,
+     ex:"Wendepunkt: f und f″ = 0. Dazu kommt die Steigung im Wendepunkt: f′ = m.",miss:"Hier stecken drei Bedingungen drin: Punkt auf dem Graphen, Wendestelle und Steigung."},
+  TG:{name:"Tangente im Punkt",f:["x","y","m"],c:i=>[[0,i.x,i.y],[1,i.x,i.m]],t:i=>`hat im Punkt ${T(PT("P",i.x,i.y))} die Tangente ${T(lin(i.m,i.y.sub(i.m.mul(i.x))))}.`,
+     ex:"Der Punkt liegt auf dem Graphen (f), und die Steigung der Tangente ist die Ableitung (f′).",miss:"Die Tangente verrät zwei Dinge: den Punkt auf dem Graphen und die Steigung."}
+};
+const KORDER=["P","Y","O","N","HP","TP","EP","SCH","E","WAAG","W","WS","S","M","T","B","WT","TG"];
+const FN=["f","f'","f''"],FNU=["f","f′","f″"];
+const condTex=c=>`${FN[c[0]]}(${Q.of(c[1]).tex()})=${Q.of(c[2]).tex()}`;
+function serInfo(i){const o={k:i.k};for(const f of ["x","y","m","c"])if(i[f])o[f]=i[f].ser();return o}
+function deInfo(o){const i={k:o.k};for(const f of ["x","y","m","c"])if(o[f])i[f]=Q.of(o[f]);return i}
+const infoConds=i=>KINDS[i.k].c(i).map(c=>[c[0],Q.of(c[1]),Q.of(c[2])]);
+
+/* Eingabezeilen einer Information prüfen */
+function checkInfo(info,rows){
+  const exp=infoConds(info),used=exp.map(()=>false),msgs=[],st=[];let errs=0,filled=0,partial=false;
+  const k=info.k;
+  rows.forEach((r,ri)=>{
+    const xs=r.x.value.trim(),vs=r.v.value.trim();
+    if(xs===""&&vs===""){st[ri]="empty";return}
+    if(xs===""||vs===""){st[ri]="partial";partial=true;return}
+    const px=parseNum(xs),pv=parseNum(vs);
+    if(px.err||pv.err){st[ri]="bad";errs++;msgs.push(px.err||pv.err);return}
+    filled++;
+    const ord=+r.o.value;
+    let hit=exp.findIndex((e,j)=>!used[j]&&e[0]===ord&&numMatches(px,e[1])&&numMatches(pv,e[2]));
+    if(hit>=0){used[hit]=true;st[ri]="ok";return}
+    st[ri]="bad";errs++;
+    const dup=exp.findIndex((e,j)=>used[j]&&e[0]===ord&&numMatches(px,e[1])&&numMatches(pv,e[2]));
+    if(dup>=0){msgs.push("Diese Bedingung steht schon da.");return}
+    const sameXV=exp.find(e=>numMatches(px,e[1])&&numMatches(pv,e[2]));
+    if(sameXV){
+      const eo=sameXV[0];
+      if(eo===0)msgs.push("Dass ein Punkt auf dem Graphen liegt, schreibt man mit f – ohne Strich.");
+      else if(eo===1&&ord===0)msgs.push((k==="M"||k==="T"||k==="TG"||k==="WT")?"Eine Steigung gehört zur ersten Ableitung f′.":"Waagerechte Tangente bzw. Extremstelle: Das ist eine Aussage über die Steigung, also über f′.");
+      else if(eo===1&&ord===2)msgs.push("Bei Extremstellen ist die erste Ableitung null (f′), nicht f″.");
+      else if(eo===2)msgs.push("Bei Wendestellen ist die zweite Ableitung null (f″).");
+      return}
+    if(exp.find(e=>e[0]===ord&&numMatches(px,e[2])&&numMatches(pv,e[1])&&!e[1].eq(e[2]))){msgs.push("x- und y-Wert vertauscht? In der Klammer steht immer der x-Wert, rechts der y-Wert.");return}
+    if(k==="T"&&ord===1&&numMatches(pv,info.c)){msgs.push("Parallel heißt: gleiche Steigung. Der y-Achsenabschnitt der Geraden spielt keine Rolle.");return}
+    if(k==="TG"&&ord===1&&numMatches(pv,info.y.sub(info.m.mul(info.x)))){msgs.push("Die Steigung der Tangente ist die Zahl vor dem x.");return}
+    if((k==="Y")&&ord===0&&numMatches(px,info.y)&&numMatches(pv,new Q(0))){msgs.push("Auf der y-Achse ist x = 0 – der x-Wert steht in der Klammer.");return}
+    if(exp.find(e=>e[0]===ord&&numMatches(px,e[1]))){msgs.push(`Bei ${FNU[ord]}(…) stimmt die Zahl rechts vom Gleichheitszeichen nicht.`);return}
+    if(exp.find(e=>numMatches(px,e[1]))&&!exp.find(e=>e[0]===ord)){msgs.push(`Die Bedingung mit ${FNU[ord]} passt nicht zu dieser Information.`);return}
+    msgs.push("Diese Bedingung passt nicht zur Information.");
+  });
+  const missing=used.filter(u=>!u).length,hints=[];
+  if(!errs&&!partial&&filled>0&&missing>0)hints.push(KINDS[k].miss||"Zu dieser Information fehlt noch eine Bedingung.");
+  return {st,msgs,hints,errs,complete:missing===0&&errs===0&&!partial,filled,partial,missing};
+}
+
+/* Eingabeblock für eine Information bauen */
+function infoBlock(info,idx,onAdd){
+  const box=el("div",{class:"infoblk"});
+  box.appendChild(el("div",{class:"it"},(idx!=null?`<b>${idx+1}.</b> `:"")+"Der Graph "+KINDS[info.k].t(info)));
+  const rowsWrap=el("div");box.appendChild(rowsWrap);
+  const rows=[];
+  function addRow(){
+    const r=el("div",{class:"condrow"});
+    const o=el("select",{class:"sel","aria-label":"Funktion oder Ableitung"});FNU.forEach((n,i)=>o.appendChild(el("option",{value:i},n)));
+    const x=el("input",{class:"fin s",inputmode:"text",autocomplete:"off","aria-label":"x-Wert"});
+    const v=el("input",{class:"fin s",inputmode:"text",autocomplete:"off","aria-label":"Wert"});
+    r.append(o,el("span",{class:"hw"},"("),x,el("span",{class:"hw"},")&nbsp;="),v);
+    const rm=el("button",{class:"x",type:"button",title:"Zeile löschen","aria-label":"Zeile löschen"},"✕");
+    rm.addEventListener("click",()=>{if(rows.length<=1){x.value="";v.value="";return}const i=rows.indexOf(row);rows.splice(i,1);r.remove();});
+    r.appendChild(rm);
+    const row={o,x,v,r};rows.push(row);rowsWrap.appendChild(r);return row;
+  }
+  addRow();
+  const add=el("button",{class:"addc",type:"button"},"＋ weitere Bedingung");
+  add.addEventListener("click",()=>{const r=addRow();r.o.focus();onAdd&&onAdd()});
+  box.appendChild(add);
+  return {box,rows,addRow,add,info};
+}
+function markInfo(blk,res){
+  blk.rows.forEach((r,i)=>{const s=res.st[i];[r.o,r.x,r.v].forEach(e=>e.classList.remove("ok","bad"));
+    if(s==="ok")[r.o,r.x,r.v].forEach(e=>e.classList.add("ok"));
+    if(s==="bad")[r.o,r.x,r.v].forEach(e=>e.classList.add("bad"));});
+}
+
+/* ===================== Zufallszahlen-Helfer ===================== */
+const nz=(a,b)=>{let v;do v=rnd(a,b);while(v===0);return v};
+const q=n=>new Q(n);
+
+/* ===================== Steckbrief: Modell ===================== */
+const LET="abcdef";
+function powersOf(deg,sym){const r=[];for(let p=deg;p>=0;p--){if(sym==="achs"&&p%2)continue;if(sym==="punkt"&&p%2===0)continue;r.push(p)}return r}
+const letterOf=(deg,p)=>LET[deg-p];
+function rowOf(cond,deg,pw){return pw.map(p=>p<cond[0]?new Q(0):new Q(ff(p,cond[0])).mul(qpow(cond[1],p-cond[0])))}
+function solveQ(A,b){
+  const n=A.length,m=A[0].length;if(n!==m)return null;
+  const M=A.map((r,i)=>r.map(x=>x).concat([b[i]]));
+  for(let c=0;c<m;c++){let piv=-1;for(let r=c;r<n;r++)if(!M[r][c].isZero()){piv=r;break}
+    if(piv<0)return null;[M[c],M[piv]]=[M[piv],M[c]];
+    const pv=M[c][c];for(let k=c;k<=m;k++)M[c][k]=M[c][k].div(pv);
+    for(let r=0;r<n;r++)if(r!==c&&!M[r][c].isZero()){const f=M[r][c];for(let k=c;k<=m;k++)M[r][k]=M[r][k].sub(f.mul(M[c][k]))}}
+  return M.map(r=>r[m]);
+}
+function sbConds(t){const out=[];t.infos.forEach((inf,ii)=>infoConds(inf).forEach(c=>out.push({c,ii})));return out}
+function sbSystem(t){const pw=powersOf(t.deg,t.sym);const cs=sbConds(t);return {pw,cs,A:cs.map(o=>rowOf(o.c,t.deg,pw)),b:cs.map(o=>o.c[2])}}
+function sbSolve(t){const s=sbSystem(t);if(s.cs.length!==s.pw.length)return null;const sol=solveQ(s.A,s.b);if(!sol)return null;const coef=[];s.pw.forEach((p,i)=>coef[p]=sol[i]);for(let p=0;p<=t.deg;p++)if(!coef[p])coef[p]=new Q(0);return coef}
+const coefF=c=>x=>P.num(c,x);
+function okVal(v,lim=20){return v.isInt()&&Math.abs(v.n)<=lim}
+function extKind(c,x){const s=P.eval(P.der(P.der(c)),x);return s.n<0?"HP":"TP"}
+
+function sbGen(level){
+  for(let tries=0;tries<400;tries++){
+    let deg,sym="none",coef=[],infos=[];
+    const I=(k,o)=>Object.assign({k},o);
+    const fv=x=>P.eval(coef,x),d1=x=>P.eval(P.der(coef),x);
+    if(level===1){
+      deg=2;const a=pick([q(-2),q(-1),q(1),q(2),new Q(1,2),new Q(-1,2)]),p=rnd(-3,3),qq=rnd(-4,4);
+      coef=[a.mul(p*p).add(qq),a.mul(-2*p),a];
+      const r=pick([1,1,2,3,4]);
+      const xs=shuffle([-3,-2,-1,0,1,2,3,4].filter(x=>x!==p));
+      if(r===1)infos=[I("SCH",{x:q(p),y:q(qq)}),I("P",{x:q(xs[0]),y:fv(xs[0])})];
+      else if(r===2)infos=xs.slice(0,3).sort((u,v)=>u-v).map(x=>I("P",{x:q(x),y:fv(x)}));
+      else if(r===3)infos=[I(a.n<0?"HP":"TP",{x:q(p),y:q(qq)}),I("P",{x:q(xs[0]),y:fv(xs[0])})];
+      else infos=[I("M",{x:q(xs[0]),m:d1(xs[0])}),I("P",{x:q(xs[1]),y:fv(xs[1])}),I("P",{x:q(xs[2]),y:fv(xs[2])})];
+      infos=infos.map(i=>i.k==="P"&&i.x.isZero()&&Math.random()<.6?I("Y",{y:i.y}):i);
+    }else if(level===2){
+      deg=3;const r=pick([1,1,2,3,4,5,6]);
+      if(r===5){ // Sattelpunkt
+        const a=pick([q(1),q(-1),new Q(1,2),new Q(-1,2)]),p=rnd(-2,2),s=rnd(-3,3);
+        coef=[a.mul(-p*p*p).add(s),a.mul(3*p*p),a.mul(-3*p),a];
+        const x2=pick([-2,-1,0,1,2,3].filter(x=>x!==p));
+        infos=[I("S",{x:q(p),y:q(s)}),x2===0?I("Y",{y:fv(0)}):I("P",{x:q(x2),y:fv(x2)})];
+      }else{
+        const a=pick([q(1),q(-1),q(1),q(-1),new Q(1,2),new Q(-1,2)]);let p,qq;
+        do{p=rnd(-3,2);qq=rnd(p+1,3)}while((p+qq)%2!==0);
+        const d=rnd(-4,4);
+        coef=[q(d),a.mul(3*p*qq),a.mul(-3*(p+qq)).div(2),a];
+        const w=(p+qq)/2;
+        if(r===1)infos=[I(extKind(coef,p),{x:q(p),y:fv(p)}),I(extKind(coef,qq),{x:q(qq),y:fv(qq)})];
+        else if(r===2){const e=pick([p,qq]);infos=[I(extKind(coef,e),{x:q(e),y:fv(e)}),I("W",{x:q(w),y:fv(w)})]}
+        else if(r===3){const e=pick([p,qq]),o=e===p?qq:p;const x3=pick([-2,-1,0,1,2].filter(x=>x!==e&&x!==o));
+          infos=[I(extKind(coef,e),{x:q(e),y:fv(e)}),I(pick(["E","WAAG"]),{x:q(o)}),x3===0?I("Y",{y:fv(0)}):I("P",{x:q(x3),y:fv(x3)})]}
+        else if(r===4){ // Berührpunkt
+          const e=pick([p,qq]),o=e===p?qq:p;coef[0]=coef[0].sub(fv(e));
+          infos=[I("B",{x:q(e)}),I(extKind(coef,o),{x:q(o),y:fv(o)})]}
+        else{const x3=pick([-2,-1,0,1,2,3].filter(x=>x!==w));const m=d1(w);
+          infos=[I("WT",{x:q(w),y:fv(w),m}),x3===0?I("Y",{y:fv(0)}):I("P",{x:q(x3),y:fv(x3)})];}
+      }
+    }else{
+      const r=pick([1,2,3,4,5,6,7]);
+      if(r<=3){deg=3;sym="punkt";
+        const a=pick([q(1),q(-1),new Q(1,2),new Q(-1,2),q(2),q(-2)]),p=rnd(1,2);
+        coef=[q(0),a.mul(-3*p*p),q(0),a];
+        if(r===1)infos=[I(extKind(coef,p),{x:q(p),y:fv(p)})];
+        else if(r===2){const x1=pick([1,2,3].filter(x=>x!==p));infos=[I("E",{x:q(p)}),I("P",{x:q(x1),y:fv(x1)})]}
+        else{const x1=pick([1,2,-1,-2]);infos=[I("M",{x:q(0),m:d1(0)}),I("P",{x:q(x1),y:fv(x1)})]}
+      }else if(r<=6){deg=4;sym="achs";
+        const a=pick([q(1),q(-1),new Q(1,2),new Q(-1,2),new Q(1,4),new Q(-1,4)]),p=rnd(1,2),e=rnd(-4,4);
+        coef=[q(e),q(0),a.mul(-2*p*p),q(0),a];
+        if(r===4)infos=[I(extKind(coef,p),{x:q(p),y:fv(p)}),I("Y",{y:fv(0)})];
+        else if(r===5){const x1=pick([1,2,3].filter(x=>x!==p));infos=[I(extKind(coef,p),{x:q(p),y:fv(p)}),I("P",{x:q(x1),y:fv(x1)})]}
+        else{coef[0]=coef[0].sub(fv(p));infos=[I("B",{x:q(p)}),I("P",{x:q(pick([1,3].filter(x=>x!==p))),y:new Q(0)})];infos[1].y=fv(infos[1].x)}
+      }else{deg=3; // Tangente im Punkt + Wendepunkt
+        const a=pick([q(1),q(-1)]);let p,qq;do{p=rnd(-3,2);qq=rnd(p+1,3)}while((p+qq)%2!==0);
+        coef=[q(rnd(-3,3)),a.mul(3*p*qq),a.mul(-3*(p+qq)).div(2),a];const w=(p+qq)/2;
+        const x3=pick([-2,-1,0,1,2].filter(x=>x!==w));
+        infos=[I("W",{x:q(w),y:fv(w)}),I("TG",{x:q(x3),y:fv(x3),m:d1(x3)})];
+      }
+    }
+    // Prüfen
+    if(P.deg(coef)!==deg)continue;
+    let ok=true;for(const i of infos){for(const f of ["y","m"])if(i[f]&&!okVal(i[f],f==="m"?12:16))ok=false;}
+    if(!ok)continue;
+    const t={deg,sym,infos,coef};
+    const s=sbSolve(t);if(!s)continue;
+    if(!s.every((v,p)=>v.eq(coef[p]||new Q(0))))continue;
+    return t;
+  }
+  return sbGen(1);
+}
+function sbSer(t){return {deg:t.deg,sym:t.sym,infos:t.infos.map(serInfo)}}
+function sbDe(o){const t={deg:o.deg,sym:o.sym,infos:o.infos.map(deInfo)};t.coef=sbSolve(t);return t}
+const symWord={none:"",achs:"achsensymmetrisch zur y-Achse",punkt:"punktsymmetrisch zum Ursprung"};
+function sbText(t){
+  let s=`Bestimmen Sie die ganzrationale Funktion <b>${t.deg}. Grades</b>`;
+  s+=t.sym!=="none"?`, deren Graph <b>${symWord[t.sym]}</b> ist. Außerdem gilt: Der Graph …`:`. Der Graph …`;
+  s+="<ul>"+t.infos.map(i=>"<li>"+KINDS[i.k].t(i)+"</li>").join("")+"</ul>";
+  return s;
+}
+/* Ansätze als Termlisten */
+function formTerms(deg,sym){return powersOf(deg,sym).map(p=>({k:1,c:letterOf(deg,p),p}))}
+function termsTex(ts){if(!ts.length)return"0";return ts.map((t,i)=>{const co=(t.k===1?"":t.k)+t.c;const xv=t.p===0?"":t.p===1?"x":"x^{"+t.p+"}";return(i?"+":"")+co+xv}).join("")}
+const dCorrect=ts=>ts.filter(t=>t.p>=1).map(t=>({k:t.k*t.p,c:t.c,p:t.p-1}));
+const dNoFactor=ts=>ts.filter(t=>t.p>=1).map(t=>({k:t.k,c:t.c,p:t.p-1}));
+const dKeepConst=ts=>dCorrect(ts).concat(ts.filter(t=>t.p===0));
+const dNoLower=ts=>ts.filter(t=>t.p>=1).map(t=>({k:t.k*t.p,c:t.c,p:t.p}));
+
+/* ===================== Symmetrie: Modell ===================== */
+const SUP="⁰¹²³⁴⁵⁶⁷⁸⁹";
+function symGen(level){
+  if(level<3){
+    const n=level===1?2:rnd(3,4);
+    for(;;){
+      const kind=pick(["even","odd","mix","mix"]);
+      const pool=kind==="even"?[0,2,4,6,8]:kind==="odd"?[1,3,5,7]:[0,1,2,3,4,5,6];
+      const ex=shuffle(pool).slice(0,n).sort((a,b)=>b-a);
+      if(level===2&&!ex.some(e=>e<=1)&&Math.random()<.7)continue;
+      if(kind==="mix"&&(ex.every(e=>e%2===0)||ex.every(e=>e%2)))continue;
+      const terms=ex.map(p=>({k:nz(-9,9),p}));
+      return {level,terms};
+    }
+  }
+  const k=rnd(1,5),m=rnd(1,5);
+  const tp=pick([
+    {s:`x(x^2-${k})`,c:[0,-k,0,1]},
+    {s:`x^2(x^2-${k})`,c:[0,0,-k,0,1]},
+    {s:`(x^2+${k})(x^2-${m})`,c:[-k*m,0,k-m,0,1]},
+    {s:`x(x-${k})`,c:[0,-k,1]},
+    {s:`(x+${k})^2`,c:[k*k,2*k,1]},
+    {s:`x^3(x^2+${k})`,c:[0,0,0,k,0,1]},
+    {s:`(x-${k})(x+${k})`,c:[-k*k,0,1]},
+    {s:`-x(x-${k})(x+${k})`,c:[0,k*k,0,-1]},
+    {s:`x^2(x-${k})`,c:[0,0,-k,1]},
+    {s:`(x-${k})^3`,c:[-k*k*k,3*k*k,-3*k,1]}
+  ]);
+  return {level:3,prod:tp.s,c:tp.c};
+}
+function symKind(c){let ev=false,od=false;c.forEach((v,p)=>{if(v){if(p%2)od=true;else ev=true}});return ev&&od?"keine":od?"punkt":"achs"}
+const symC=t=>t.c?t.c:(()=>{const c=[];t.terms.forEach(x=>c[x.p]=(c[x.p]||0)+x.k);for(let i=0;i<c.length;i++)c[i]=c[i]||0;return c})();
+const intPolyTex=c=>P.tex(c.map(v=>new Q(v||0)));
+function termTex(t,first){const a=Math.abs(t.k);const co=(a===1&&t.p>0)?"":String(a);const xv=t.p===0?"":t.p===1?"x":"x^{"+t.p+"}";return(t.k<0?"-":first?"":"+")+co+xv}
+function parsePoly(s){
+  s=String(s||"").replace(/\s+/g,"").replace(/^f\(x\)=/i,"").replace(/[−–]/g,"-").replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>"^"+[...m].map(ch=>SUP.indexOf(ch)).join("")).replace(/\*\*/g,"^").replace(/X/g,"x");
+  if(!s)return {err:"Bitte eine Funktionsgleichung eingeben, z. B. 3x^4 - 2x^2 + 1."};
+  if(/[()]/.test(s))return {err:"Bitte ohne Klammern eingeben – erst ausmultiplizieren, z. B. x^3 - 4x."};
+  const parts=s.match(/[+-]?[^+-]+/g);if(!parts||parts.join("")!==s)return {err:"Die Eingabe ist nicht vollständig lesbar."};
+  const c=[];
+  for(const t of parts){const m=t.match(/^([+-]?)(\d+)?\*?(x(?:\^(\d+))?)?$/);
+    if(!m||(!m[2]&&!m[3]))return {err:`„${t}“ verstehe ich nicht. Schreiben Sie z. B. 3x^4, -x oder 5.`};
+    const k=(m[1]==="-"?-1:1)*(m[2]?+m[2]:1),p=m[3]?(m[4]!==undefined?+m[4]:1):0;
+    if(p>12)return {err:"Bitte Exponenten höchstens bis 12."};
+    c[p]=(c[p]||0)+k;}
+  for(let i=0;i<c.length;i++)c[i]=c[i]||0;
+  const terms=[];for(let p=c.length-1;p>=0;p--)if(c[p])terms.push({k:c[p],p});
+  if(!terms.length)return {err:"Alle Summanden heben sich weg – das ist die Nullfunktion."};
+  return {terms};
+}
+
+/* ===================== Übersetzen: Modell ===================== */
+function trGen(level){
+  const kinds=level===1?["P","Y","O","N","HP","TP","E","P","HP","TP"]:level===2?["W","WS","M","B","WAAG","S","EP","W","M"]:["T","TG","WT","S","B","T","TG"];
+  const k=pick(kinds);const x=nz(-4,4),y=nz(-6,6),m=nz(-5,5);let c;do c=rnd(-4,4);while(c===m);
+  const i={k,x:q(x),y:q(y),m:q(m),c:q(c)};
+  if(k==="Y")delete i.x;
+  const keep=KINDS[k].f;for(const f of ["x","y","m","c"])if(!keep.includes(f))delete i[f];
+  return {info:i};
+}
+/* ===================== UI-Helfer ===================== */
+function choiceGroup(opts){ // opts: [{key,html}]
+  const wrap=el("div",{class:"choices"});let sel=null;const btns=[];
+  opts.forEach(o=>{const b=el("button",{class:"choice",type:"button","aria-pressed":"false"},'<span class="dot"></span><span>'+o.html+"</span>");
+    b.addEventListener("click",()=>{if(b.disabled)return;btns.forEach(x=>{x.setAttribute("aria-pressed","false");x.classList.remove("ok","bad")});b.setAttribute("aria-pressed","true");sel=o.key;});
+    b._key=o.key;btns.push(b);wrap.appendChild(b);});
+  return {wrap,get:()=>sel,btns,mark(cls){btns.forEach(b=>{b.classList.remove("ok","bad");if(b._key===sel&&cls)b.classList.add(cls)})}};
+}
+function stepBlock(title,intro){const b=el("div",{class:"stepblk"});b.appendChild(el("h3",{},title));if(intro)b.appendChild(el("p",{class:"q"},intro));return b}
+const ROM=["I","II","III","IV","V","VI","VII"];
+function setFin(inp,cls){inp.classList.remove("ok","bad");if(cls)inp.classList.add(cls)}
+
+/* ===================== Kategorie: Symmetrie ===================== */
+const SYMOPT=[{key:"achs",html:"achsensymmetrisch zur y-Achse"},{key:"punkt",html:"punktsymmetrisch zum Ursprung"},{key:"keine",html:"keine Symmetrie (zu y-Achse oder Ursprung)"}];
+const CAT={};
+CAT.sym={
+  name:"Symmetrie",
+  phases:t=>t.level<3?["Exponenten einteilen","Symmetrie bestimmen"]:["f(−x) berechnen","Vergleichen"],
+  text(t){
+    if(t.level<3)return `Untersuchen Sie ${T("f(x)="+t.terms.map((x,i)=>termTex(x,i===0)).join(""))} mit der <b>Exponentenmethode</b> auf Symmetrie.`;
+    return `Untersuchen Sie ${T("f(x)="+t.prod+"="+intPolyTex(t.c))} mit der <b>Vorzeichenmethode</b> auf Symmetrie.`;
+  },
+  ser:t=>t, de:o=>o,
+  build(t,area){
+    const U=S.ui={};
+    if(t.level<3){
+      const b0=stepBlock("Schritt 1 · Exponenten einteilen","Hat der Exponent von x in jedem Summanden einen geraden oder ungeraden Wert?");
+      const wrap=el("div",{class:"terms"});U.cards=t.terms.map((x,i)=>{
+        const c=el("div",{class:"termcard"});c.appendChild(el("div",{},T(termTex(x,true))));
+        const pr=el("div",{class:"pair"});const g=el("button",{type:"button","aria-pressed":"false"},"gerade"),u=el("button",{type:"button","aria-pressed":"false"},"ungerade");
+        const card={c,val:null,g,u,t:x};
+        [g,u].forEach((bt,j)=>bt.addEventListener("click",()=>{if(bt.disabled)return;card.val=j===0?"g":"u";g.setAttribute("aria-pressed",j===0);u.setAttribute("aria-pressed",j===1);c.classList.remove("ok","bad")}));
+        pr.append(g,u);c.appendChild(pr);wrap.appendChild(c);return card;});
+      b0.appendChild(wrap);
+      const b1=stepBlock("Schritt 2 · Symmetrie bestimmen","Welche Symmetrie liegt vor?");
+      U.cg=choiceGroup(SYMOPT);b1.appendChild(U.cg.wrap);
+      area.append(b0,b1);return [b0,b1];
+    }
+    const c=t.c,neg=c.map((v,p)=>p%2?-v:v);
+    const opts=[{key:"ok",html:T("f(-x)="+intPolyTex(neg))},{key:"same",html:T("f(-x)="+intPolyTex(c))},{key:"all",html:T("f(-x)="+intPolyTex(c.map(v=>-v)))},{key:"even",html:T("f(-x)="+intPolyTex(c.map((v,p)=>p%2?v:-v)))}];
+    const seen=new Set(),uni=[];opts.forEach(o=>{const k=o.html;if(!seen.has(k)){seen.add(k);uni.push(o)}else if(o.key==="ok"){/*nie*/}});
+    const b0=stepBlock("Schritt 1 · f(−x) berechnen","Setzen Sie −x für x ein und vereinfachen Sie. Welcher Term ist richtig?");
+    U.cg0=choiceGroup(shuffle(uni.filter(o=>o.key!=="ok").slice(0,2).concat(uni.filter(o=>o.key==="ok"))));b0.appendChild(U.cg0.wrap);
+    const b1=stepBlock("Schritt 2 · Vergleichen",`Vergleichen Sie f(−x) mit ${T("f(x)")} und mit ${T("-f(x)")}.`);
+    U.cg1=choiceGroup([{key:"achs",html:`${T("f(-x)=f(x)")} → achsensymmetrisch zur y-Achse`},{key:"punkt",html:`${T("f(-x)=-f(x)")} → punktsymmetrisch zum Ursprung`},{key:"keine",html:"weder noch → keine Symmetrie"}]);
+    b1.appendChild(U.cg1.wrap);area.append(b0,b1);return [b0,b1];
+  },
+  check(step){
+    const t=S.t,U=S.ui;
+    if(t.level<3&&step===0){const errs=[];let open=0;
+      U.cards.forEach(cd=>{cd.c.classList.remove("ok","bad");if(!cd.val){open++;return}
+        const right=cd.t.p%2===0?"g":"u";
+        if(cd.val===right)cd.c.classList.add("ok");else{cd.c.classList.add("bad");
+          errs.push(cd.t.p===0?`Bei ${T(termTex(cd.t,true))}: Eine Zahl ohne x zählt als ${T("x^0")} – und 0 ist gerade.`:cd.t.p===1?`Bei ${T(termTex(cd.t,true))}: x ohne Exponent bedeutet ${T("x^1")} – also ungerade.`:`Prüfen Sie den Exponenten von ${T(termTex(cd.t,true))} noch einmal.`)}});
+      if(errs.length)return {errs};if(open===U.cards.length)return {empty:true};if(open)return {partial:true};return {ok:true};}
+    if(t.level<3&&step===1){const v=U.cg.get();if(!v)return {empty:true};const k=symKind(symC(t));
+      if(v===k){U.cg.mark("ok");return {ok:true}}U.cg.mark("bad");
+      return {errs:["Schauen Sie auf Ihre Einteilung aus Schritt 1: nur gerade Exponenten → achsensymmetrisch, nur ungerade → punktsymmetrisch, gemischt → keine Symmetrie."]};}
+    if(step===0){const v=U.cg0.get();if(!v)return {empty:true};if(v==="ok"){U.cg0.mark("ok");return {ok:true}}U.cg0.mark("bad");
+      const m={same:"Das Minus ist verloren gegangen: Bei ungeraden Exponenten bleibt das Minus stehen, z. B. (−x)³ = −x³.",all:"Bei geraden Exponenten verschwindet das Minus: (−x)² = x², (−x)⁴ = x⁴. Nicht jedes Vorzeichen dreht sich um.",even:"Andersherum: Bei geraden Exponenten verschwindet das Minus, bei ungeraden bleibt es."};
+      return {errs:[m[v]||"Setzen Sie (−x) in jeden Summanden ein."]};}
+    const v=U.cg1.get();if(!v)return {empty:true};const k=symKind(t.c);if(v===k){U.cg1.mark("ok");return {ok:true}}U.cg1.mark("bad");
+    return {errs:[`Vergleichen Sie genau: ${T("f(x)="+intPolyTex(t.c))} und ${T("-f(x)="+intPolyTex(t.c.map(x=>-x)))}.`]};
+  },
+  solution(t){
+    const k=t.level<3?symKind(symC(t)):symKind(t.c);
+    const concl={achs:"Also ist der Graph achsensymmetrisch zur y-Achse.",punkt:"Also ist der Graph punktsymmetrisch zum Ursprung.",keine:"Also ist der Graph weder achsensymmetrisch zur y-Achse noch punktsymmetrisch zum Ursprung."}[k];
+    const c=symC(t);
+    const ins=c.map((v,p)=>v?{v,p}:null).filter(Boolean).reverse().map((o,i)=>{const a=Math.abs(o.v),co=(a===1&&o.p>0)?"":String(a);return(o.v<0?"-":i?"+":"")+co+(o.p===0?"":o.p===1?"(-x)":"(-x)^{"+o.p+"}")}).join("");
+    const negP=intPolyTex(c.map((v,p)=>p%2?-v:v));
+    if(t.level<3){
+      const expl=t.terms.map((x,i)=>{const a=Math.abs(x.k),co=a===1?"":String(a);return(x.k<0?"-":i?"+":"")+co+"x^{\\color{#d6267f}"+x.p+"}"}).join("");
+      return [
+        {lines:["f(x)="+expl],text:"Schreiben Sie bei jedem Summanden den Exponenten aus. Eine Zahl ohne x hat den Exponenten 0, ein x ohne Exponent hat den Exponenten 1."},
+        {lines:["\\text{Exponenten: }"+t.terms.map(x=>x.p+(x.p%2?"\\ (\\text{ungerade})":"\\ (\\text{gerade})")).join(",\\ ")],text:"Jetzt sortieren: Gerade sind 0, 2, 4, 6, …; ungerade sind 1, 3, 5, …"},
+        {lines:[k==="achs"?"\\text{nur gerade Exponenten}":k==="punkt"?"\\text{nur ungerade Exponenten}":"\\text{gerade und ungerade Exponenten gemischt}"],text:concl},
+        {lines:["f(-x)="+ins+"="+negP],text:"Probe mit der Vorzeichenmethode: "+(k==="achs"?"f(−x) = f(x) ✓":k==="punkt"?"f(−x) = −f(x) ✓":"f(−x) ist weder f(x) noch −f(x) ✓")}
+      ];
+    }
+    return [
+      {lines:["f(x)="+t.prod+"="+intPolyTex(c)],text:"Zuerst ausmultiplizieren – dann lässt sich f(−x) leichter berechnen."},
+      {lines:["f(-x)="+ins],text:"Überall (−x) einsetzen, Klammern nicht vergessen."},
+      {lines:["f(-x)="+negP],text:"Vereinfachen: Bei geraden Exponenten fällt das Minus weg, bei ungeraden bleibt es stehen."},
+      {lines:["-f(x)="+intPolyTex(c.map(v=>-v))],text:"Zum Vergleich −f(x) bilden: alle Vorzeichen umdrehen. "+concl}
+    ];
+  },
+  own(){
+    openModal(`<h2>Eigene Aufgabe</h2><p class="hint">Geben Sie eine ganzrationale Funktion in ausmultiplizierter Form ein, z. B. <b>3x^4 - 2x^2 + 1</b> oder <b>x^3 - x</b>.</p>
+      <div class="row"><span class="hw">f(x) =</span><input class="fin w" id="ownPoly" style="width:min(100%,14em)" autocomplete="off"></div><p class="err" id="ownErr"></p>
+      <div class="actions"><button class="btn" type="button" data-close>Abbrechen</button><button class="btn main" type="button" id="ownOk">Übernehmen</button></div>`,()=>{
+        const r=parsePoly($("#ownPoly").value);if(r.err){$("#ownErr").textContent=r.err;return false}
+        loadTask("sym",{level:1,terms:r.terms,own:true},null);return true;},"#ownPoly");
+  }
+};
+
+/* ===================== Kategorie: Übersetzen ===================== */
+CAT.tr={
+  name:"Übersetzen",
+  phases:()=>["Bedingungen aufstellen"],
+  text:t=>`Übersetzen Sie die Information in eine oder mehrere <b>Bedingungen</b> für ${T("f")}. Manche Informationen liefern mehr als eine Gleichung.`,
+  ser:t=>({info:serInfo(t.info)}), de:o=>({info:deInfo(o.info)}),
+  build(t,area){const b=stepBlock("Bedingungen aufstellen",`Wählen Sie ${T("f")}, ${T("f'")} oder ${T("f''")} und tragen Sie die Zahlen ein. Brüche wie 1/2 sind erlaubt.`);
+    S.ui.ib=infoBlock(t.info,null);b.appendChild(S.ui.ib.box);area.appendChild(b);return [b]},
+  check(){const r=checkInfo(S.t.info,S.ui.ib.rows);markInfo(S.ui.ib,r);
+    if(r.errs)return {errs:r.msgs};if(r.complete)return {ok:true};
+    if(r.hints.length)return {partial:true,hints:r.hints};if(!r.filled&&!r.partial)return {empty:true};return {partial:true}},
+  solution(t){const cs=infoConds(t.info);return [{lines:cs.map(condTex),text:KINDS[t.info.k].ex}]},
+  own(){ownInfoModal(1,false)}
+};
+
+/* ===================== Kategorie: Steckbrief ===================== */
+function sbGraph(t,svg){
+  const c=t.coef,f=coefF(c);
+  const xs=t.infos.map(i=>i.x?i.x.val():0).concat([0]);
+  let xmin=Math.floor(Math.min(...xs))-2,xmax=Math.ceil(Math.max(...xs))+2;
+  while(xmax-xmin<7){xmin--;xmax++}
+  const iy=t.infos.map(i=>i.y?i.y.val():(i.x?f(i.x.val()):f(0))).concat([0]);
+  const lo=Math.min(...iy)-6,hi=Math.max(...iy)+6;let mn=Infinity,mx=-Infinity;
+  for(let k=0;k<=200;k++){const y=f(xmin+(xmax-xmin)*k/200);if(y<lo||y>hi)continue;mn=Math.min(mn,y);mx=Math.max(mx,y)}
+  mn=Math.min(mn,...iy);mx=Math.max(mx,...iy);
+  let ymin=Math.floor(mn)-1,ymax=Math.ceil(mx)+1;const rg=ymax-ymin,ys=rg>26?4:rg>13?2:1;
+  ymin=Math.floor(ymin/ys)*ys;ymax=Math.ceil(ymax/ys)*ys;
+  const W=440,H=Math.round(Math.max(200,Math.min(380,440*(ymax-ymin)/ys/(xmax-xmin))));
+  const lab={P:"P",HP:"H",TP:"T",SCH:"S",EP:"E",W:"W",S:"S",WT:"W",TG:"P",B:"",N:"",Y:"",O:""};
+  const pts=t.infos.map(i=>{const x=i.x?i.x.val():0;return {x,y:f(x),l:lab[i.k]||""}});
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  plot(svg,{W,H,xmin,xmax,ymin,ymax,ystep:ys,grid:true,ticks:true,pad:10,fns:[{f,cls:"g-f"}],pts});
+}
+function sbFinalHtml(t){
+  const c=t.coef,d2=P.der(P.der(c)),d3=P.der(d2);const probe=[];
+  t.infos.forEach(i=>{
+    if(["HP","TP","SCH","EP"].includes(i.k)){const s=P.eval(d2,i.x);
+      const kind=s.n<0?"Hochpunkt":s.n>0?"Tiefpunkt":"?";
+      let tx=`${T("f''("+i.x.tex()+")="+s.tex()+(s.n<0?"<0":s.n>0?">0":""))} → ${kind}`;
+      if((i.k==="HP"&&s.n>=0)||(i.k==="TP"&&s.n<=0))tx+=" ⚠️ passt nicht zur Angabe im Text";else tx+=" ✓";probe.push(tx);}
+    if(["W","WT","S"].includes(i.k)){const s=P.eval(d3,i.x);probe.push(`${T("f'''("+i.x.tex()+")="+s.tex()+(s.isZero()?"":"\\neq0"))} → ${s.isZero()?"⚠️ kein Wendepunkt nachweisbar":"Wendepunkt ✓"}`);}
+    if(i.k==="E"){const s=P.eval(d2,i.x);probe.push(`${T("f''("+i.x.tex()+")="+s.tex()+(s.isZero()?"":"\\neq0"))} → ${s.isZero()?"⚠️ keine Extremstelle nachweisbar":"Extremstelle ✓"}`);}
+  });
+  return `<p class="fx">${T("f(x)="+P.tex(c),false)}</p>`+(probe.length?`<p style="font-size:14px;margin-top:6px"><b>Probe (hinreichende Bedingung):</b><br>${probe.join("<br>")}</p>`:"");
+}
+CAT.sb={
+  name:"Steckbrief",
+  phases:()=>["Ansatz","Ableitungen","Bedingungen","LGS","Lösen"],
+  text:t=>sbText(t),
+  ser:sbSer, de:sbDe,
+  build(t,area){
+    const U=S.ui={};const pw=powersOf(t.deg,t.sym);
+    /* Schritt 1 */
+    const b0=stepBlock("Schritt 1 · Ansatz","Welche allgemeine Funktionsgleichung passt zur Aufgabe?");
+    const cand=[{d:t.deg,s:t.sym}];
+    const alt=t.deg%2?"punkt":"achs";
+    if(t.sym!=="none"){cand.push({d:t.deg,s:"none"});const od=t.deg>2?t.deg-1:t.deg+1;cand.push({d:od,s:t.sym==="achs"?"punkt":"achs"});cand.push({d:t.sym==="achs"?t.deg-2:t.deg+2,s:t.sym})}
+    else{cand.push({d:t.deg+1,s:"none"});if(t.deg>2)cand.push({d:t.deg-1,s:"none"});cand.push({d:t.deg,s:alt})}
+    const seen=new Set();U.forms=[];cand.forEach(o=>{if(o.d<1)return;const tx=termsTex(formTerms(o.d,o.s));if(seen.has(tx))return;seen.add(tx);U.forms.push(Object.assign({tx},o))});
+    U.cgF=choiceGroup(shuffle(U.forms.map((o,i)=>({key:i,html:T("f(x)="+o.tx)}))));b0.appendChild(U.cgF.wrap);
+    const rc=el("div",{class:"row"});rc.innerHTML=`<span>Anzahl der Bedingungen, die Sie brauchen:</span>`;U.cnt=el("input",{class:"fin s",inputmode:"numeric",autocomplete:"off","aria-label":"Anzahl der Bedingungen"});rc.appendChild(U.cnt);b0.appendChild(rc);
+    /* Schritt 2 */
+    const b1=stepBlock("Schritt 2 · Ableitungen","Leiten Sie Ihren Ansatz zweimal ab.");
+    const F=formTerms(t.deg,t.sym),F1=dCorrect(F);
+    const mk=(base,ok)=>{const v=[{key:"ok",tx:termsTex(ok)},{key:"nf",tx:termsTex(dNoFactor(base))},{key:"kc",tx:termsTex(dKeepConst(base))},{key:"nl",tx:termsTex(dNoLower(base))}];const s=new Set(),r=[];v.forEach(o=>{if(!s.has(o.tx)){s.add(o.tx);r.push(o)}});return r};
+    U.o1=mk(F,F1);U.o2=mk(F1,dCorrect(F1));
+    b1.appendChild(el("p",{},T("f'(x)=\\;?")));U.cg1=choiceGroup(shuffle(U.o1.map(o=>({key:o.key,html:T("f'(x)="+o.tx)}))));U.cg1.wrap.classList.add("grid2");b1.appendChild(U.cg1.wrap);
+    b1.appendChild(el("p",{},T("f''(x)=\\;?")));U.cg2=choiceGroup(shuffle(U.o2.map(o=>({key:o.key,html:T("f''(x)="+o.tx)}))));U.cg2.wrap.classList.add("grid2");b1.appendChild(U.cg2.wrap);
+    /* Schritt 3 */
+    const b2=stepBlock("Schritt 3 · Bedingungen","Übersetzen Sie jede Information in eine oder mehrere Bedingungen (Übersetzungstafel).");
+    U.ib=t.infos.map((inf,i)=>{const ib=infoBlock(inf,i);b2.appendChild(ib.box);return ib});
+    /* Schritt 4 */
+    const b3=stepBlock("Schritt 4 · LGS aufstellen",`Setzen Sie die x-Werte in ${T("f")}, ${T("f'")} bzw. ${T("f''")} ein. Leere Felder zählen als 0, Brüche wie 1/2 sind erlaubt.`);
+    U.sys=sbSystem(t);U.lgs=U.sys.cs.map((o,ri)=>{const r=el("div",{class:"lgsrow"});
+      r.appendChild(el("span",{class:"rn"},ROM[ri]+":"));r.appendChild(el("span",{class:"src"},T(condTex(o.c))+" ⇒"));
+      const ins=pw.map((p,j)=>{const i=el("input",{class:"fin s",inputmode:"text",autocomplete:"off","aria-label":`Faktor vor ${letterOf(t.deg,p)} in Gleichung ${ROM[ri]}`});
+        r.appendChild(i);r.appendChild(el("span",{class:"hw"},letterOf(t.deg,p)+(j<pw.length-1?"&nbsp;+":"")));return i});
+      r.appendChild(el("span",{class:"hw"},"&nbsp;="));const rhs=el("input",{class:"fin s",inputmode:"text",autocomplete:"off","aria-label":`rechte Seite von Gleichung ${ROM[ri]}`});r.appendChild(rhs);
+      b3.appendChild(r);return {ins,rhs,r}});
+    /* Schritt 5 */
+    const b4=stepBlock("Schritt 5 · LGS lösen","Lösen Sie das LGS – von Hand oder mit dem GTR (Matrix → rref).");
+    const rs=el("div",{class:"row"});U.sol=pw.map(p=>{rs.appendChild(el("span",{class:"hw"},"&nbsp;"+letterOf(t.deg,p)+" ="));const i=el("input",{class:"fin s",inputmode:"text",autocomplete:"off","aria-label":letterOf(t.deg,p)});rs.appendChild(i);return i});
+    b4.appendChild(rs);U.fin=el("div",{class:"hidden"});b4.appendChild(U.fin);
+    area.append(b0,b1,b2,b3,b4);return [b0,b1,b2,b3,b4];
+  },
+  check(step){
+    const t=S.t,U=S.ui,pw=powersOf(t.deg,t.sym);
+    if(step===0){const errs=[];const f=U.cgF.get();const cs=U.cnt.value.trim();
+      if(f===null&&cs==="")return {empty:true};
+      let fok=false;
+      if(f!==null){const o=U.forms[f];fok=o.d===t.deg&&o.s===t.sym;U.cgF.mark(fok?"ok":"bad");
+        if(!fok){if(o.d!==t.deg)errs.push(`Achten Sie auf den Grad: Der höchste Exponent muss ${t.deg} sein.`);
+          else if(t.sym==="none")errs.push("Im Text steht nichts von Symmetrie – nehmen Sie den allgemeinen Ansatz mit allen Exponenten.");
+          else if(o.s==="none")errs.push("Nutzen Sie die Symmetrie: Bei Achsensymmetrie bleiben nur gerade, bei Punktsymmetrie nur ungerade Exponenten.");
+          else errs.push("Achsensymmetrie ↔ gerade Exponenten, Punktsymmetrie ↔ ungerade Exponenten.");}}
+      let cok=false;
+      if(cs!==""){const p=parseNum(cs);cok=p&&p.q&&p.q.eq(pw.length);setFin(U.cnt,cok?"ok":"bad");
+        if(!cok)errs.push(p&&p.q&&p.q.eq(t.deg+1)&&t.sym!=="none"?"Durch die Symmetrie fallen Unbekannte weg. Zählen Sie die Buchstaben in Ihrem Ansatz.":"Man braucht genau so viele Bedingungen, wie der Ansatz Unbekannte (Buchstaben) hat.");}
+      if(errs.length)return {errs};return fok&&cok?{ok:true}:{partial:true};}
+    if(step===1){const a=U.cg1.get(),b=U.cg2.get();if(a===null&&b===null)return {empty:true};const errs=[];
+      const M={nf:"Potenzregel: Der Exponent wird als Faktor nach vorn geholt.",kc:"Ein Summand ohne x (Konstante) fällt beim Ableiten weg.",nl:"Beim Ableiten wird der Exponent um 1 kleiner."};
+      if(a!==null){U.cg1.mark(a==="ok"?"ok":"bad");if(a!=="ok")errs.push(T("f'")+": "+M[a])}
+      if(b!==null){U.cg2.mark(b==="ok"?"ok":"bad");if(b!=="ok")errs.push(T("f''")+": "+M[b]+" (Leiten Sie dafür das richtige f′ ab.)")}
+      if(errs.length)return {errs};return a==="ok"&&b==="ok"?{ok:true}:{partial:true};}
+    if(step===2){const errs=[],hints=[];let all=true,anyF=false,partial=false;
+      U.ib.forEach((ib,i)=>{const r=checkInfo(ib.info,ib.rows);markInfo(ib,r);if(r.filled)anyF=true;if(r.partial)partial=true;
+        if(r.errs)r.msgs.forEach(m=>errs.push(`Information ${i+1}: ${m}`));
+        r.hints.forEach(m=>hints.push(`Information ${i+1}: ${m}`));
+        if(!r.complete)all=false;});
+      if(errs.length)return {errs};
+      if(all)return {ok:true};if(!anyF&&!partial)return {empty:true};return {partial:true,hints};}
+    if(step===3){const errs=[];let complete=true,any=false;
+      U.lgs.forEach((row,ri)=>{const vals=row.ins.map(i=>i.value.trim()),rv=row.rhs.value.trim();
+        [...row.ins,row.rhs].forEach(i=>setFin(i,null));
+        if(vals.every(v=>v==="")&&rv===""){complete=false;return}any=true;
+        const cond=U.sys.cs[ri].c,want=U.sys.A[ri],ord=cond[0],x=cond[1];
+        row.ins.forEach((inp,j)=>{const s=inp.value.trim();const p=s===""?{q:new Q(0)}:parseNum(s);
+          if(p.err){setFin(inp,"bad");errs.push(`${ROM[ri]}: ${p.err}`);return}
+          if(numMatches(p,want[j])){if(s!=="")setFin(inp,"ok");return}
+          setFin(inp,"bad");const pp=pw[j],L=letterOf(t.deg,pp);
+          if(ord>0&&p.q.eq(qpow(x,pp)))errs.push(`${ROM[ri]}: Hier wird in ${FNU[ord]} eingesetzt, nicht in f. Schauen Sie, was in ${FNU[ord]} vor ${L} steht.`);
+          else if(ord>0&&pp>=ord&&p.q.eq(qpow(x,pp-ord)))errs.push(`${ROM[ri]}: Die Vorfaktoren aus dem Ableiten (z. B. 3a, 2b) nicht vergessen – Faktor vor ${L} prüfen.`);
+          else if(!want[j].isZero()&&p.q.eq(want[j].neg()))errs.push(`${ROM[ri]}: Vorzeichen beim Faktor vor ${L} prüfen – z. B. (−2)³ = −8, aber (−2)² = 4.`);
+          else if(want[j].isZero())errs.push(`${ROM[ri]}: ${L} kommt in ${FNU[ord]} gar nicht vor (oder fällt weg) – der Faktor ist 0.`);
+          else errs.push(`${ROM[ri]}: Der Faktor vor ${L} stimmt nicht.`);});
+        if(rv===""){complete=false;return}
+        const pr=parseNum(rv);if(pr.err){setFin(row.rhs,"bad");errs.push(`${ROM[ri]}: ${pr.err}`);return}
+        if(numMatches(pr,U.sys.b[ri]))setFin(row.rhs,"ok");else{setFin(row.rhs,"bad");errs.push(`${ROM[ri]}: Die rechte Seite stimmt nicht – sie kommt direkt aus der Bedingung.`)}});
+      if(errs.length)return {errs:[...new Set(errs)]};if(!any)return {empty:true};return complete?{ok:true}:{partial:true};}
+    /* step 4 */
+    const errs=[];let filled=0;const vals=[];
+    U.sol.forEach((inp,j)=>{const s=inp.value.trim();setFin(inp,null);if(s===""){vals.push(null);return}
+      const p=parseNum(s);if(p.err){setFin(inp,"bad");errs.push(p.err);vals.push(null);return}filled++;vals.push(p.q);
+      setFin(inp,numMatches(p,t.coef[pw[j]])?"ok":"bad");});
+    if(!filled&&!errs.length)return {empty:true};
+    const wrong=U.sol.some(i=>i.classList.contains("bad"));
+    if(wrong){if(vals.every(v=>v)){const bad=[];U.sys.A.forEach((row,ri)=>{let s=new Q(0);row.forEach((a,j)=>s=s.add(a.mul(vals[j])));if(!s.eq(U.sys.b[ri]))bad.push(ROM[ri])});
+        errs.push(bad.length?`Ihre Werte erfüllen Gleichung ${bad.slice(0,3).join(", ")} nicht. Setzen Sie zur Probe ein.`:"Diese Werte erfüllen das LGS – prüfen Sie, ob Sie die Gleichungen in Schritt 4 richtig übernommen haben.");}
+      else errs.push("Mindestens ein Wert stimmt noch nicht. Setzen Sie Ihre Werte zur Probe in die Gleichungen ein.");
+      return {errs};}
+    if(errs.length)return {errs};return filled===U.sol.length?{ok:true}:{partial:true};
+  },
+  final(){const U=S.ui,t=S.t;U.fin.className="final";U.fin.innerHTML=sbFinalHtml(t);
+    if(store.graph){const fb=el("div",{class:"figbox"});const svg=document.createElementNS(NS,"svg");fb.appendChild(svg);U.fin.appendChild(fb);sbGraph(t,svg)}},
+  solution(t){
+    const pw=powersOf(t.deg,t.sym),F=formTerms(t.deg,t.sym),F1=dCorrect(F),F2=dCorrect(F1),sys=sbSystem(t);
+    const steps=[];
+    steps.push({lines:["f(x)="+termsTex(F)],text:`Grad ${t.deg}`+(t.sym==="achs"?", achsensymmetrisch → nur gerade Exponenten":t.sym==="punkt"?", punktsymmetrisch → nur ungerade Exponenten":"")+`. Der Ansatz hat ${pw.length} Unbekannte, also brauchen Sie ${pw.length} Bedingungen.`});
+    steps.push({lines:["f'(x)="+termsTex(F1),"f''(x)="+termsTex(F2)],text:"Ableiten mit Potenz-, Faktor- und Summenregel. Konstanten fallen weg."});
+    t.infos.forEach((inf,i)=>steps.push({lines:[`\\text{${i+1}. ${KINDS[inf.k].name}: }`+infoConds(inf).map(condTex).join("\\;\\wedge\\;")],text:KINDS[inf.k].ex}));
+    const eqTex=(row,b)=>{let s="";row.forEach((a,j)=>{if(a.isZero())return;const L=letterOf(t.deg,pw[j]);const neg=a.n<0,ab=a.abs();s+=(s===""?(neg?"-":""):(neg?"-":"+"))+(ab.eq(1)?"":ab.tex())+L});return (s||"0")+"="+b.tex()};
+    steps.push({lines:sys.cs.map((o,ri)=>`\\text{${ROM[ri]}: }${condTex(o.c)}\\;\\Rightarrow\\;${eqTex(sys.A[ri],sys.b[ri])}`),text:"Die x-Werte einsetzen. Summanden, die wegfallen (Faktor 0), schreibt man nicht hin."});
+    steps.push({lines:[pw.map(p=>letterOf(t.deg,p)+"="+t.coef[p].tex()).join(",\\quad ")],text:"Das LGS lösen, z. B. mit dem GTR (Matrix eingeben, rref) oder von Hand: Gleichungen mit nur einer Unbekannten zuerst, dann einsetzen bzw. addieren."});
+    steps.push({lines:["f(x)="+P.tex(t.coef)],text:"Funktionsgleichung notieren. Probe: Stimmen die Eigenschaften aus dem Text? "+sbFinalHtml(t).replace(/^<p class="fx">.*?<\/p>/,""),fig:true});
+    return steps;
+  },
+  own(){ownInfoModal(4,true)}
+};
+
+/* Eigene Aufgabe: Informationen eingeben */
+function ownInfoModal(maxRows,full){
+  const kindOpts=KORDER.map(k=>`<option value="${k}">${KINDS[k].name}</option>`).join("");
+  openModal(`<h2>Eigene Aufgabe</h2><p class="hint">${full?"Übernehmen Sie eine Steckbriefaufgabe aus dem Buch: Grad, Symmetrie und die Informationen über den Graphen.":"Wählen Sie eine Information über den Graphen und tragen Sie die Zahlen ein."}</p>
+    ${full?`<div class="row"><label>Grad <select class="sel" id="oDeg"><option>2</option><option selected>3</option><option>4</option></select></label>
+      <label>Symmetrie <select class="sel" id="oSym"><option value="none">keine Angabe</option><option value="achs">achsensymmetrisch zur y-Achse</option><option value="punkt">punktsymmetrisch zum Ursprung</option></select></label></div>`:""}
+    <div id="oRows"></div>
+    ${full?`<button class="addc" type="button" id="oAdd">＋ weitere Information</button>`:""}
+    <p class="err" id="ownErr"></p>
+    <div class="actions"><button class="btn" type="button" data-close>Abbrechen</button><button class="btn main" type="button" id="ownOk">Übernehmen</button></div>`,()=>{
+      const infos=[];const rows=[...document.querySelectorAll("#oRows .orow")];
+      for(let ri=0;ri<rows.length;ri++){const r=rows[ri];const k=r.querySelector("select").value;const i={k};
+        for(const f of KINDS[k].f){const inp=r.querySelector(`[data-f="${f}"]`);const p=parseNum(inp.value);
+          if(!p){$("#ownErr").textContent=`Information ${ri+1}: Bitte ${f}-Wert eintragen.`;return false}
+          if(p.err){$("#ownErr").textContent=`Information ${ri+1}: ${p.err}`;return false}i[f]=p.q;}
+        infos.push(i);}
+      if(!full){loadTask("tr",{info:infos[0],own:true},null);return true}
+      const deg=+$("#oDeg").value,sym=$("#oSym").value;
+      if(sym==="achs"&&deg%2){$("#ownErr").textContent=`Eine achsensymmetrische ganzrationale Funktion hat nur gerade Exponenten – Grad ${deg} passt nicht.`;return false}
+      if(sym==="punkt"&&deg%2===0){$("#ownErr").textContent=`Eine punktsymmetrische ganzrationale Funktion hat nur ungerade Exponenten – Grad ${deg} passt nicht.`;return false}
+      const t={deg,sym,infos};const s=sbSystem(t);
+      if(s.cs.length!==s.pw.length){$("#ownErr").textContent=`Ihre Informationen ergeben ${s.cs.length} Bedingungen, der Ansatz hat aber ${s.pw.length} Unbekannte.`;return false}
+      const coef=sbSolve(t);if(!coef){$("#ownErr").textContent="Mit diesen Angaben ist die Funktion nicht eindeutig bestimmt (oder die Angaben widersprechen sich). Bitte prüfen.";return false}
+      if(coef[deg].isZero()){$("#ownErr").textContent=`Die Lösung hat ${letterOf(deg,deg)} = 0 – dann wäre der Grad kleiner als ${deg}. Bitte die Angaben prüfen.`;return false}
+      t.coef=coef;t.own=true;loadTask("sb",t,null);return true;},null);
+  const box=$("#oRows");
+  function addRow(){const r=el("div",{class:"row orow"});r.innerHTML=`<select class="sel">${kindOpts}</select><span class="flds"></span>`;
+    const s=r.querySelector("select"),fl=r.querySelector(".flds");
+    const upd=()=>{fl.innerHTML="";KINDS[s.value].f.forEach(f=>{fl.insertAdjacentHTML("beforeend",`<label>${f==="c"?"Achsenabschn.":f} <input class="fin" data-f="${f}" autocomplete="off"></label> `)})};
+    s.addEventListener("change",upd);upd();box.appendChild(r);}
+  addRow();if(full){addRow();$("#oAdd").addEventListener("click",()=>{if(box.children.length<6)addRow()})}
+}
+
+/* ===================== App ===================== */
+const TABS=[{id:"merk",lg:"📖 Übersicht",sm:"📖",col:"--c0"},{id:"sym",lg:"⚖️ Symmetrie",sm:"⚖️",col:"--c1"},{id:"tr",lg:"🧩 Übersetzen",sm:"🧩",col:"--c2"},{id:"sb",lg:"🎯 Steckbrief",sm:"🎯",col:"--c3"},{id:"rev",lg:"🔁 Fehler-Training",sm:"🔁",col:"--rev"}];
+const STAMPS=["Prima!","Super!","Klasse!","Spitze!","Toll!"];
+const S={tab:"merk",cat:null,t:null,step:0,blocks:[],hadErr:false,peek:false,errMode:null,solved:false,ui:{},revIdx:0,sol:null,recorded:false};
+
+function renderTabs(){const nav=$("#tabs");nav.innerHTML="";
+  TABS.forEach(tb=>{const b=el("button",{class:"tab",role:"tab",type:"button","aria-selected":String(S.tab===tb.id),style:`background:var(${tb.col})`});
+    b.innerHTML=`<span class="lg">${tb.lg}</span><span class="sm">${tb.sm}</span>`+(tb.id==="rev"?`<span class="badge">${store.errs.length}</span>`:"");
+    b.addEventListener("click",()=>switchTab(tb.id));nav.appendChild(b)});}
+function renderStats(){const s=store.stats;$("#stats").innerHTML=[["sym","⚖️"],["tr","🧩"],["sb","🎯"]].map(([k,ic])=>`<span class="stat">${ic} <b>${s[k].s}</b> gelöst · <b>${s[k].f}</b> auf Anhieb</span>`).join("")}
+function renderLevels(){const L=$("#levels");const show=["sym","tr","sb"].includes(S.tab);L.classList.toggle("hidden",!show);if(!show)return;
+  L.innerHTML="<span>Stufe</span>";[1,2,3].forEach(n=>{const b=el("button",{type:"button","aria-pressed":String(store.lvl[S.tab]===n)},String(n));
+    b.addEventListener("click",()=>{store.lvl[S.tab]=n;save();renderLevels();newTask()});L.appendChild(b)})}
+function switchTab(id){
+  S.tab=id;const tb=TABS.find(x=>x.id===id);document.documentElement.style.setProperty("--tab",`var(${tb.col})`);
+  renderTabs();renderLevels();
+  $("#merk").classList.toggle("hidden",id!=="merk");$("#work").classList.toggle("hidden",id==="merk");
+  if(id==="rev")openRev();else if(id!=="merk")newTask();
+}
+function newTask(){const c=S.tab;loadTask(c,{sym:symGen,tr:trGen,sb:sbGen}[c](store.lvl[c]),null)}
+function loadTask(cat,t,errIdx){
+  Object.assign(S,{cat,t,step:0,hadErr:false,peek:false,errMode:errIdx,solved:false,ui:{},recorded:false,sol:null});
+  $("#taskText").innerHTML=CAT[cat].text(t);
+  const lt=$("#lvlTag");lt.textContent=t.own?"eigene Aufgabe":errIdx!=null?CAT[cat].name:"Stufe "+store.lvl[cat];
+  const area=$("#area");area.innerHTML="";S.blocks=CAT[cat].build(t,area);
+  $("#fb").innerHTML="";$("#fb").className="note";$("#solution").classList.add("hidden");
+  document.querySelectorAll(".stamp").forEach(s=>s.remove());
+  $("#actions").classList.remove("hidden");$("#bOwn").classList.toggle("hidden",S.tab==="rev");$("#settings").classList.toggle("hidden",cat!=="sb");
+  $("#revinfo").classList.toggle("hidden",errIdx==null);
+  if(errIdx!=null)$("#revinfo").textContent=`Fehler-Aufgabe ${errIdx+1} von ${store.errs.length} · ${CAT[cat].name}`;
+  updateSteps();
+}
+function updateSteps(){
+  const ph=CAT[S.cat].phases(S.t);$("#phases").innerHTML=ph.map((p,i)=>`<li class="${i<S.step||S.solved?"done":i===S.step?"now":""}">${i+1} ${p}</li>`).join("");
+  $("#phases").classList.toggle("hidden",ph.length<2);
+  S.blocks.forEach((b,i)=>{b.classList.remove("now","done","locked");b.classList.add(S.solved||i<S.step?"done":i===S.step?"now":"locked");
+    const lock=S.solved||i!==S.step;b.querySelectorAll("input,select,button").forEach(e=>e.disabled=lock);});
+}
+function focusStep(){const b=S.blocks[S.step];if(!b)return;const f=b.querySelector("input:not(:disabled),select:not(:disabled),button:not(:disabled)");if(f)f.focus({preventScroll:false})}
+function showFb(kind,head,list){const fb=$("#fb");fb.className="note"+(kind?" "+kind:"");fb.innerHTML=`<p><strong>${head}</strong></p>`+(list&&list.length?"<ul>"+list.map(x=>"<li>"+x+"</li>").join("")+"</ul>":"")}
+function recordErr(){if(S.errMode!=null||S.recorded)return;S.recorded=true;const spec={cat:S.cat,spec:CAT[S.cat].ser(S.t)};const js=JSON.stringify(spec);
+  if(!store.errs.some(e=>JSON.stringify(e)===js)){store.errs.push(spec);save();renderTabs()}}
+function check(){
+  if(!S.t)return;if(S.solved){showFb("good","Schon gelöst!",["Nehmen Sie eine neue Aufgabe."]);return}
+  const r=CAT[S.cat].check(S.step);
+  if(r.errs&&r.errs.length){S.hadErr=true;recordErr();showFb("bad","Noch nicht ganz:",r.errs);return}
+  if(r.empty){showFb("","Tragen Sie zuerst etwas ein.");return}
+  if(r.partial){showFb("","Bisher stimmt alles.",r.hints&&r.hints.length?r.hints:["Es fehlen noch Einträge in diesem Schritt."]);return}
+  if(r.ok){S.step++;
+    if(S.step>=S.blocks.length){finish();return}
+    updateSteps();showFb("good","Richtig!",[`Weiter mit Schritt ${S.step+1}: ${CAT[S.cat].phases(S.t)[S.step]}.`]);focusStep();}
+}
+function finish(){
+  S.solved=true;const st=store.stats[S.cat];st.s++;if(!S.hadErr&&!S.peek)st.f++;
+  const extra=[];
+  if(S.errMode!=null&&!S.hadErr){store.errs.splice(S.errMode,1);extra.push("Ohne Fehler gelöst – die Aufgabe ist aus dem Fehler-Training entfernt.")}
+  else if(S.errMode!=null)extra.push("Die Aufgabe bleibt im Fehler-Training. Beim nächsten Mal klappt es!");
+  save();renderStats();renderTabs();updateSteps();
+  CAT[S.cat].final&&CAT[S.cat].final();
+  showFb("good","Richtig gelöst!",extra);
+  const s=el("div",{class:"stamp"},pick(STAMPS));$("#sheet").appendChild(s);
+}
+function openRev(){
+  if(!store.errs.length){$("#taskText").innerHTML="Fehler-Training";$("#lvlTag").textContent="";$("#phases").innerHTML="";$("#revinfo").classList.add("hidden");
+    $("#area").innerHTML='<div class="empty">🎉 Im Moment gibt es hier nichts zu tun.<br>Aufgaben, bei denen Sie sich einmal vertan haben, landen automatisch hier – zum Wiederholen.</div>';
+    $("#fb").innerHTML="";$("#actions").classList.add("hidden");$("#settings").classList.add("hidden");$("#solution").classList.add("hidden");S.t=null;return}
+  S.revIdx=Math.min(S.revIdx,store.errs.length-1);const it=store.errs[S.revIdx];
+  loadTask(it.cat,CAT[it.cat].de(it.spec),S.revIdx);
+}
+
+/* Musterlösung */
+function openSol(){if(!S.t)return;S.peek=true;S.sol={steps:CAT[S.cat].solution(S.t),i:0};$("#solution").classList.remove("hidden");renderSol();$("#solution").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function renderSol(){const {steps,i}=S.sol;const L=$("#solLines");L.innerHTML="";
+  steps.slice(0,i+1).forEach((st,k)=>st.lines.forEach(l=>{L.appendChild(el("div",{class:"sl"+(k===i?" hl":"")},T(l)))}));
+  $("#solText").innerHTML=steps[i].text;$("#sCount").textContent=`Schritt ${i+1} von ${steps.length}`;
+  $("#sPrev").disabled=i===0;$("#sNext").disabled=i===steps.length-1;
+  const fg=$("#solFig");fg.innerHTML="";
+  if(steps[i].fig&&S.cat==="sb"){const fb=el("div",{class:"figbox"});const svg=document.createElementNS(NS,"svg");fb.appendChild(svg);fg.appendChild(fb);sbGraph(S.t,svg)}}
+
+/* Fenster */
+function openModal(html,onOk,focusSel){const o=$("#ovl"),m=$("#modal");m.className="modal";m.innerHTML=html;o.classList.remove("hidden");
+  m.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",closeModal));
+  const ok=m.querySelector("#ownOk");if(ok)ok.addEventListener("click",()=>{if(onOk()!==false)closeModal()});
+  m.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&ok){e.preventDefault();ok.click()}});
+  const f=focusSel?m.querySelector(focusSel):m.querySelector("input,select,button");if(f)f.focus();}
+function closeModal(){$("#ovl").classList.add("hidden");$("#modal").innerHTML=""}
+$("#ovl").addEventListener("click",e=>{if(e.target.id==="ovl")closeModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#ovl").classList.contains("hidden"))closeModal()});
+
+/* QR */
+function showQR(){const U=location.origin+location.pathname;const o=$("#ovl"),m=$("#modal");m.className="modal qrmodal";
+  let box;try{const qq=qrcode(0,"M");qq.addData(U);qq.make();box=qq.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){box="<p style='line-height:1.4'>Der QR-Code konnte nicht geladen werden. Bitte die Seite neu laden.</p>"}
+  m.innerHTML=`<div class="qrbox">${box}</div><p class="qrurl">${esc(U)}</p><button class="btn main" type="button" data-close>Schließen</button>`;
+  o.classList.remove("hidden");m.querySelector("[data-close]").addEventListener("click",closeModal);m.querySelector("[data-close]").focus();}
+
+/* Tastatur im Arbeitsbereich */
+$("#area").addEventListener("keydown",e=>{
+  const t=e.target;if(t.tagName!=="INPUT"&&t.tagName!=="SELECT")return;
+  if(e.key==="Enter"){e.preventDefault();check();return}
+  const list=[...$("#area").querySelectorAll("input:not(:disabled)")];const i=list.indexOf(t);if(i<0)return;
+  if(e.key==="ArrowRight"&&t.selectionStart===t.value.length&&i<list.length-1){e.preventDefault();list[i+1].focus()}
+  else if(e.key==="ArrowLeft"&&t.selectionStart===0&&i>0){e.preventDefault();list[i-1].focus()}
+  else if(e.key==="Backspace"&&t.value===""&&i>0){e.preventDefault();list[i-1].focus()}
+});
+
+/* Knöpfe */
+$("#bCheck").addEventListener("click",check);
+$("#bSol").addEventListener("click",openSol);
+$("#sPrev").addEventListener("click",()=>{if(S.sol.i>0){S.sol.i--;renderSol()}});
+$("#sNext").addEventListener("click",()=>{if(S.sol.i<S.sol.steps.length-1){S.sol.i++;renderSol()}});
+$("#bReset").addEventListener("click",()=>{if(!S.t)return;const h=S.hadErr;loadTask(S.cat,S.t,S.errMode);S.hadErr=h;S.recorded=h;});
+$("#bNew").addEventListener("click",()=>{if(S.tab==="rev"){if(!(S.solved&&S.errMode!=null&&!S.hadErr))S.revIdx++;if(S.revIdx>=store.errs.length)S.revIdx=0;openRev()}else newTask()});
+$("#bOwn").addEventListener("click",()=>{const c=S.tab==="rev"?S.cat:S.tab;CAT[c].own()});
+$("#tGraph").addEventListener("click",()=>{store.graph=!store.graph;save();$("#tGraph").setAttribute("aria-pressed",String(store.graph))});
+$("#qrBtn").addEventListener("click",showQR);
+$("#printBtn").addEventListener("click",()=>window.print());
+$("#pdfBtn").addEventListener("click",async e=>{
+  if(location.protocol==="file:"){e.preventDefault();window.print();return}
+  e.preventDefault();const href=$("#pdfBtn").getAttribute("href");
+  try{const r=await fetch(href,{method:"HEAD"});if(!r.ok)throw 0;const a=el("a",{href,download:"Übersicht - Kurvenanpassung.pdf"});document.body.appendChild(a);a.click();a.remove();}
+  catch(_){window.print()}
+});
+
+/* ===================== Merkblatt-Grafiken ===================== */
+function drawFigures(){
+  const fU=x=>x*x*x-3*x*x+2;
+  plot($("#figUnt"),{W:300,H:190,xmin:-1.7,xmax:3.7,ymin:-3.2,ymax:3.6,grid:true,ticks:true,pad:8,fns:[{f:fU}],
+    pts:[{x:0,y:2,l:"HP",dx:-8,dy:-8,anchor:"end"},{x:2,y:-2,l:"TP",dx:8,dy:14},{x:1,y:0,l:"WP",dx:8,dy:-6},{x:1-Math.sqrt(3),y:0,l:"N",dx:-6,dy:16,anchor:"end"},{x:1+Math.sqrt(3),y:0,l:"N",dx:7,dy:16}],
+    texts:[{x:-.55,y:3.05,t:"rechtsgekrümmt",fs:13,fill:"var(--c4)"},{x:2.55,y:3.05,t:"linksgekrümmt",fs:13,fill:"var(--c2)"}]});
+  const o={W:200,H:110,xmin:-4,xmax:4,ymin:-3,ymax:3.4,grid:false,pad:5};
+  plot($("#figSymA"),Object.assign({},o,{fns:[{f:x=>-.1*x**4+.8*x*x-.4}],texts:[{x:-2.9,y:2.6,t:"f(−x) = f(x)",fs:12,anchor:"start"}]}));
+  plot($("#figSymP"),Object.assign({},o,{fns:[{f:x=>.14*x**3-1.05*x}],pts:[{x:0,y:0,r:3}],texts:[{x:-2.9,y:2.6,t:"f(−x) = −f(x)",fs:12,anchor:"start"}]}));
+  plot($("#figSymK"),Object.assign({},o,{fns:[{f:x=>.13*x**3-.35*x*x-.7*x+1.3}]}));
+  const g={W:100,H:64,xmin:-2.2,xmax:2.2,ymin:-3,ymax:3,pad:4,arrows:false};
+  plot($("#gv1"),Object.assign({},g,{fns:[{f:x=>.9*x*x-1.4,sw:2.2}]}));
+  plot($("#gv2"),Object.assign({},g,{fns:[{f:x=>-.9*x*x+1.4,sw:2.2}]}));
+  plot($("#gv3"),Object.assign({},g,{fns:[{f:x=>.35*x**3-.4*x,sw:2.2}]}));
+  plot($("#gv4"),Object.assign({},g,{fns:[{f:x=>-.35*x**3+.4*x,sw:2.2}]}));
+  plot($("#vf1"),Object.assign({},g,{fns:[{f:x=>1.1*x,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
+  plot($("#vf2"),Object.assign({},g,{fns:[{f:x=>.8*x*x,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
+  plot($("#vf3"),Object.assign({},g,{fns:[{f:x=>.3*x**3,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
+  plot($("#figMuster"),{W:240,H:150,xmin:-1.5,xmax:3.5,ymin:-1.4,ymax:5.4,grid:true,ticks:true,pad:8,fns:[{f:x=>x**3-3*x*x+4}],
+    pts:[{x:0,y:4,l:"H(0|4)",dx:7,dy:-6},{x:2,y:0,l:"T(2|0)",dx:-6,dy:-9,anchor:"end"}]});
+}
+
+/* Start */
+function start(){
+  renderStatic(document.body);drawFigures();renderTabs();renderStats();renderLevels();
+  $("#tGraph").setAttribute("aria-pressed",String(store.graph));
+  document.documentElement.style.setProperty("--tab","var(--c0)");
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
+</script>
+</body>
+</html>

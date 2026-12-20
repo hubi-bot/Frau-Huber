@@ -50,6 +50,8 @@ Mathematik Oberstufe/Integralrechnung/Flächenheft - Goodnotes-Hefte herunterlad
 Mathematik Oberstufe/Stochastik/Binomialverteilung - Applet für Geogebra.ggb | Binomialverteilung – Applet für Geogebra
 Mathematik Oberstufe/Stochastik/Stochastik 19 - Sigma-Umgebungen (Arbeitsblatt).pdf | Stochastik 19 – Sigma-Umgebungen (Arbeitsblatt)
 Mathematik Oberstufe/Stochastik/Stochastik 20 - Normalverteilung mit dem TI-84 Plus CE.png | Stochastik 20 – Normalverteilung mit dem TI-84 Plus CE
+Mathematik Oberstufe/Kurvenanpassung/Übersicht - Kurvenanpassung.html | Übersicht – Kurvenanpassung (Lernumgebung)
+Mathematik Oberstufe/Kurvenanpassung/Übersicht - Kurvenanpassung (Druckversion).pdf | Übersicht – Kurvenanpassung (PDF, 2 Seiten)
 
 # --- Chemie Klasse 6 ---
 Chemie Klasse 6 | Chemie Klasse 6
