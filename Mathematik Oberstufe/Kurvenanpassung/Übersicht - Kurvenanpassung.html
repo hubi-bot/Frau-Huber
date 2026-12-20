@@ -245,6 +245,20 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
 .lgs3.lgsv{grid-template-columns:minmax(0,1fr);gap:4px}
 .lgs3.lgsv>div{border:none;padding:0}
 .mfoot{display:none}
+.uebw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ueb{border:1.5px solid var(--karo);border-radius:10px;padding:8px 10px;font-size:14px}
+.ueb>b{color:var(--bc)}
+.ueb .sys{margin:4px 0!important;line-height:1.7}
+.inrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inrow label{display:inline-flex;gap:4px;align-items:center}
+.btn.sm{padding:4px 10px;font-size:14px}
+.ueb .btn.main{background:var(--bc);border-color:var(--bc)}
+.ufb{min-height:1.4em;font-size:13.5px;margin:4px 0!important}
+.ufb.good{color:var(--green);font-weight:700}.ufb.bad{color:var(--red)}
+.ueb details{margin-top:2px}
+.ueb summary{cursor:pointer;font-size:13.5px;color:var(--ink);font-weight:500}
+.ueb details p{background:color-mix(in srgb,var(--hl) 45%,var(--paper));border-radius:8px;padding:5px 8px;margin:4px 0 0!important;line-height:1.6;font-size:13.5px}
+.ueb details i{font-style:normal;font-size:12px;color:var(--muted)}
 .lgsys{text-align:left!important;margin:0 0 6px!important}
 table.lgt{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13.5px}
 table.lgt th{background:color-mix(in srgb,var(--bc) 14%,var(--paper));color:var(--bc);font-size:14px;padding:4px 8px;text-align:left;border:1.5px solid var(--karo)}
@@ -277,6 +291,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
   .gvwrap{grid-template-columns:minmax(0,1fr)}
   .mex{grid-template-columns:minmax(0,1fr)}
   .vfw{grid-template-columns:minmax(0,1fr)}
+  .uebw{grid-template-columns:minmax(0,1fr)}
   table.lgt{font-size:12px} table.lgt td,table.lgt th{padding:3px 4px}
   .gc{grid-template-columns:minmax(0,1fr)}
   table.gvt th:first-child{width:22%}
@@ -359,6 +374,10 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
   table.lgt{font-size:8.3pt} table.lgt th{font-size:8.6pt;padding:.6mm 2mm}
   table.lgt td{padding:.4mm 2mm .6mm;line-height:1.4} table.lgt td i{font-size:7.4pt}
   table.lgt tr.wann td{font-size:7.6pt} .lgsys{margin-bottom:1.2mm!important}
+  .ueb{font-size:8.6pt;padding:1.4mm 2mm} .ueb .sys{line-height:1.5}
+  .btn.sm,.ufb,.ueb summary{display:none!important}
+  .inrow .fin{height:6mm;width:14mm;font-size:10pt;border:1pt solid #9aa3af;background:#fff}
+  .ueb details{display:none}
   .mfoot{display:block;font-size:7pt;color:var(--muted);text-align:right;margin-top:1mm}
 }
 </style>
@@ -540,18 +559,32 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
       </div>
     </section>
     <section class="blk full b-gold">
-      <h2>Musterbeispiel <small>Der Graph einer ganzrationalen Funktion 3. Grades hat den Hochpunkt H(0|4) und den Tiefpunkt T(2|0).</small></h2>
-      <div class="bd mex">
-        <div class="lines">
-          <div class="row2"><span class="st">1 Ansatz:</span> <span class="m">f(x)=ax^3+bx^2+cx+d</span>, &nbsp;<span class="m">f'(x)=3ax^2+2bx+c</span>, &nbsp;<span class="m">f''(x)=6ax+2b</span></div>
-          <div class="row2"><span class="st">2 Bedingungen · 3 LGS:</span><br>
-          <span class="m">\text{I: } f(0)=4 \Rightarrow d=4</span> &nbsp;&nbsp; <span class="m">\text{II: } f'(0)=0 \Rightarrow c=0</span><br>
-          <span class="m">\text{III: } f(2)=0 \Rightarrow 8a+4b+2c+d=0</span><br>
-          <span class="m">\text{IV: } f'(2)=0 \Rightarrow 12a+4b+c=0</span></div>
-          <div class="row2"><span class="st">4 Lösen:</span> I, II in III, IV: <span class="m">8a+4b=-4</span> und <span class="m">12a+4b=0</span><br>IV − III: <span class="m">4a=4 \Rightarrow a=1</span>, in IV: <span class="m">b=-3</span></div>
-          <div class="row2"><span class="st">5 Ergebnis &amp; Probe:</span> <span class="m">f(x)=x^3-3x^2+4</span>; &nbsp;<span class="m">f''(0)=-6<0</span> ✓ HP, &nbsp;<span class="m">f''(2)=6>0</span> ✓ TP</div>
+      <h2>Üben: je eine Aufgabe pro Verfahren <small>Lösung eintippen und prüfen</small></h2>
+      <div class="bd uebw">
+        <div class="ueb" data-x="2" data-y="4">
+          <b>1 · Einsetzungsverfahren</b>
+          <p class="sys"><span class="m">\text{(I)}\;\; y=3x-2</span><br><span class="m">\text{(II)}\;\; 2x+y=8</span></p>
+          <div class="inrow"><label><span class="m">x=</span><input class="fin s" inputmode="decimal" autocomplete="off" aria-label="x"></label><label><span class="m">y=</span><input class="fin s" inputmode="decimal" autocomplete="off" aria-label="y"></label><button class="btn main sm" type="button">✓ Prüfen</button></div>
+          <p class="ufb" aria-live="polite"></p>
+          <details><summary>👀 Musterlösung</summary>
+            <p><i>(I) in (II) einsetzen:</i><br><span class="m">2x+(3x-2)=8</span><br><i>Gleichung lösen:</i><br><span class="m">5x-2=8 \;\Rightarrow\; 5x=10 \;\Rightarrow\; x=2</span><br><i>y berechnen (in I):</i><br><span class="m">y=3\cdot2-2=4</span><br><b>Lösung:</b> <span class="m">x=2,\ y=4</span></p></details>
         </div>
-        <svg id="figMuster" viewBox="0 0 240 150" role="img" aria-label="Graph von f(x)=x^3-3x^2+4 mit H(0|4) und T(2|0)"></svg>
+        <div class="ueb" data-x="2" data-y="5">
+          <b>2 · Gleichsetzungsverfahren</b>
+          <p class="sys"><span class="m">\text{(I)}\;\; y=2x+1</span><br><span class="m">\text{(II)}\;\; y=-x+7</span></p>
+          <div class="inrow"><label><span class="m">x=</span><input class="fin s" inputmode="decimal" autocomplete="off" aria-label="x"></label><label><span class="m">y=</span><input class="fin s" inputmode="decimal" autocomplete="off" aria-label="y"></label><button class="btn main sm" type="button">✓ Prüfen</button></div>
+          <p class="ufb" aria-live="polite"></p>
+          <details><summary>👀 Musterlösung</summary>
+            <p><i>Gleichsetzen (I) = (II):</i><br><span class="m">2x+1=-x+7</span><br><i>Gleichung lösen:</i><br><span class="m">3x+1=7 \;\Rightarrow\; 3x=6 \;\Rightarrow\; x=2</span><br><i>y berechnen (in I):</i><br><span class="m">y=2\cdot2+1=5</span><br><b>Lösung:</b> <span class="m">x=2,\ y=5</span></p></details>
+        </div>
+        <div class="ueb" data-x="4" data-y="2">
+          <b>3 · Additionsverfahren</b>
+          <p class="sys"><span class="m">\text{(I)}\;\; 3x+2y=16</span><br><span class="m">\text{(II)}\;\; x-2y=0</span></p>
+          <div class="inrow"><label><span class="m">x=</span><input class="fin s" inputmode="decimal" autocomplete="off" aria-label="x"></label><label><span class="m">y=</span><input class="fin s" inputmode="decimal" autocomplete="off" aria-label="y"></label><button class="btn main sm" type="button">✓ Prüfen</button></div>
+          <p class="ufb" aria-live="polite"></p>
+          <details><summary>👀 Musterlösung</summary>
+            <p><i>Addieren (I) + (II), y fällt weg:</i><br><span class="m">4x=16 \;\Rightarrow\; x=4</span><br><i>y berechnen (in II):</i><br><span class="m">4-2y=0 \;\Rightarrow\; 2y=4 \;\Rightarrow\; y=2</span><br><b>Lösung:</b> <span class="m">x=4,\ y=2</span></p></details>
+        </div>
       </div>
     </section>
 
@@ -646,8 +679,6 @@ function drawFigures(){
   plot($("#vf1"),Object.assign({},g,{fns:[{f:x=>1.1*x,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
   plot($("#vf2"),Object.assign({},g,{fns:[{f:x=>.8*x*x,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
   plot($("#vf3"),Object.assign({},g,{fns:[{f:x=>.3*x**3,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
-  plot($("#figMuster"),{W:240,H:150,xmin:-1.5,xmax:3.5,ymin:-1.4,ymax:5.4,grid:true,ticks:true,pad:8,fns:[{f:x=>x**3-3*x*x+4}],
-    pts:[{x:0,y:4,l:"H(0|4)",dx:7,dy:-6},{x:2,y:0,l:"T(2|0)",dx:-6,dy:-9,anchor:"end"}]});
 }
 
 
@@ -659,7 +690,25 @@ $("#pdfBtn").addEventListener("click",async e=>{
   try{const r=await fetch(href,{method:"HEAD"});if(!r.ok)throw 0;const a=el("a",{href,download:"Übersicht - Kurvenanpassung.pdf"});document.body.appendChild(a);a.click();a.remove();}
   catch(_){window.print()}
 });
-function start(){renderStatic(document.body);drawFigures();document.documentElement.style.setProperty("--tab","var(--c0)")}
+function initUebungen(){
+  document.querySelectorAll(".ueb").forEach(box=>{
+    const [ix,iy]=box.querySelectorAll("input"),fb=box.querySelector(".ufb"),want={x:+box.dataset.x,y:+box.dataset.y};
+    const rd=s=>{s=String(s).trim().replace(",",".").replace(/[−–]/g,"-");if(s==="")return null;const m=s.match(/^(-?\d+)\/(\d+)$/);if(m)return +m[1]/+m[2];return /^-?\d*\.?\d+$/.test(s)?+s:NaN};
+    const mark=(inp,ok)=>{inp.classList.remove("ok","bad");if(ok!==null)inp.classList.add(ok?"ok":"bad")};
+    function chk(){mark(ix,null);mark(iy,null);const x=rd(ix.value),y=rd(iy.value);
+      if(x===null&&y===null){fb.className="ufb";fb.textContent="Tippen Sie zuerst x und y ein.";return}
+      if(Number.isNaN(x)||Number.isNaN(y)){fb.className="ufb bad";fb.textContent="Bitte nur Zahlen eintippen, z. B. 3, -2 oder 0,5.";return}
+      const okx=x!==null&&Math.abs(x-want.x)<1e-9,oky=y!==null&&Math.abs(y-want.y)<1e-9;
+      mark(ix,x===null?null:okx);mark(iy,y===null?null:oky);
+      if(okx&&oky){fb.className="ufb good";fb.textContent="Richtig! 🎉"}
+      else if(x===null||y===null){fb.className="ufb";fb.textContent=(okx||oky)?"Der eingetragene Wert stimmt. Jetzt noch die andere Variable.":"Noch nicht richtig. Rechnen Sie nach."}
+      else if(okx||oky){fb.className="ufb bad";fb.textContent=okx?"x stimmt, y noch nicht. Setzen Sie x in eine der Gleichungen ein.":"y stimmt, x noch nicht. Setzen Sie y in eine der Gleichungen ein."}
+      else{fb.className="ufb bad";fb.textContent="Noch nicht richtig. Tipp: Machen Sie die Probe in beiden Gleichungen."}}
+    box.querySelector("button").addEventListener("click",chk);
+    [ix,iy].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();chk()}}));
+  });
+}
+function start(){initUebungen();renderStatic(document.body);drawFigures();document.documentElement.style.setProperty("--tab","var(--c0)")}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 </script>
 </body>
