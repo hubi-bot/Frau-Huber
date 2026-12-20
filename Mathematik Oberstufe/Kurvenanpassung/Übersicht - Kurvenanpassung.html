@@ -215,6 +215,12 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
 .gv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px}
 .gv>div{border:1.5px solid var(--karo);border-radius:8px;padding:3px}
 .gv svg{display:block;width:100%;height:auto}
+.gvwrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:4px 12px}
+.gvwrap .gvnote{grid-column:1/-1;margin:2px 0 0}
+.gv.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.hy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;font-size:12.5px;margin-top:4px}
+.hy>div{display:grid;grid-template-columns:38% 1fr;gap:6px;align-items:center;border:1.5px solid var(--karo);border-radius:8px;padding:3px 5px;line-height:1.45}
+.hy svg{display:block;width:100%;height:auto}
 .vf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;text-align:center;font-size:12.5px}
 .vf>div{border:1.5px solid var(--karo);border-radius:8px;padding:3px}
 .vf svg{display:block;width:100%;height:auto}
@@ -230,6 +236,11 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
 .lgs3{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;font-size:12.5px}
 .lgs3>div{border:1.5px solid var(--karo);border-radius:8px;padding:4px 6px}
 .lgs3 b{color:var(--bc)}
+.gvw{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:10px}
+.gv.gv2{grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+.lgsx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:13.5px}
+.lgsx>div>b{color:var(--bc)}
+.lgsx .ex{font-size:13px}
 .lgs3.lgsv{grid-template-columns:minmax(0,1fr);gap:4px}
 .lgs3.lgsv>div{border:none;padding:0}
 .mfoot{display:none}
@@ -239,7 +250,9 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
   .ugrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ufig{grid-column:1/-1;grid-row:auto}
   .lgs3,.gv{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gvwrap{grid-template-columns:minmax(0,1fr)}
   .mex{grid-template-columns:minmax(0,1fr)}
+  .gvw,.lgsx{grid-template-columns:minmax(0,1fr)}
   table.sym{font-size:12px}
 }
 @media screen and (max-width:560px){
@@ -289,7 +302,8 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
   table.sym svg{max-width:34mm}
   .ex,.tip{font-size:7.8pt;padding:.5mm 1.5mm;margin:.7mm 0}
   .ex .eh{font-size:7pt}
-  .gv,.vf,.lgs3{font-size:7.7pt;gap:1.2mm}
+  .gv,.vf,.lgs3,.hy{font-size:7.7pt;gap:1.2mm}
+  .hy>div{line-height:1.3;padding:.6mm 1.2mm}
   .flow li{font-size:8.3pt;grid-template-columns:5mm 1fr;gap:1.6mm}
   .flow li::before{width:4.6mm;height:4.6mm;font-size:8pt}
   .flow{gap:1mm}
@@ -299,6 +313,9 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
   .ugrid{grid-template-columns:62mm repeat(3,minmax(0,1fr));gap:1.4mm}
   table.mt.ttab td{padding:.35mm 1.4mm}
   .mex svg{max-height:36mm}
+  .gvw{gap:2.4mm}
+  .lgsx{font-size:8.3pt;gap:2mm}
+  .lgsx .ex{font-size:8pt}
   .mfoot{display:block;font-size:7pt;color:var(--muted);text-align:right;margin-top:1mm}
 }
 </style>
@@ -354,7 +371,7 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
         <div class="ucell"><h4>Sattelpunkt</h4>
           Wendepunkt mit waagerechter Tangente:<br><span class="m">f'(x_0)=0</span> und <span class="m">f''(x_0)=0</span> und <span class="m">f'''(x_0)</span> ≠ <span class="m"> 0</span></div>
         <div class="ucell"><h4>Verhalten im Unendlichen</h4>
-          Der Leitterm <span class="m">a_n x^n</span> entscheidet (Seite 2).</div>
+          Ganzrationale Funktionen: Der Leitterm <span class="m">a_n x^n</span> entscheidet. Hyperbeln <span class="m">\frac{1}{x^n}</span>: siehe Seite 2.</div>
       </div>
     </section>
 
@@ -413,20 +430,30 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
     </section>
   </div>
 
-  <div class="mhead p2"><h1>Kurvenanpassung (Steckbriefaufgaben)</h1><div class="r">Mathematik Klasse 12 · Fr. Huber<br>Seite 2/2 · Funktionen bestimmen</div></div>
+  <div class="mhead p2"><h1>Kurvenanpassung (Steckbriefaufgaben)</h1><div class="r">Mathematik Klasse 12 · Fr. Huber<br>Seite 2/2 · Werkzeuge zum Bestimmen</div></div>
   <div class="mpage p2">
 
-    <section class="blk b-or">
-      <h2>Verhalten im Unendlichen</h2>
-      <div class="bd">
-        <p>Der Leitterm <span class="m">a_nx^n</span> bestimmt die „Enden“ des Graphen:</p>
-        <div class="gv">
-          <div><svg id="gv1" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade, <span class="m">a_n>0</span><br>links ↑, rechts ↑</div>
-          <div><svg id="gv2" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade, <span class="m">a_n<0</span><br>links ↓, rechts ↓</div>
-          <div><svg id="gv3" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade, <span class="m">a_n>0</span><br>links ↓, rechts ↑</div>
-          <div><svg id="gv4" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade, <span class="m">a_n<0</span><br>links ↑, rechts ↓</div>
+    <section class="blk full b-or">
+      <h2>Verhalten im Unendlichen <small>ganzrationale Funktionen und Hyperbeln</small></h2>
+      <div class="bd gvw">
+        <div>
+          <p><b>Ganzrationale Funktionen</b> (<span class="m">n>0</span>): Der Leitterm <span class="m">a_nx^n</span> bestimmt die „Enden“ des Graphen.</p>
+          <div class="gv">
+            <div><svg id="gv1" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade,<br><span class="m">a_n>0</span><br>links ↑, rechts ↑</div>
+            <div><svg id="gv2" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade,<br><span class="m">a_n<0</span><br>links ↓, rechts ↓</div>
+            <div><svg id="gv3" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade,<br><span class="m">a_n>0</span><br>links ↓, rechts ↑</div>
+            <div><svg id="gv4" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade,<br><span class="m">a_n<0</span><br>links ↑, rechts ↓</div>
+          </div>
+          <p style="margin-top:4px">Schreibweise: Für <span class="m">x\to+\infty</span> gilt <span class="m">f(x)\to+\infty</span>.</p>
         </div>
-        <p style="margin-top:4px">Schreibweise: Für <span class="m">x\to+\infty</span> gilt <span class="m">f(x)\to+\infty</span>.</p>
+        <div>
+          <p><b>Hyperbeln</b> (<span class="m">n<0</span>): <span class="m">f(x)=x^n</span>, z. B. <span class="m">x^{-2}=\frac{1}{x^2}</span>, <span class="m">x^{-3}=\frac{1}{x^3}</span></p>
+          <div class="gv gv2">
+            <div><svg id="hy1" viewBox="0 0 100 64"></svg><b><span class="m">n</span> gerade</b>, z. B. <span class="m">\dfrac{1}{x^2}</span><br><span class="m">x\to\pm\infty</span>: <span class="m">f(x)\to0</span> (von oben)<br><span class="m">x\to0</span>: <span class="m">f(x)\to+\infty</span> (beidseitig)</div>
+            <div><svg id="hy2" viewBox="0 0 100 64"></svg><b><span class="m">n</span> ungerade</b>, z. B. <span class="m">\dfrac{1}{x^3}</span><br><span class="m">x\to+\infty</span>: <span class="m">f(x)\to0</span> (von oben)<br><span class="m">x\to-\infty</span>: <span class="m">f(x)\to0</span> (von unten)<br><span class="m">x\to0</span>: links <span class="m">-\infty</span>, rechts <span class="m">+\infty</span></div>
+          </div>
+          <div class="tip">x-Achse = waagerechte Asymptote, y-Achse = senkrechte Asymptote (Polstelle bei <span class="m">x=0</span>). Ein Faktor <span class="m">a<0</span> spiegelt den Graphen an der x-Achse.</div>
+        </div>
       </div>
     </section>
 
@@ -441,57 +468,32 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
         <div class="ex"><span class="m">f(x)=-x^3+3x^2=x^2\cdot(-x+3)</span>: doppelte Nullstelle bei <span class="m">x=0</span>, einfache bei <span class="m">x=3</span>.</div>
       </div>
     </section>
-
-    <section class="blk b-pink">
-      <h2>Vorgehen in 5 Schritten</h2>
-      <div class="bd">
-        <ol class="flow">
-          <li><span><b>Ansatz:</b> allgemeine Funktionsgleichung vom passenden Grad (Symmetrie nutzen!), dazu <span class="m">f'</span> und <span class="m">f''</span>.</span></li>
-          <li><span><b>Bedingungen:</b> jede Information mit der Übersetzungstafel in Gleichungen übersetzen – so viele wie Unbekannte.</span></li>
-          <li><span><b>LGS aufstellen:</b> die x-Werte in <span class="m">f</span>, <span class="m">f'</span> bzw. <span class="m">f''</span> einsetzen.</span></li>
-          <li><span><b>LGS lösen:</b> von Hand oder mit dem GTR.</span></li>
-          <li><span><b>Ergebnis &amp; Probe:</b> Funktionsgleichung notieren, hinreichende Bedingungen prüfen, Graph zeichnen.</span></li>
-        </ol>
-      </div>
-    </section>
-
-
     <section class="blk b-teal">
-      <h2>LGS lösen – kurz wiederholt</h2>
-      <div class="bd lgs3 lgsv">
-        <div><b>Einsetzungsverfahren:</b> eine Gleichung nach einer Variablen auflösen und in die andere einsetzen.</div>
-        <div><b>Gleichsetzungsverfahren:</b> beide Gleichungen nach derselben Variablen auflösen und gleichsetzen.</div>
-        <div><b>Additionsverfahren:</b> Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt.</div>
-        <div><b>GTR:</b> Koeffizienten als Matrix <span class="m">[A\,|\,b]</span> eingeben, dann <i>rref</i>. Die rechte Spalte ist die Lösung.</div>
-        <div class="tip" style="margin:0">Tipp: Gleichungen mit nur einer Unbekannten (z. B. <span class="m">d=4</span>) zuerst nutzen und einsetzen.</div>
-      </div>
-    </section>
-    <section class="blk full b-pink">
-      <h2>Übersetzungstafel <small>Information über den Graphen → Bedingung</small></h2>
-      <div class="bd" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px">
-        <table class="mt ttab">
-          <tr><th>Information</th><th>Bedingung</th></tr>
-          <tr><td><span class="m">P(2|5)</span> liegt auf dem Graphen</td><td><span class="m">f(2)=5</span></td></tr>
-          <tr><td>schneidet die y-Achse bei <span class="m">y=3</span></td><td><span class="m">f(0)=3</span></td></tr>
-          <tr><td>verläuft durch den Ursprung</td><td><span class="m">f(0)=0</span></td></tr>
-          <tr><td>Nullstelle bei <span class="m">x=4</span></td><td><span class="m">f(4)=0</span></td></tr>
-          <tr><td>Hoch- / Tiefpunkt <span class="m">H(2|3)</span></td><td><span class="m">f(2)=3 \;\wedge\; f'(2)=0</span></td></tr>
-          <tr><td>Extremstelle / waagerechte Tangente bei <span class="m">x=2</span></td><td><span class="m">f'(2)=0</span></td></tr>
-          <tr><td>berührt die x-Achse bei <span class="m">x=2</span></td><td><span class="m">f(2)=0 \;\wedge\; f'(2)=0</span></td></tr>
-        </table>
-        <table class="mt ttab">
-          <tr><th>Information</th><th>Bedingung</th></tr>
-          <tr><td>Wendepunkt <span class="m">W(1|2)</span></td><td><span class="m">f(1)=2 \;\wedge\; f''(1)=0</span></td></tr>
-          <tr><td>Wendestelle bei <span class="m">x=1</span></td><td><span class="m">f''(1)=0</span></td></tr>
-          <tr><td>Sattelpunkt <span class="m">S(2|3)</span></td><td><span class="m">f(2)=3 \wedge f'(2)=0 \wedge f''(2)=0</span></td></tr>
-          <tr><td>Steigung <span class="m">3</span> an der Stelle <span class="m">x=2</span></td><td><span class="m">f'(2)=3</span></td></tr>
-          <tr><td>Tangente bei <span class="m">x=2</span> parallel zu <span class="m">y=3x-1</span></td><td><span class="m">f'(2)=3</span></td></tr>
-          <tr><td>Tangente im Punkt <span class="m">P(1|4)</span>: <span class="m">y=2x+2</span></td><td><span class="m">f(1)=4 \;\wedge\; f'(1)=2</span></td></tr>
-          <tr><td>Wendepunkt <span class="m">W(1|2)</span> mit Steigung <span class="m">-3</span></td><td><span class="m">f(1)=2 \wedge f''(1)=0 \wedge f'(1)=-3</span></td></tr>
-        </table>
+      <h2>LGS lösen – gut zu wissen</h2>
+      <div class="bd">
+        <p>Bei <span class="m">n</span> Unbekannten braucht man <span class="m">n</span> Gleichungen. Gleichungen mit nur einer Unbekannten (z. B. <span class="m">d=4</span>) zuerst nutzen und überall einsetzen.</p>
+        <p><b>GTR:</b> Koeffizienten als Matrix <span class="m">[A\,|\,b]</span> eingeben, dann <i>rref</i>. Die rechte Spalte ist die Lösung.</p>
+        <div class="tip">Probe: die Lösung in <b>alle</b> Gleichungen einsetzen.</div>
       </div>
     </section>
 
+
+
+
+    <section class="blk full b-teal">
+      <h2>Lineare Gleichungssysteme lösen <small>je ein Beispiel</small></h2>
+      <div class="bd lgsx">
+        <div><b>Einsetzungsverfahren</b><p>Eine Gleichung nach einer Variablen auflösen und in die andere einsetzen.</p>
+          <div class="ex"><span class="m">\text{I: } y=2x-1</span><br><span class="m">\text{II: } 3x+y=9</span><br>
+          I in II: <span class="m">3x+(2x-1)=9</span><br><span class="m">5x-1=9 \Rightarrow x=2</span><br>in I: <span class="m">y=2\cdot2-1=3</span><br><b>Lösung:</b> <span class="m">x=2,\ y=3</span></div></div>
+        <div><b>Gleichsetzungsverfahren</b><p>Beide Gleichungen nach derselben Variablen auflösen und gleichsetzen.</p>
+          <div class="ex"><span class="m">\text{I: } y=x+4</span><br><span class="m">\text{II: } y=-2x+1</span><br>
+          I = II: <span class="m">x+4=-2x+1</span><br><span class="m">3x=-3 \Rightarrow x=-1</span><br>in I: <span class="m">y=-1+4=3</span><br><b>Lösung:</b> <span class="m">x=-1,\ y=3</span></div></div>
+        <div><b>Additionsverfahren</b><p>Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt.</p>
+          <div class="ex"><span class="m">\text{I: } 2x+3y=12</span><br><span class="m">\text{II: } -2x+5y=4</span><br>
+          I + II: <span class="m">8y=16 \Rightarrow y=2</span><br>in I: <span class="m">2x+3\cdot2=12</span><br><span class="m">2x=6 \Rightarrow x=3</span><br><b>Lösung:</b> <span class="m">x=3,\ y=2</span></div></div>
+      </div>
+    </section>
     <section class="blk full b-gold">
       <h2>Musterbeispiel <small>Der Graph einer ganzrationalen Funktion 3. Grades hat den Hochpunkt H(0|4) und den Tiefpunkt T(2|0).</small></h2>
       <div class="bd mex">
@@ -598,6 +600,8 @@ function drawFigures(){
   plot($("#gv2"),Object.assign({},g,{fns:[{f:x=>-.9*x*x+1.4,sw:2.2}]}));
   plot($("#gv3"),Object.assign({},g,{fns:[{f:x=>.35*x**3-.4*x,sw:2.2}]}));
   plot($("#gv4"),Object.assign({},g,{fns:[{f:x=>-.35*x**3+.4*x,sw:2.2}]}));
+  plot($("#hy1"),Object.assign({},g,{fns:[{f:x=>.5/(x*x),sw:2.2}]}));
+  plot($("#hy2"),Object.assign({},g,{fns:[{f:x=>.5/(x*x*x),sw:2.2}]}));
   plot($("#vf1"),Object.assign({},g,{fns:[{f:x=>1.1*x,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
   plot($("#vf2"),Object.assign({},g,{fns:[{f:x=>.8*x*x,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
   plot($("#vf3"),Object.assign({},g,{fns:[{f:x=>.3*x**3,sw:2.2}],pts:[{x:0,y:0,r:3}]}));
