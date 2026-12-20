@@ -264,6 +264,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
 .gc{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:10px;align-items:center}
 .gc svg{display:block;width:100%;height:auto}
 .lim{display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.lim>span{display:block}
 .gvn{font-size:13px;color:var(--muted);margin:6px 0 0!important}
 .vfw{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:10px;align-items:stretch}
 .vfex{margin:0!important;align-self:center;line-height:1.7}
@@ -413,7 +414,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
         <div class="ucell"><h4>Sattelpunkt</h4>
           Wendepunkt mit waagerechter Tangente:<br><span class="m">f'(x_0)=0</span> und <span class="m">f''(x_0)=0</span> und <span class="m">f'''(x_0)</span> ≠ <span class="m"> 0</span></div>
         <div class="ucell"><h4>Verhalten im Unendlichen</h4>
-          Ganzrationale Funktionen: Der Leitterm <span class="m">a_n x^n</span> entscheidet. Hyperbeln <span class="m">\frac{1}{x^n}</span>: siehe Seite 2.</div>
+          Nur der Summand mit dem höchsten Exponenten zählt, z. B. bei <span class="m">2x^3-x+1</span> nur <span class="m">2x^3</span>. Siehe Seite 2.</div>
       </div>
     </section>
 
@@ -437,8 +438,7 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
     <section class="blk b-or">
       <h2>Ganzrationale Funktionen</h2>
       <div class="bd">
-        <p><span class="m">f(x)=a_nx^n+a_{n-1}x^{n-1}+\dots+a_1x+a_0</span>, <span class="m">a_n</span> ≠ <span class="m">0</span><br>
-        Der höchste Exponent <span class="m">n</span> heißt <b>Grad</b>. Ein Graph vom Grad <span class="m">n</span> hat höchstens <span class="m">n</span> Nullstellen, <span class="m">n-1</span> Extremstellen und <span class="m">n-2</span> Wendestellen.</p>
+        <p>Beispiel: <span class="m">f(x)=2x^3-5x^2+x+7</span><br>Der <b>höchste Exponent</b> heißt <b>Grad</b> (hier 3). Ein Graph vom Grad 3 hat höchstens 3 Nullstellen, 2 Extremstellen und 1 Wendestelle – allgemein: Grad <span class="m">n</span> → höchstens <span class="m">n</span> Nullstellen, <span class="m">n-1</span> Extrem- und <span class="m">n-2</span> Wendestellen.</p>
         <table class="mt">
           <tr><th>Grad / Symmetrie</th><th>Ansatz</th><th>Unbek.</th></tr>
           <tr><td>2</td><td><span class="m">ax^2+bx+c</span></td><td>3</td></tr>
@@ -479,18 +479,18 @@ table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
       <h2>Verhalten im Unendlichen <small>Wohin läuft der Graph?</small></h2>
       <div class="bd">
         <table class="gvt">
-          <tr><th></th><th><span class="m">n</span> gerade</th><th><span class="m">n</span> ungerade</th></tr>
-          <tr><td class="rh">Ganzrational<br><span class="m">a_nx^n</span>, <span class="m">a_n>0</span></td>
+          <tr><th></th><th>Exponent <span class="m">n</span> gerade</th><th>Exponent <span class="m">n</span> ungerade</th></tr>
+          <tr><td class="rh">Zahl <span class="m">a</span> vor dem x positiv<br><span class="small">z. B. <span class="m">x^2,\ 3x^4</span> bzw. <span class="m">x^3,\ 2x^5</span></span></td>
             <td><div class="gc"><svg id="gv1" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to+\infty</span><span class="m">x\to+\infty:\ f(x)\to+\infty</span></div></div></td>
             <td><div class="gc"><svg id="gv3" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to-\infty</span><span class="m">x\to+\infty:\ f(x)\to+\infty</span></div></div></td></tr>
-          <tr><td class="rh">Ganzrational<br><span class="m">a_nx^n</span>, <span class="m">a_n<0</span></td>
+          <tr><td class="rh">Zahl <span class="m">a</span> vor dem x negativ<br><span class="small">z. B. <span class="m">-x^2,\ -2x^4</span> bzw. <span class="m">-x^3</span></span></td>
             <td><div class="gc"><svg id="gv2" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to-\infty</span><span class="m">x\to+\infty:\ f(x)\to-\infty</span></div></div></td>
             <td><div class="gc"><svg id="gv4" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to+\infty</span><span class="m">x\to+\infty:\ f(x)\to-\infty</span></div></div></td></tr>
-          <tr><td class="rh">Hyperbel<br><span class="m">x^n</span>, <span class="m">n<0</span><br><span class="small">z. B. <span class="m">x^{-2}=\tfrac{1}{x^2}</span>, <span class="m">x^{-3}=\tfrac{1}{x^3}</span></span></td>
-            <td><div class="gc"><svg id="hy1" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to\pm\infty:\ f(x)\to 0^{+}</span><span class="m">x\to 0:\ f(x)\to+\infty</span></div></div></td>
-            <td><div class="gc"><svg id="hy2" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to+\infty:\ f(x)\to 0^{+}</span><span class="m">x\to-\infty:\ f(x)\to 0^{-}</span><span class="m">x\to 0^{\pm}:\ f(x)\to\pm\infty</span></div></div></td></tr>
+          <tr><td class="rh">Hyperbel<br><span class="small">x steht im Nenner, z. B.</span><br><span class="small">1/x² (gerade), 1/x³ (ungerade)</span></td>
+            <td><div class="gc"><svg id="hy1" viewBox="0 0 100 64"></svg><div class="lim"><span><span class="m">x\to\pm\infty:\ f(x)\to 0</span></span><span><span class="m">x\to 0:\ f(x)\to+\infty</span></span><span>Graph immer über der x-Achse</span></div></div></td>
+            <td><div class="gc"><svg id="hy2" viewBox="0 0 100 64"></svg><div class="lim"><span><span class="m">x\to\pm\infty:\ f(x)\to 0</span></span><span>bei <span class="m">x=0</span>: links <span class="m">-\infty</span>, rechts <span class="m">+\infty</span></span></div></div></td></tr>
         </table>
-        <p class="gvn">Ganzrational: Nur der Leitterm <span class="m">a_nx^n</span> entscheidet. Hyperbel: x-Achse und y-Achse sind Asymptoten; <span class="m">0^{+}</span> = von oben, <span class="m">0^{-}</span> = von unten. Ein negativer Faktor spiegelt an der x-Achse.</p>
+        <p class="gvn">So geht’s: Bei ganzrationalen Funktionen nur auf den Summanden mit dem <b>höchsten Exponenten</b> schauen: <span class="m">a\cdot x^n</span>. Dabei ist <span class="m">n</span> der Exponent und <span class="m">a</span> die Zahl vor dem x. Beispiel: <span class="m">f(x)=-2x^3+x^2+5</span> → <span class="m">a=-2</span> (negativ), <span class="m">n=3</span> (ungerade).</p>
       </div>
     </section>
 
