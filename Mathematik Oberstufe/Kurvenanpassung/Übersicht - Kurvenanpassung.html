@@ -244,6 +244,21 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
 .lgs3.lgsv{grid-template-columns:minmax(0,1fr);gap:4px}
 .lgs3.lgsv>div{border:none;padding:0}
 .mfoot{display:none}
+.nw{white-space:nowrap}
+.blk .bd>p,.lgsx p,.gvn{hyphens:auto;-webkit-hyphens:auto}
+.blk .bd>p,.lgsx p,.gvn{text-align:justify}
+table.gvt{width:100%;border-collapse:separate;border-spacing:5px;margin:-5px -5px 0;width:calc(100% + 10px);table-layout:fixed}
+table.gvt th{font-size:14px;color:var(--bc);text-align:center;padding:0 0 2px;font-weight:700}
+table.gvt th:first-child{width:24%}
+table.gvt td{border:1.5px solid var(--karo);border-radius:10px;padding:5px 8px;vertical-align:middle}
+table.gvt td.rh{font-weight:700;font-size:14px;line-height:1.45;background:color-mix(in srgb,var(--bc) 8%,var(--paper));color:var(--text)}
+table.gvt td.rh .small{font-weight:400;font-size:12.5px;color:var(--muted)}
+.gc{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:10px;align-items:center}
+.gc svg{display:block;width:100%;height:auto}
+.lim{display:flex;flex-direction:column;gap:3px;font-size:13.5px}
+.gvn{font-size:13px;color:var(--muted);margin:6px 0 0!important}
+.vfw{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:10px;align-items:stretch}
+.vfex{margin:0!important;align-self:center;line-height:1.7}
 
 @media screen and (max-width:760px){
   .mpage{grid-template-columns:minmax(0,1fr)}
@@ -252,6 +267,11 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
   .lgs3,.gv{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gvwrap{grid-template-columns:minmax(0,1fr)}
   .mex{grid-template-columns:minmax(0,1fr)}
+  .vfw{grid-template-columns:minmax(0,1fr)}
+  .gc{grid-template-columns:minmax(0,1fr)}
+  table.gvt th:first-child{width:22%}
+  table.gvt td{padding:4px}
+  .lim{font-size:12px}
   .gvw,.lgsx{grid-template-columns:minmax(0,1fr)}
   table.sym{font-size:12px}
 }
@@ -265,6 +285,10 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
   .tab .lg{display:none} .tab .sm{display:inline}
   .tabs{margin-left:2px;gap:3px}
   .vf{grid-template-columns:repeat(3,minmax(0,1fr))}
+  table.gvt td.rh{font-size:11.5px;padding:4px 3px;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:anywhere}
+  table.gvt td.rh .small{display:none}
+  table.gvt th:first-child{width:25%}
+  .lim{font-size:11px}
   .blk .bd{padding:0 8px}
   table.sym td.rl{width:18px}
 }
@@ -316,6 +340,12 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
   .gvw{gap:2.4mm}
   .lgsx{font-size:8.3pt;gap:2mm}
   .lgsx .ex{font-size:8pt}
+  table.gvt{border-spacing:1.4mm;margin:-1.4mm -1.4mm 0;width:calc(100% + 2.8mm)}
+  table.gvt th{font-size:9pt} table.gvt td{padding:.8mm 2mm;border-radius:2mm}
+  table.gvt td.rh{font-size:8.6pt} table.gvt td.rh .small{font-size:7.6pt}
+  .gc{grid-template-columns:24mm 1fr;gap:3mm} .lim{font-size:8.4pt;gap:.6mm}
+  .gvn{font-size:7.9pt;margin-top:1mm!important}
+  .vfw{gap:2.4mm} .vf>div{font-size:7.9pt} .vf svg{max-height:17mm;margin:0 auto}
   .mfoot{display:block;font-size:7pt;color:var(--muted);text-align:right;margin-top:1mm}
 }
 </style>
@@ -351,20 +381,20 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
       <div class="bd ugrid">
         <div class="ufig"><svg id="figUnt" viewBox="0 0 300 190" role="img" aria-label="Graph mit Hochpunkt, Tiefpunkt, Wendepunkt und Nullstellen"></svg></div>
         <div class="ucell"><h4>Symmetrie</h4>
-          achsensym. zur y-Achse: <span class="m">f(-x)=f(x)</span><br>
-          punktsym. zum Ursprung: <span class="m">f(-x)=-f(x)</span></div>
+          achsensym. zur y-Achse:<br><span class="m">f(-x)=f(x)</span><br>
+          punktsym. zum Ursprung:<br><span class="m">f(-x)=-f(x)</span></div>
         <div class="ucell"><h4>y-Achsenabschnitt</h4>
           <span class="m">f(0)</span> ausrechnen.<br>Bei ganzrationalen Funktionen: die Zahl ohne <span class="m">x</span>.</div>
         <div class="ucell"><h4>Nullstellen</h4>
           <span class="m">f(x)=0</span> lösen: Ausklammern + Satz vom Nullprodukt, <span class="m">pq</span>-Formel, Substitution.</div>
         <div class="ucell"><h4>Monotonie</h4>
-          <span class="m">f'(x)>0</span>: streng monoton steigend<br><span class="m">f'(x)<0</span>: streng monoton fallend</div>
+          <span class="m">f'(x)>0</span>:<br>streng monoton steigend<br><span class="m">f'(x)<0</span>:<br>streng monoton fallend</div>
         <div class="ucell"><h4>Extrempunkte</h4>
           <b>notwendig:</b> <span class="m">f'(x_0)=0</span><br>
           <b>hinreichend:</b> zusätzlich<br><span class="m">f''(x_0)<0 \Rightarrow</span> Hochpunkt<br><span class="m">f''(x_0)>0 \Rightarrow</span> Tiefpunkt<br>
           y-Wert: <span class="m">f(x_0)</span></div>
         <div class="ucell"><h4>Krümmung</h4>
-          <span class="m">f''(x)>0</span>: linksgekrümmt <span class="m">\smile</span><br><span class="m">f''(x)<0</span>: rechtsgekrümmt <span class="m">\frown</span></div>
+          <span class="m">f''(x)>0</span>:<br><span class="nw">linksgekrümmt <span class="m">\smile</span></span><br><span class="m">f''(x)<0</span>:<br><span class="nw">rechtsgekrümmt <span class="m">\frown</span></span></div>
         <div class="ucell"><h4>Wendepunkte</h4>
           <b>notwendig:</b> <span class="m">f''(x_0)=0</span><br>
           <b>hinreichend:</b> zusätzlich <span class="m">f'''(x_0)</span> ≠ <span class="m"> 0</span><br>y-Wert: <span class="m">f(x_0)</span></div>
@@ -387,7 +417,7 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
           <tr><td>Produktregel</td><td><span class="m">g(x)\cdot h(x)</span></td><td><span class="m">g'h+g\,h'</span></td></tr>
           <tr><td>Kettenregel</td><td><span class="m">g(h(x))</span></td><td><span class="m">g'(h(x))\cdot h'(x)</span></td></tr>
         </table>
-        <div class="ex"><span class="m">f(x)=2x^3-5x^2+7</span>: &nbsp;<span class="m">f'(x)=6x^2-10x</span>, <span class="m">f''(x)=12x-10</span>, <span class="m">f'''(x)=12</span></div>
+        <div class="ex"><span class="m">f(x)=2x^3-5x^2+7</span><br><span class="m">f'(x)=6x^2-10x</span>, &nbsp;<span class="m">f''(x)=12x-10</span>, &nbsp;<span class="m">f'''(x)=12</span></div>
         <div class="ex"><span class="eh">Kettenregel</span>&nbsp; <span class="m">f(x)=(2x+1)^3 \Rightarrow f'(x)=3(2x+1)^2\cdot 2</span></div>
       </div>
     </section>
@@ -430,50 +460,37 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
     </section>
   </div>
 
-  <div class="mhead p2"><h1>Kurvenanpassung (Steckbriefaufgaben)</h1><div class="r">Mathematik Klasse 12 · Fr. Huber<br>Seite 2/2 · Werkzeuge zum Bestimmen</div></div>
+  <div class="mhead p2"><h1>Kurvenanpassung: Werkzeuge</h1><div class="r">Mathematik Klasse 12 · Fr. Huber<br>Seite 2/2 · Globalverhalten, Nullstellen, LGS</div></div>
   <div class="mpage p2">
 
     <section class="blk full b-or">
-      <h2>Verhalten im Unendlichen <small>ganzrationale Funktionen und Hyperbeln</small></h2>
-      <div class="bd gvw">
-        <div>
-          <p><b>Ganzrationale Funktionen</b> (<span class="m">n>0</span>): Der Leitterm <span class="m">a_nx^n</span> bestimmt die „Enden“ des Graphen.</p>
-          <div class="gv">
-            <div><svg id="gv1" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade,<br><span class="m">a_n>0</span><br>links ↑, rechts ↑</div>
-            <div><svg id="gv2" viewBox="0 0 100 64"></svg><span class="m">n</span> gerade,<br><span class="m">a_n<0</span><br>links ↓, rechts ↓</div>
-            <div><svg id="gv3" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade,<br><span class="m">a_n>0</span><br>links ↓, rechts ↑</div>
-            <div><svg id="gv4" viewBox="0 0 100 64"></svg><span class="m">n</span> ungerade,<br><span class="m">a_n<0</span><br>links ↑, rechts ↓</div>
-          </div>
-          <p style="margin-top:4px">Schreibweise: Für <span class="m">x\to+\infty</span> gilt <span class="m">f(x)\to+\infty</span>.</p>
-        </div>
-        <div>
-          <p><b>Hyperbeln</b> (<span class="m">n<0</span>): <span class="m">f(x)=x^n</span>, z. B. <span class="m">x^{-2}=\frac{1}{x^2}</span>, <span class="m">x^{-3}=\frac{1}{x^3}</span></p>
-          <div class="gv gv2">
-            <div><svg id="hy1" viewBox="0 0 100 64"></svg><b><span class="m">n</span> gerade</b>, z. B. <span class="m">\dfrac{1}{x^2}</span><br><span class="m">x\to\pm\infty</span>: <span class="m">f(x)\to0</span> (von oben)<br><span class="m">x\to0</span>: <span class="m">f(x)\to+\infty</span> (beidseitig)</div>
-            <div><svg id="hy2" viewBox="0 0 100 64"></svg><b><span class="m">n</span> ungerade</b>, z. B. <span class="m">\dfrac{1}{x^3}</span><br><span class="m">x\to+\infty</span>: <span class="m">f(x)\to0</span> (von oben)<br><span class="m">x\to-\infty</span>: <span class="m">f(x)\to0</span> (von unten)<br><span class="m">x\to0</span>: links <span class="m">-\infty</span>, rechts <span class="m">+\infty</span></div>
-          </div>
-          <div class="tip">x-Achse = waagerechte Asymptote, y-Achse = senkrechte Asymptote (Polstelle bei <span class="m">x=0</span>). Ein Faktor <span class="m">a<0</span> spiegelt den Graphen an der x-Achse.</div>
-        </div>
+      <h2>Verhalten im Unendlichen <small>Wohin läuft der Graph?</small></h2>
+      <div class="bd">
+        <table class="gvt">
+          <tr><th></th><th><span class="m">n</span> gerade</th><th><span class="m">n</span> ungerade</th></tr>
+          <tr><td class="rh">Ganzrational<br><span class="m">a_nx^n</span>, <span class="m">a_n>0</span></td>
+            <td><div class="gc"><svg id="gv1" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to+\infty</span><span class="m">x\to+\infty:\ f(x)\to+\infty</span></div></div></td>
+            <td><div class="gc"><svg id="gv3" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to-\infty</span><span class="m">x\to+\infty:\ f(x)\to+\infty</span></div></div></td></tr>
+          <tr><td class="rh">Ganzrational<br><span class="m">a_nx^n</span>, <span class="m">a_n<0</span></td>
+            <td><div class="gc"><svg id="gv2" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to-\infty</span><span class="m">x\to+\infty:\ f(x)\to-\infty</span></div></div></td>
+            <td><div class="gc"><svg id="gv4" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to-\infty:\ f(x)\to+\infty</span><span class="m">x\to+\infty:\ f(x)\to-\infty</span></div></div></td></tr>
+          <tr><td class="rh">Hyperbel<br><span class="m">x^n</span>, <span class="m">n<0</span><br><span class="small">z. B. <span class="m">x^{-2}=\tfrac{1}{x^2}</span>, <span class="m">x^{-3}=\tfrac{1}{x^3}</span></span></td>
+            <td><div class="gc"><svg id="hy1" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to\pm\infty:\ f(x)\to 0^{+}</span><span class="m">x\to 0:\ f(x)\to+\infty</span></div></div></td>
+            <td><div class="gc"><svg id="hy2" viewBox="0 0 100 64"></svg><div class="lim"><span class="m">x\to+\infty:\ f(x)\to 0^{+}</span><span class="m">x\to-\infty:\ f(x)\to 0^{-}</span><span class="m">x\to 0^{\pm}:\ f(x)\to\pm\infty</span></div></div></td></tr>
+        </table>
+        <p class="gvn">Bei ganzrationalen Funktionen entscheidet nur der Leitterm <span class="m">a_nx^n</span>. Bei Hyperbeln ist die x-Achse waagerechte und die y-Achse senkrechte Asymptote (Polstelle bei <span class="m">x=0</span>); <span class="m">0^{+}</span> heißt „von oben“, <span class="m">0^{-}</span> „von unten“. Ein negativer Faktor spiegelt jeweils an der x-Achse.</p>
       </div>
     </section>
 
-    <section class="blk b-or">
+    <section class="blk full b-or">
       <h2>Vielfachheit von Nullstellen</h2>
-      <div class="bd">
+      <div class="bd vfw">
         <div class="vf">
           <div><svg id="vf1" viewBox="0 0 100 64"></svg><b>einfach</b><br>Graph <b>schneidet</b> die x-Achse</div>
-          <div><svg id="vf2" viewBox="0 0 100 64"></svg><b>doppelt</b><br>Graph <b>berührt</b> die x-Achse (Extrempunkt)</div>
+          <div><svg id="vf2" viewBox="0 0 100 64"></svg><b>doppelt</b><br>Graph <b>berührt</b> die x-Achse</div>
           <div><svg id="vf3" viewBox="0 0 100 64"></svg><b>dreifach</b><br><b>Sattelpunkt</b> auf der x-Achse</div>
         </div>
-        <div class="ex"><span class="m">f(x)=-x^3+3x^2=x^2\cdot(-x+3)</span>: doppelte Nullstelle bei <span class="m">x=0</span>, einfache bei <span class="m">x=3</span>.</div>
-      </div>
-    </section>
-    <section class="blk b-teal">
-      <h2>LGS lösen – gut zu wissen</h2>
-      <div class="bd">
-        <p>Bei <span class="m">n</span> Unbekannten braucht man <span class="m">n</span> Gleichungen. Gleichungen mit nur einer Unbekannten (z. B. <span class="m">d=4</span>) zuerst nutzen und überall einsetzen.</p>
-        <p><b>GTR:</b> Koeffizienten als Matrix <span class="m">[A\,|\,b]</span> eingeben, dann <i>rref</i>. Die rechte Spalte ist die Lösung.</p>
-        <div class="tip">Probe: die Lösung in <b>alle</b> Gleichungen einsetzen.</div>
+        <div class="ex vfex"><span class="eh">Beispiel</span><br><span class="m">f(x)=-x^3+3x^2</span><br><span class="m">\phantom{f(x)}=x^2\cdot(-x+3)</span><br><span class="m">x=0</span>: doppelte Nullstelle → Graph berührt (Extrempunkt)<br><span class="m">x=3</span>: einfache Nullstelle → Graph schneidet</div>
       </div>
     </section>
 
@@ -506,7 +523,7 @@ table.sym svg{display:block;width:100%;max-width:170px;height:auto;margin:0 auto
           <span class="m">\text{III: } f(2)=0 \Rightarrow 8a+4b+2c+d=0</span><br>
           <span class="m">\text{IV: } f'(2)=0 \Rightarrow 12a+4b+c=0</span>
           <div class="st">4 Lösen</div>
-          I, II in III, IV: <span class="m">8a+4b=-4</span> und <span class="m">12a+4b=0</span>. Subtrahieren: <span class="m">4a=4 \Rightarrow a=1,\ b=-3</span>
+          I, II in III, IV: <span class="m">8a+4b=-4</span> und <span class="m">12a+4b=0</span><br>IV − III: <span class="m">4a=4 \Rightarrow a=1</span>, in IV: <span class="m">b=-3</span>
           <div class="st">5 Ergebnis &amp; Probe</div>
           <span class="m">f(x)=x^3-3x^2+4</span>; &nbsp;<span class="m">f''(0)=-6<0</span> ✓ HP, &nbsp;<span class="m">f''(2)=6>0</span> ✓ TP
         </div>
